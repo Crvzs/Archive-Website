@@ -1,0 +1,175 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { books } from "../lib/data";
+
+const accents = [
+  "var(--sodium-500)",
+  "var(--verdigris-500)",
+  "var(--rain-500)",
+  "var(--blood-400)",
+  "var(--sodium-700)",
+];
+---
+
+<section class="section" id="shelf">
+  <div class="wrap">
+    <SectionHeader num="06" kicker="Shelf" title="Five books that left a mark.">
+      <p slot="aside">
+        One of them is a warning. They are here because they keep showing up in
+        the work, not because they are good for me.
+        <a href="/books/">The shelf, annotated →</a>
+      </p>
+    </SectionHeader>
+
+    <div class="shelf">
+      {
+        books.map((book, index) => (
+          <article class="book">
+            <div
+              class:list={["book__spine", index === 4 && "book__spine--paper"]}
+              style={`--accent:${accents[index % accents.length]}`}
+            >
+              <span class="book__spine-title">{book.title}</span>
+              <span class="book__spine-year">{book.year}</span>
+            </div>
+
+            <div class="book__info">
+              <h3 class="book__title">{book.title}</h3>
+              <p class="book__meta">{book.author} · {book.year}</p>
+              <p class="book__note">{book.note}</p>
+              {book.originalTitle && (
+                <p class="book__original" lang={book.slug === "satantango" ? "hu" : undefined}>
+                  {book.originalTitle}
+                </p>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(16px, 2.5vw, 32px);
+    align-items: start;
+  }
+
+  .book {
+    min-width: 0;
+  }
+
+  .book__spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 76px;
+    height: 232px;
+    padding: 12px 8px;
+    background: var(--ink-700);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    box-shadow:
+      inset -7px 0 12px rgb(0 0 0 / 0.28),
+      7px 7px 0 rgb(0 0 0 / 0.18);
+    transition: transform var(--dur-2) var(--ease);
+  }
+
+  .book:hover .book__spine {
+    transform: translateY(-4px);
+  }
+
+  .book__spine--paper {
+    background-color: var(--paper-100);
+    background-image: url("/textures/paper.webp");
+    background-size: 512px 512px;
+    color: var(--paper-ink);
+    box-shadow:
+      inset -7px 0 12px rgb(0 0 0 / 0.12),
+      7px 7px 0 rgb(0 0 0 / 0.18);
+  }
+
+  .book__spine-title {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 48;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+
+  .book__spine-year {
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    color: var(--bone-500);
+  }
+
+  .book__spine--paper .book__spine-year {
+    color: rgb(26 27 23 / 0.55);
+  }
+
+  .book__info {
+    margin-top: 18px;
+    padding-right: 8px;
+  }
+
+  .book__title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 48;
+    line-height: 1.1;
+  }
+
+  .book__meta {
+    margin-top: 5px;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .book__note {
+    margin-top: 10px;
+    color: var(--bone-300);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .book__original {
+    margin-top: 8px;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    color: var(--bone-700);
+  }
+
+  @media (max-width: 900px) {
+    .shelf {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+    }
+
+    .book {
+      flex: 0 0 190px;
+      scroll-snap-align: start;
+    }
+  }
+</style>

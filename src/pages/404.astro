@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Signal lost — Crvzs">
+  <section class="lost">
+    <div class="wrap">
+      <p class="eyebrow">404 / Signal lost</p>
+      <h1 class="lost__title">The archive is still here.</h1>
+      <p class="lost__body">
+        This page does not exist, or it was never recorded. Either way, the
+        signal ends here.
+      </p>
+      <a class="lost__link" href="/">Return to the deck <span aria-hidden="true">↩</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    align-content: center;
+    min-height: 72svh;
+    padding-block: clamp(64px, 12vw, 160px);
+  }
+
+  .lost__title {
+    margin-top: 18px;
+    max-width: 14ch;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 144;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .lost__body {
+    margin-top: 24px;
+    max-width: 46ch;
+    color: var(--bone-300);
+  }
+
+  .lost__link {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+    text-decoration: none;
+  }
+</style>

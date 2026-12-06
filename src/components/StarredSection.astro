@@ -1,0 +1,248 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { stars, formatCompact } from "../lib/data";
+
+const languageColor = (language: string | null) => {
+  switch (language) {
+    case "Python":
+      return "var(--web-yellow)";
+    case "JavaScript":
+      return "var(--web-lime)";
+    case "Rust":
+      return "var(--blood-400)";
+    case "C++":
+      return "var(--rain-500)";
+    case "Go":
+      return "var(--web-cyan)";
+    default:
+      return "var(--bone-700)";
+  }
+};
+---
+
+<section class="section" id="starred">
+  <div class="wrap">
+    <SectionHeader num="07" kicker="Starred" title="Twelve repositories I trust enough to keep.">
+      <p slot="aside">
+        No public repos of my own yet. This is the reading list instead: tools,
+        references, and things that made the work easier.
+        <a href="https://github.com/Crvzs" target="_blank" rel="noopener noreferrer">
+          github.com/Crvzs ↗
+        </a>
+      </p>
+    </SectionHeader>
+
+    <ol class="stars" aria-label="Starred repositories">
+      {
+        stars.map((repo, index) => (
+          <li class="star">
+            <a
+              class="star__link"
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="star__n">{String(index + 1).padStart(2, "0")}</span>
+              <span class="star__main">
+                <span class="star__name">{repo.name}</span>
+                <span class="star__desc">{repo.description}</span>
+              </span>
+              <span class="star__meta">
+                <span class="star__lang">
+                  <i
+                    class="star__dot"
+                    style={`--lang:${languageColor(repo.language)}`}
+                    aria-hidden="true"
+                  />
+                  {repo.language ?? "Docs"}
+                </span>
+                <span class="star__count">{formatCompact(repo.stars)} ★</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <article class="lab terminal">
+      <div class="lab__stripe" aria-hidden="true"></div>
+      <div class="lab__body">
+        <div class="lab__top">
+          <span class="tag tag--warn">In development</span>
+          <span class="lab__status">No public repository yet</span>
+        </div>
+        <h3 class="lab__title">Audio-Music-Converter</h3>
+        <p class="lab__desc">
+          Universal audio conversion between the formats that actually matter:
+          MP3, FLAC, AAC, OGG, Opus.
+        </p>
+        <p class="lab__note">
+          The bench is occupied. When it is ready, it will be announced here, not
+          before.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .stars {
+    border-top: 1px solid var(--line);
+  }
+
+  .star {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .star__link {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 8px 14px 0;
+    text-decoration: none;
+    transition: background-color var(--dur-1) var(--ease);
+  }
+
+  .star__link:hover {
+    background: rgb(233 227 211 / 0.025);
+  }
+
+  .star__n {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--bone-700);
+  }
+
+  .star__main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .star__name {
+    font-family: var(--font-data);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--bone-100);
+    word-break: break-word;
+  }
+
+  .star__desc {
+    margin-top: 3px;
+    max-width: 78ch;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .star__meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+    white-space: nowrap;
+  }
+
+  .star__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .star__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lang);
+  }
+
+  .star__count {
+    color: var(--bone-300);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .star__link:hover .star__name {
+    color: var(--sodium-500);
+  }
+
+  .lab {
+    margin-top: clamp(32px, 4vw, 52px);
+    overflow: hidden;
+  }
+
+  .lab__stripe {
+    height: 10px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--sodium-500) 0 10px,
+      var(--ink-900) 10px 20px
+    );
+    opacity: 0.85;
+  }
+
+  .lab__body {
+    padding: 22px 22px 24px;
+  }
+
+  .lab__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lab__status {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .lab__title {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .lab__desc {
+    margin-top: 10px;
+    max-width: 52ch;
+    color: var(--bone-300);
+    font-size: var(--text-base);
+  }
+
+  .lab__note {
+    margin-top: 12px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  @media (max-width: 720px) {
+    .star__link {
+      grid-template-columns: 24px minmax(0, 1fr);
+    }
+
+    .star__meta {
+      grid-column: 2;
+      justify-content: flex-start;
+      margin-top: 6px;
+    }
+  }
+</style>

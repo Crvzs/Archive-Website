@@ -1,0 +1,122 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { queue } from "../lib/data";
+---
+
+<section class="section" id="queue">
+  <div class="wrap">
+    <SectionHeader num="03" kicker="Queue" title="Seventeen promises.">
+      <p slot="aside">
+        Some will be kept. The watchlist is a stack of films I have decided to
+        owe myself.
+        <a href="/films/#queue">See all seventeen in the queue →</a>
+        <a href="https://letterboxd.com/crvzs/watchlist/" target="_blank" rel="noopener noreferrer">
+          See the watchlist on Letterboxd ↗
+        </a>
+      </p>
+    </SectionHeader>
+
+    <div class="queue" role="region" aria-label="Letterboxd watchlist, seventeen films" tabindex="0">
+      <ol class="queue__track">
+        {
+          queue.map((film, index) => (
+            <li class="queue__frame">
+              <span class="perf" aria-hidden="true"></span>
+              <div class="queue__body">
+                <span class="queue__n">{String(index + 1).padStart(2, "0")}</span>
+                <span class="queue__title">{film.title}</span>
+                <span class="queue__year">{film.year}</span>
+              </div>
+              <span class="perf" aria-hidden="true"></span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <p class="queue__foot mono">
+      {queue.length} frames · scroll sideways · the order is the order
+    </p>
+  </div>
+</section>
+
+<style>
+  .queue {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-500) transparent;
+    padding-bottom: 10px;
+  }
+
+  .queue__track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    padding-inline: 1px;
+  }
+
+  .queue__frame {
+    flex: 0 0 214px;
+    scroll-snap-align: start;
+    background: var(--ink-800);
+    border: 1px solid var(--line);
+    transition: border-color var(--dur-2) var(--ease);
+  }
+
+  .queue__frame:hover {
+    border-color: var(--line-strong);
+  }
+
+  .queue__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 148px;
+    padding: 14px 14px 16px;
+  }
+
+  .queue__n {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--sodium-500);
+  }
+
+  .queue__title {
+    margin-block: 18px;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 48;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .queue__year {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--bone-500);
+  }
+
+  .queue__foot {
+    margin-top: 14px;
+    color: var(--bone-700);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .queue__frame:hover .queue__title {
+    color: var(--sodium-500);
+  }
+
+  @media (max-width: 560px) {
+    .queue__frame {
+      flex-basis: 180px;
+    }
+  }
+</style>

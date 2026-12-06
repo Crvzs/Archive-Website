@@ -1,0 +1,461 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { archive, elsewhere } from "../lib/nav";
+import { counts, archiveCount, now, formatDate } from "../lib/data";
+
+const numbers = [
+  { label: "Films", value: counts.films },
+  { label: "Reviews", value: counts.reviews },
+  { label: "Books", value: counts.books },
+  { label: "Games", value: counts.games },
+  { label: "Stars", value: counts.stars },
+  { label: "Transmissions", value: counts.transmissions },
+  { label: "Gear", value: counts.gear },
+];
+
+const rules = [
+  {
+    n: "01",
+    title: "Attention is patience.",
+    body: "Nothing gets a place because it is new. It gets a place because it survived the second, third, or tenth return.",
+  },
+  {
+    n: "02",
+    title: "No feeds.",
+    body: "There is no infinite scroll and no algorithm deciding what comes next. The archive is finite on purpose.",
+  },
+  {
+    n: "03",
+    title: "No metrics.",
+    body: "No visitor counters, no likes, no tracking. If you are here, that is between you and the page.",
+  },
+  {
+    n: "04",
+    title: "Keep what hums.",
+    body: "A film, a record, a book, a machine. If it keeps making noise in the room after it ends, it stays.",
+  },
+];
+---
+
+<Base
+  title="Observer — Crvzs"
+  description="What Observer OS is, what it refuses, and where else to find Crvzs."
+>
+  <PageHeader
+    index="07"
+    kicker="Observer"
+    title="A witness with a shelf."
+    lede="Observer OS is a personal archive of films, records, books, games, and the machines that hold them. It lives in a rain-streaked room in Hungary."
+  >
+    <dl class="page-meta">
+      <div>
+        <dt>Observations</dt>
+        <dd>{archiveCount}</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Hungary</dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd>bb@crvzs.xyz</dd>
+      </div>
+    </dl>
+  </PageHeader>
+
+  <div class="page-body wrap">
+    <section class="page-section" aria-labelledby="what-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">01 / What this is</span>
+          <h2 class="page-section__title" id="what-title">Not a portfolio. An archive.</h2>
+        </div>
+        <p class="page-section__note">
+          The difference matters: a portfolio argues for the maker. An archive
+          argues for the thing kept.
+        </p>
+      </div>
+
+      <div class="prose">
+        <p>
+          I am not a critic. I am a witness with a shelf. Nothing here is ranked
+          for you, nothing is for sale, and nothing is sponsored. The films,
+          records, books, and games are here because they kept showing up in the
+          work long after they were finished.
+        </p>
+        <p>
+          The site is called Observer OS because the act of keeping is the
+          project. It is a small operating system for attention: one page at a
+          time, one category at a time, with the seams visible. If something
+          sends you looking for a film, a record, or a slightly better DAC, the
+          archive has done its job.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="rules-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">02 / House rules</span>
+          <h2 class="page-section__title" id="rules-title">Four rules.</h2>
+        </div>
+        <p class="page-section__note">
+          The constraints are the design. Everything else follows from them.
+        </p>
+      </div>
+
+      <ol class="rules">
+        {
+          rules.map((rule) => (
+            <li class="rule-card">
+              <span class="rule-card__n">{rule.n}</span>
+              <h3 class="rule-card__title">{rule.title}</h3>
+              <p class="rule-card__body">{rule.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="page-section" aria-labelledby="numbers-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">03 / Numbers</span>
+          <h2 class="page-section__title" id="numbers-title">The archive, counted.</h2>
+        </div>
+        <p class="page-section__note">
+          {archiveCount} observations in total. No growth chart, no vanity
+          metrics — just the current state of the shelf.
+        </p>
+      </div>
+
+      <dl class="numbers">
+        {
+          numbers.map((item) => (
+            <div class="numbers__item">
+              <dt>{item.label}</dt>
+              <dd>{String(item.value).padStart(2, "0")}</dd>
+            </div>
+          ))
+        }
+        <div class="numbers__item numbers__item--total">
+          <dt>Total</dt>
+          <dd>{archiveCount}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="page-section" aria-labelledby="now-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">04 / Now</span>
+          <h2 class="page-section__title" id="now-title">Current status.</h2>
+        </div>
+        <p class="page-section__note">
+          A hand-written snapshot, not a live feed. It changes when something
+          actually changes.
+        </p>
+      </div>
+
+      <aside class="now terminal terminal--scan" aria-label="Current status">
+        <div class="now__head">
+          <span>Now</span>
+          <time datetime={now.updated}>{formatDate(now.updated)}</time>
+        </div>
+        <dl class="now__list">
+          <div>
+            <dt>Listening</dt>
+            <dd>“{now.listening.title}” — {now.listening.artist}</dd>
+          </div>
+          <div>
+            <dt>Building</dt>
+            <dd>{now.building}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{now.status}</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="page-section" aria-labelledby="elsewhere-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">05 / Elsewhere</span>
+          <h2 class="page-section__title" id="elsewhere-title">Other rooms.</h2>
+        </div>
+        <p class="page-section__note">
+          The archive is the source. These are the places it points to.
+        </p>
+      </div>
+
+      <div class="elsewhere">
+        <div class="elsewhere__group">
+          <p class="elsewhere__label">Outbound</p>
+          <ul class="elsewhere__list">
+            {
+              elsewhere.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    target={link.href.startsWith("http") ? "_blank" : undefined}
+                  >
+                    {link.label}
+                    <span aria-hidden="true">
+                      {link.href.startsWith("http") ? "↗" : "→"}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="elsewhere__group">
+          <p class="elsewhere__label">This site</p>
+          <ul class="elsewhere__list">
+            {
+              archive.map((page) => (
+                <li>
+                  <a href={page.href}>
+                    {page.label}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <p class="elsewhere__foot">
+        Questions, corrections, or takedown requests:
+        {" "}
+        <a href="mailto:bb@crvzs.xyz">bb@crvzs.xyz</a>.
+        No cookies, no analytics, no accounts. <a href="/legal/">Legal</a> ·
+        <a href="/colophon/">Colophon</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .prose {
+    max-width: 68ch;
+    color: var(--bone-300);
+    font-size: var(--text-md);
+    line-height: 1.75;
+  }
+
+  .prose p + p {
+    margin-top: 1.1em;
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .rule-card {
+    padding: 22px 22px 24px;
+    background: var(--ink-850);
+    border: 1px solid var(--line);
+  }
+
+  .rule-card__n {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--sodium-500);
+  }
+
+  .rule-card__title {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 48;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .rule-card__body {
+    margin-top: 10px;
+    max-width: 40ch;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .numbers__item {
+    padding: 18px 20px 20px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .numbers__item dt {
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .numbers__item dd {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--bone-100);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .numbers__item--total dd {
+    color: var(--sodium-500);
+  }
+
+  .now {
+    max-width: 520px;
+    padding: 20px;
+    background: var(--ink-950);
+  }
+
+  .now__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .now__head time {
+    color: var(--bone-500);
+    font-size: 8px;
+  }
+
+  .now__list {
+    margin-top: 6px;
+  }
+
+  .now__list > div {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line-faint);
+  }
+
+  .now__list > div:last-child {
+    border-bottom: 0;
+  }
+
+  .now__list dt {
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .now__list dd {
+    margin-top: 4px;
+    color: var(--bone-100);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .elsewhere {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px clamp(24px, 4vw, 56px);
+  }
+
+  .elsewhere__group {
+    min-width: 0;
+  }
+
+  .elsewhere__label {
+    margin-bottom: 8px;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .elsewhere__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .elsewhere__list li {
+    border-bottom: 1px solid var(--line-faint);
+  }
+
+  .elsewhere__list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 0;
+    font-family: var(--font-data);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone-300);
+  }
+
+  .elsewhere__list a span {
+    color: var(--bone-700);
+  }
+
+  .elsewhere__list a:hover {
+    color: var(--sodium-500);
+  }
+
+  .elsewhere__foot {
+    max-width: 70ch;
+    margin-top: 21px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-data);
+    font-size: 10px;
+    line-height: 1.7;
+    color: var(--bone-500);
+  }
+
+  @media (max-width: 760px) {
+    .rules {
+      grid-template-columns: 1fr;
+    }
+
+    .numbers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .elsewhere {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

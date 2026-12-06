@@ -1,0 +1,386 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { canon, liked, queue, formatNumber } from "../lib/data";
+
+const ledger = [...liked].sort((a, b) =>
+  a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
+);
+---
+
+<Base
+  title="Film — Crvzs"
+  description="The canon, the watchlist, and the full liked ledger. A personal film archive kept by Crvzs."
+>
+  <PageHeader
+    index="01"
+    kicker="Film"
+    title="Everything I watched and kept."
+    lede="Four films form the canon. Seventeen sit in the queue. The rest is a ledger of everything that earned a like — kept alphabetical, not ranked."
+  >
+    <dl class="page-meta">
+      <div>
+        <dt>Canon</dt>
+        <dd>{String(canon.length).padStart(2, "0")}</dd>
+      </div>
+      <div>
+        <dt>Liked</dt>
+        <dd>{formatNumber(liked.length)}</dd>
+      </div>
+      <div>
+        <dt>Queue</dt>
+        <dd>{formatNumber(queue.length)}</dd>
+      </div>
+      <div>
+        <dt>Source</dt>
+        <dd>Letterboxd</dd>
+      </div>
+    </dl>
+  </PageHeader>
+
+  <div class="page-body wrap">
+    <section class="page-section" aria-labelledby="canon-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">01 / Canon</span>
+          <h2 class="page-section__title" id="canon-title">The films that stayed.</h2>
+        </div>
+        <p class="page-section__note">
+          Not a ranking. Not recent activity. These are the ones that keep
+          returning when the room goes quiet.
+        </p>
+      </div>
+
+      <ol class="canon-list">
+        {
+          canon.map((film, index) => (
+            <li class="canon-row">
+              <span class="canon-row__n">{String(index + 1).padStart(2, "0")}</span>
+              <div class="canon-row__main">
+                <h3 class="canon-row__title">
+                  <a
+                    href={`https://letterboxd.com/film/${film.slug}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {film.title}
+                    <span class="sr-only"> on Letterboxd</span>
+                  </a>
+                </h3>
+                <p class="canon-row__meta">
+                  {film.director} · {film.year}
+                </p>
+              </div>
+              <p class="canon-row__note">{film.note}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="page-section" id="queue" aria-labelledby="queue-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">02 / Queue</span>
+          <h2 class="page-section__title" id="queue-title">Seventeen promises.</h2>
+        </div>
+        <p class="page-section__note">
+          The watchlist is a stack of films I have decided to owe myself. The
+          order is the order.
+        </p>
+      </div>
+
+      <ol class="queue-list">
+        {
+          queue.map((film, index) => (
+            <li class="queue-row">
+              <span class="queue-row__n">{String(index + 1).padStart(2, "0")}</span>
+              <span class="queue-row__title">{film.title}</span>
+              <span class="queue-row__year">{film.year}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="page-section" aria-labelledby="ledger-title">
+      <details class="ledger">
+        <summary class="ledger__summary">
+          <div>
+            <span class="section__num">03 / Ledger</span>
+            <h2 class="page-section__title" id="ledger-title">The Ledger</h2>
+          </div>
+          <span class="ledger__toggle">
+            <span class="ledger__count">{formatNumber(liked.length)} titles</span>
+            <span class="ledger__icon" aria-hidden="true">+</span>
+          </span>
+        </summary>
+
+        <div class="ledger__body">
+          <p class="ledger__note">
+            Every film liked on Letterboxd, in alphabetical order. No scores, no
+            commentary — those live on the profile.
+          </p>
+
+          <ol class="ledger__list">
+            {
+              ledger.map((film) => (
+                <li>
+                  <a
+                    href={`https://letterboxd.com/film/${film.slug}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {film.title}
+                  </a>
+                  <span>{film.year}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <a
+            class="ledger__link"
+            href="https://letterboxd.com/crvzs/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Full profile on Letterboxd <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </details>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .canon-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .canon-row {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 16px 28px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .canon-row__n {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--sodium-500);
+  }
+
+  .canon-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .canon-row__title a {
+    text-decoration: none;
+  }
+
+  .canon-row__title a:hover {
+    color: var(--sodium-500);
+  }
+
+  .canon-row__meta {
+    margin-top: 7px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .canon-row__note {
+    color: var(--bone-300);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .queue-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 56px);
+    border-top: 1px solid var(--line);
+  }
+
+  .queue-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-faint);
+  }
+
+  .queue-row__n {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--bone-700);
+  }
+
+  .queue-row__title {
+    font-size: var(--text-base);
+    line-height: 1.4;
+  }
+
+  .queue-row__year {
+    font-family: var(--font-data);
+    font-size: 10px;
+    color: var(--bone-500);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ledger__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .ledger__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ledger__summary:hover .page-section__title {
+    color: var(--sodium-500);
+  }
+
+  .ledger__summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .ledger__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+    white-space: nowrap;
+  }
+
+  .ledger__icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--line-strong);
+    font-size: 14px;
+    color: var(--sodium-500);
+    transition: transform var(--dur-2) var(--ease);
+  }
+
+  .ledger[open] .ledger__icon {
+    transform: rotate(45deg);
+  }
+
+  .ledger__body {
+    padding-block: 8px 28px;
+  }
+
+  .ledger__note {
+    max-width: 58ch;
+    margin-bottom: 20px;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+  }
+
+  .ledger__list {
+    columns: 3;
+    column-gap: clamp(24px, 4vw, 56px);
+    border-top: 1px solid var(--line-faint);
+  }
+
+  .ledger__list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line-faint);
+    break-inside: avoid;
+  }
+
+  .ledger__list a {
+    min-width: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .ledger__list span {
+    flex: none;
+    font-family: var(--font-data);
+    font-size: 9px;
+    color: var(--bone-700);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger__link {
+    display: inline-block;
+    margin-top: 22px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+    text-decoration: none;
+  }
+
+  @media (max-width: 820px) {
+    .canon-row {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .canon-row__note {
+      grid-column: 2;
+      margin-top: 4px;
+    }
+
+    .queue-list {
+      grid-template-columns: 1fr;
+    }
+
+    .ledger__list {
+      columns: 2;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .ledger__list {
+      columns: 1;
+    }
+
+    .ledger__summary {
+      align-items: flex-start;
+    }
+
+    .ledger__count {
+      display: none;
+    }
+  }
+</style>

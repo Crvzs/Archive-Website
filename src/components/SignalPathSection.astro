@@ -1,0 +1,163 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { gear } from "../lib/data";
+
+const stageLabels = ["Source", "Conversion", "Amplification", "Air"];
+const stages = stageLabels.map((label, index) => ({
+  n: index + 1,
+  label,
+  items: gear.filter((item) => item.stage === index + 1),
+}));
+---
+
+<section class="section" id="signal-path">
+  <div class="wrap">
+    <SectionHeader num="08" kicker="Signal Path" title="Source → conversion → amplification → air.">
+      <p slot="aside">
+        The room is the last component. This is the chain that fills it.
+        <a href="/gear/">Walk the full signal path →</a>
+      </p>
+    </SectionHeader>
+
+    <ol class="rack">
+      {
+        stages.map((stage) => (
+          <li class="rack__stage">
+            <span class="rack__n">{String(stage.n).padStart(2, "0")}</span>
+            <span class="rack__label">{stage.label}</span>
+            <div class="rack__items">
+              {stage.items.map((item) => (
+                <div class="rack__item">
+                  <p class="rack__model">{item.model}</p>
+                  <p class="rack__kind">{item.kind}</p>
+                  <p class="rack__note">{item.note}</p>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="rack__foot mono">END OF CHAIN / THE ROOM DECIDES</p>
+  </div>
+</section>
+
+<style>
+  .rack {
+    border-top: 1px solid var(--line);
+  }
+
+  .rack__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 170px minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rack__stage::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 9px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .rack__n {
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    justify-self: start;
+    padding-block: 2px;
+    background: var(--ink-900);
+    font-family: var(--font-data);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--sodium-500);
+  }
+
+  .rack__label {
+    padding-top: 3px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .rack__items {
+    display: grid;
+    gap: 16px;
+  }
+
+  .rack__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 24px;
+    align-items: baseline;
+  }
+
+  .rack__model {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 48;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .rack__kind {
+    grid-column: 1;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .rack__note {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .rack__foot {
+    margin-top: 18px;
+    color: var(--bone-700);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .rack__stage {
+      grid-template-columns: 34px minmax(0, 1fr);
+    }
+
+    .rack__label {
+      grid-column: 2;
+    }
+
+    .rack__items {
+      grid-column: 2;
+    }
+
+    .rack__stage::before {
+      inset-inline-start: 7px;
+    }
+
+    .rack__item {
+      grid-template-columns: 1fr;
+    }
+
+    .rack__note {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>

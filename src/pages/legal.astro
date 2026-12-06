@@ -1,0 +1,137 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Legal — Crvzs"
+  description="Legal information for crvzs.xyz: a private, non-commercial personal archive with no cookies, analytics, or accounts."
+>
+  <article class="legal">
+    <div class="wrap legal__inner">
+      <p class="eyebrow">Legal / Privacy</p>
+      <h1 class="legal__title">A private archive, plainly stated.</h1>
+
+      <section class="legal__section">
+        <h2>What this site is</h2>
+        <p>
+          crvzs.xyz is a private, non-commercial personal archive. It does not
+          sell products, run advertising, offer subscriptions, or provide a
+          commercial service. It exists to record what its author watches,
+          reads, listens to, plays, and builds.
+        </p>
+      </section>
+
+      <section class="legal__section">
+        <h2>Cookies and analytics</h2>
+        <p>
+          There are no cookies, no analytics, no tracking pixels, no accounts,
+          and no consent banner. No profile is built about you. Nothing follows
+          you after you leave.
+        </p>
+      </section>
+
+      <section class="legal__section">
+        <h2>Hosting and server logs</h2>
+        <p>
+          The site is served by Vercel Inc. (United States). Like any web
+          server, Vercel processes standard request data — IP address, user
+          agent, timestamp, and requested URL — to deliver the site and protect
+          it from abuse. That processing is based on legitimate interest under
+          Art. 6(1)(f) GDPR. Vercel's own privacy policy governs that data.
+        </p>
+      </section>
+
+      <section class="legal__section">
+        <h2>External links</h2>
+        <p>
+          Links to Letterboxd, Musicboard, Backloggd, GitHub, and other sites
+          leave this archive. Those services have their own terms and privacy
+          policies. This site does not control them.
+        </p>
+      </section>
+
+      <section class="legal__section">
+        <h2>Copyright and attribution</h2>
+        <p>
+          Film, album, game, and book covers remain the property of their
+          respective rights holders and are used here for identification and
+          commentary. Review text is written by Crvzs and syndicated from
+          Musicboard. Site design and original text © 2026 Crvzs.
+        </p>
+      </section>
+
+      <section class="legal__section">
+        <h2>Contact</h2>
+        <p>
+          Questions, corrections, or takedown requests:
+          {" "}
+          <a href="mailto:bb@crvzs.xyz">bb@crvzs.xyz</a>.
+        </p>
+      </section>
+
+      <p class="legal__updated mono">Last updated 6 December 2026</p>
+
+      <a class="legal__back" href="/">← Back to the deck</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    padding-block: clamp(56px, 8vw, 120px);
+  }
+
+  .legal__inner {
+    max-width: 760px;
+  }
+
+  .legal__title {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 96;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .legal__section {
+    margin-top: clamp(28px, 4vw, 44px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal__section h2 {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .legal__section p {
+    margin-top: 10px;
+    max-width: 68ch;
+    color: var(--bone-300);
+    line-height: 1.7;
+  }
+
+  .legal__updated {
+    margin-top: 40px;
+    color: var(--bone-700);
+    text-transform: uppercase;
+  }
+
+  .legal__back {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone-500);
+  }
+</style>

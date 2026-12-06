@@ -1,0 +1,172 @@
+---
+import { archiveCount } from "../lib/data";
+
+const buttons = [
+  { label: "No cookies", tone: "cyan" },
+  { label: "Made in Hungary", tone: "magenta" },
+  { label: "Doom metal", tone: "yellow" },
+  { label: "Film grain", tone: "cobalt" },
+  { label: "Best 800×600", tone: "red" },
+];
+
+const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
+---
+
+<section class="reliquary" aria-label="Early web reliquary">
+  <div class="wrap reliquary__inner">
+    <div class="reliquary__buttons">
+      <picture class="reliquary__signal">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/textures/signal-still.png" />
+        <img
+          src="/textures/signal.gif"
+          alt="Observer signal badge"
+          width="88"
+          height="31"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+
+      {
+        buttons.map((button) => (
+          <span class={`web-btn web-btn--${button.tone}`}>{button.label}</span>
+        ))
+      }
+    </div>
+
+    <p class="reliquary__count">
+      <span>Observations</span>
+      <strong>{archiveCount}</strong>
+    </p>
+  </div>
+
+  <div class="reliquary__rainbow" aria-hidden="true">
+    {rainbow.map((tone) => <span class={`reliquary__seg reliquary__seg--${tone}`} />)}
+  </div>
+</section>
+
+<style>
+  .reliquary {
+    border-top: 1px solid var(--line);
+    background: var(--ink-950);
+  }
+
+  .reliquary__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 22px;
+  }
+
+  .reliquary__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .reliquary__signal img {
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+  }
+
+  .web-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 31px;
+    border: 1px solid currentColor;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1;
+    text-align: center;
+    padding: 3px;
+  }
+
+  .web-btn:hover {
+    background: currentColor;
+    color: var(--ink-900);
+  }
+
+  .web-btn--lime {
+    color: var(--web-lime);
+  }
+
+  .web-btn--cyan {
+    color: var(--web-cyan);
+  }
+
+  .web-btn--magenta {
+    color: var(--web-magenta);
+  }
+
+  .web-btn--yellow {
+    color: var(--web-yellow);
+  }
+
+  .web-btn--cobalt {
+    color: var(--web-cobalt);
+  }
+
+  .web-btn--red {
+    color: var(--web-red);
+  }
+
+  .reliquary__count {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .reliquary__count strong {
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--web-lime);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reliquary__rainbow {
+    display: flex;
+    height: 3px;
+  }
+
+  .reliquary__seg {
+    flex: 1;
+  }
+
+  .reliquary__seg--lime {
+    background: var(--web-lime);
+  }
+
+  .reliquary__seg--yellow {
+    background: var(--web-yellow);
+  }
+
+  .reliquary__seg--red {
+    background: var(--web-red);
+  }
+
+  .reliquary__seg--magenta {
+    background: var(--web-magenta);
+  }
+
+  .reliquary__seg--cobalt {
+    background: var(--web-cobalt);
+  }
+
+  .reliquary__seg--cyan {
+    background: var(--web-cyan);
+  }
+</style>

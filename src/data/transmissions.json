@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "glassworks",
+    "title": "Glassworks",
+    "year": 2026,
+    "seconds": 163,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "panel": "16:9",
+    "note": "A machine reaches for something human. The transmission frays."
+  },
+  {
+    "slug": "heroes",
+    "title": "Heroes",
+    "year": 2026,
+    "seconds": 92,
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "panel": "9:16",
+    "note": "Humans, unsupervised, recording. Nothing is learned."
+  },
+  {
+    "slug": "ocean-man",
+    "title": "Ocean_man",
+    "year": 2026,
+    "seconds": 65,
+    "width": 3840,
+    "height": 2160,
+    "fps": 30,
+    "panel": "9:16",
+    "note": "A costume, a camera, and no reason to stop."
+  }
+]

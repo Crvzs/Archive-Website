@@ -1,0 +1,62 @@
+---
+interface Props {
+  size?: "sm" | "md" | "lg";
+}
+
+const { size = "md" } = Astro.props;
+---
+
+<span class:list={["monogram", `monogram--${size}`]} aria-hidden="true">
+  <span class="monogram__b">B</span><span class="monogram__b monogram__b--accent">B</span>
+</span>
+
+<style>
+  .monogram {
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    place-content: center;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    color: var(--bone-100);
+    font-family: var(--font-display);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1;
+    letter-spacing: -0.08em;
+    user-select: none;
+  }
+
+  .monogram::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--line-faint);
+    pointer-events: none;
+  }
+
+  .monogram--sm {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .monogram--md {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .monogram--lg {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+  }
+
+  .monogram__b--accent {
+    color: var(--sodium-500);
+    margin-left: -0.04em;
+  }
+</style>

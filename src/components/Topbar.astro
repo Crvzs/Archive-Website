@@ -1,0 +1,262 @@
+---
+import Monogram from "./Monogram.astro";
+import { chapters, archive } from "../lib/nav";
+---
+
+<header class="topbar">
+  <a class="topbar__brand" href="/">
+    <Monogram size="sm" />
+    <span>Crvzs</span>
+  </a>
+  <button
+    class="topbar__toggle"
+    type="button"
+    data-open-index
+    aria-haspopup="dialog"
+    aria-controls="site-index"
+  >
+    Index
+  </button>
+</header>
+
+<dialog id="site-index" class="index" aria-labelledby="index-title">
+  <div class="index__head">
+    <p id="index-title" class="eyebrow">Observer OS / Index</p>
+    <button class="index__close" type="button" data-close-index aria-label="Close index">
+      Close
+    </button>
+  </div>
+
+  <nav aria-label="Chapters">
+    <ol class="index__list">
+      {
+        chapters.map((chapter) => (
+          <li>
+            <a href={chapter.href} data-index-link>
+              <span class="index__n">{chapter.n}</span>
+              <span>{chapter.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <nav class="index__pages" aria-label="Archive pages">
+    <p class="index__pages-head">Archive</p>
+    {
+      archive.map((page) => (
+        <a href={page.href} data-index-link>
+          {page.label}
+          <span aria-hidden="true">→</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <p class="index__foot">
+    No cookies. No analytics.
+    <a href="/legal/">Legal</a>
+    <a href="mailto:bb@crvzs.xyz">bb@crvzs.xyz</a>
+  </p>
+</dialog>
+
+<style>
+  .topbar {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding-inline: 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgb(8 10 8 / 0.92);
+    backdrop-filter: blur(10px);
+  }
+
+  @media (min-width: 960px) {
+    .topbar {
+      display: none;
+    }
+  }
+
+  .topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .topbar__toggle {
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-300);
+  }
+
+  .topbar__toggle:hover {
+    color: var(--sodium-500);
+    border-color: var(--sodium-500);
+  }
+
+  .index {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 20px 20px 28px;
+    border: 0;
+    background: var(--ink-900);
+    color: var(--bone-100);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .index::backdrop {
+    background: rgb(5 6 5 / 0.7);
+  }
+
+  .index__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .index__close {
+    padding: 8px 12px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-300);
+  }
+
+  .index__list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .index__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-faint);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 7vw, 34px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .index__list a:hover {
+    color: var(--sodium-500);
+  }
+
+  .index__n {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--sodium-500);
+  }
+
+  .index__pages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .index__pages a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line-faint);
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone-300);
+  }
+
+  .index__pages-head {
+    grid-column: 1 / -1;
+    padding-bottom: 4px;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .index__pages a span {
+    color: var(--bone-700);
+  }
+
+  .index__pages a:hover {
+    color: var(--sodium-500);
+  }
+
+  .index__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .index__foot a {
+    color: var(--bone-500);
+    text-decoration: none;
+  }
+
+  .index__foot a:hover {
+    color: var(--sodium-500);
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById("site-index") as HTMLDialogElement | null;
+  const openButton = document.querySelector("[data-open-index]");
+  const closeButton = document.querySelector("[data-close-index]");
+
+  openButton?.addEventListener("click", () => {
+    dialog?.showModal();
+  });
+
+  closeButton?.addEventListener("click", () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  dialog?.querySelectorAll("[data-index-link]").forEach((link) => {
+    link.addEventListener("click", () => dialog.close());
+  });
+</script>

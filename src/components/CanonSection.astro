@@ -1,0 +1,159 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { canon } from "../lib/data";
+---
+
+<section class="section" id="canon">
+  <div class="wrap">
+    <SectionHeader num="02" kicker="Canon" title="Four films I return to.">
+      <p slot="aside">
+        Make of that what you will. These are not a ranking, and they are not
+        recent activity. They are the ones that stayed.
+        <a href="/films/">Open the full film ledger →</a>
+      </p>
+    </SectionHeader>
+
+    <div class="canon">
+      {
+        canon.map((film, index) => (
+          <article class="canon__item">
+            <div class="canon__top">
+              <span class="canon__index">{String(index + 1).padStart(2, "0")}</span>
+              <span class="canon__meta">{film.year}</span>
+            </div>
+
+            <h3 class="canon__title">{film.title}</h3>
+            <p class="canon__director">{film.director}</p>
+            <p class="canon__note">{film.note}</p>
+
+            <a
+              class="canon__link"
+              href={`https://letterboxd.com/film/${film.slug}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              On Letterboxd <span aria-hidden="true">↗</span>
+              <span class="sr-only">: {film.title}</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .canon {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+
+  .canon__item {
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 20px 20px 24px;
+    border-inline-end: 1px solid var(--line);
+    transition: background-color var(--dur-2) var(--ease);
+  }
+
+  .canon__item:last-child {
+    border-inline-end: 0;
+  }
+
+  .canon__item:hover {
+    background: rgb(233 227 211 / 0.025);
+  }
+
+  .canon__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .canon__index {
+    color: var(--sodium-500);
+  }
+
+  .canon__title {
+    margin-top: clamp(28px, 4vw, 52px);
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .canon__director {
+    margin-top: 10px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .canon__note {
+    margin-top: 22px;
+    max-width: 26ch;
+    color: var(--bone-300);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .canon__link {
+    margin-top: auto;
+    padding-top: 22px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone-500);
+  }
+
+  .canon__link:hover {
+    color: var(--sodium-500);
+  }
+
+  @media (max-width: 1000px) {
+    .canon {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .canon__item:nth-child(2) {
+      border-inline-end: 0;
+    }
+
+    .canon__item:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .canon {
+      grid-template-columns: 1fr;
+    }
+
+    .canon__item {
+      min-height: 0;
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--line);
+      padding-inline: 0;
+    }
+
+    .canon__item:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

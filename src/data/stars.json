@@ -1,0 +1,98 @@
+[
+  {
+    "name": "google/elephant-goldfish-model",
+    "url": "https://github.com/google/elephant-goldfish-model",
+    "description": "Open-source plugin for designing and reviewing software with agents",
+    "language": "Python",
+    "stars": 25301,
+    "topics": ["agent-skills", "ai-agents", "developer-tools"]
+  },
+  {
+    "name": "DietrichGebert/ponytail",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "language": "JavaScript",
+    "stars": 205444,
+    "topics": ["agent-skills", "yagni", "developer-tools"]
+  },
+  {
+    "name": "Leonxlnx/unlazy",
+    "url": "https://github.com/Leonxlnx/unlazy",
+    "description": "Anti-laziness skill for AI agents. The Depth Tree method splits a task N layers deep and gives every leaf the full time budget of the whole task.",
+    "language": "JavaScript",
+    "stars": 4570,
+    "topics": ["ai-agents", "prompt-engineering", "productivity"]
+  },
+  {
+    "name": "heydamir/unslop",
+    "url": "https://github.com/heydamir/unslop",
+    "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+    "language": "JavaScript",
+    "stars": 26574,
+    "topics": ["design", "agent-skills"]
+  },
+  {
+    "name": "public-apis/public-apis",
+    "url": "https://github.com/public-apis/public-apis",
+    "description": "A collective list of free APIs",
+    "language": "Python",
+    "stars": 503134,
+    "topics": ["api", "open-source", "resources"]
+  },
+  {
+    "name": "cloudflare/security-audit-skill",
+    "url": "https://github.com/cloudflare/security-audit-skill",
+    "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+    "language": "JavaScript",
+    "stars": 82563,
+    "topics": ["security", "agent-skills"]
+  },
+  {
+    "name": "gamedev-skills/awesome-gamedev-agent-skills",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "description": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and more.",
+    "language": "Python",
+    "stars": 13537,
+    "topics": ["game-dev", "agent-skills", "awesome-list"]
+  },
+  {
+    "name": "FortoGraphy/prism-download-manager",
+    "url": "https://github.com/FortoGraphy/prism-download-manager",
+    "description": "Free, open-source IDM alternative for Windows, macOS and Linux — up to 32 connections, browser integration, video and MP3 downloads, torrents, crash-safe resume.",
+    "language": "Rust",
+    "stars": 3588,
+    "topics": ["download-manager", "rust", "tauri"]
+  },
+  {
+    "name": "jwasham/coding-interview-university",
+    "url": "https://github.com/jwasham/coding-interview-university",
+    "description": "A complete computer science study plan to become a software engineer.",
+    "language": null,
+    "stars": 365408,
+    "topics": ["computer-science", "interview-prep", "study-plan"]
+  },
+  {
+    "name": "KytyPS5/KytyPS5",
+    "url": "https://github.com/KytyPS5/KytyPS5",
+    "description": "PlayStation 5 translation layer for Windows, Linux and macOS",
+    "language": "C++",
+    "stars": 13069,
+    "topics": ["ps5", "vulkan", "cpp"]
+  },
+  {
+    "name": "boykopovar/AnyPS5",
+    "url": "https://github.com/boykopovar/AnyPS5",
+    "description": "Tool for automatic PS5 executables porting to Linux and Windows",
+    "language": "C++",
+    "stars": 63764,
+    "topics": ["ps5", "game-porting", "vulkan"]
+  },
+  {
+    "name": "net-merge/net-merge",
+    "url": "https://github.com/net-merge/net-merge",
+    "description": "Use all your internet connections at once on Windows, macOS, Linux and Android: per-connection load balancing over Wi-Fi, Ethernet, mobile data and phone tethers.",
+    "language": "Go",
+    "stars": 4672,
+    "topics": ["networking", "load-balancing", "golang"]
+  }
+]

@@ -1,0 +1,354 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { transmissions, formatDuration } from "../lib/data";
+
+const accents = [
+  "var(--web-cyan)",
+  "var(--web-magenta)",
+  "var(--web-lime)",
+];
+---
+
+<Base
+  title="Transmissions — Crvzs"
+  description="Three short edits. Found footage, title cards, and no clean exits. Part of the Crvzs archive."
+>
+  <PageHeader
+    index="05"
+    kicker="Transmissions"
+    title="Short edits. No clean exits."
+    lede="Three cuts from the same rain. One is a machine learning to want; the other two are humans with a camera and no supervision."
+  >
+    <dl class="page-meta">
+      <div>
+        <dt>Edits</dt>
+        <dd>{String(transmissions.length).padStart(2, "0")}</dd>
+      </div>
+      <div>
+        <dt>Web target</dt>
+        <dd>1080p</dd>
+      </div>
+      <div>
+        <dt>Autoplay</dt>
+        <dd>Off</dd>
+      </div>
+    </dl>
+  </PageHeader>
+
+  <div class="page-body wrap">
+    <section class="page-section" aria-labelledby="cuts-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">01 / Reel</span>
+          <h2 class="page-section__title" id="cuts-title">The reel.</h2>
+        </div>
+        <p class="page-section__note">
+          Title cards, not frames. The cuts are offline while the web encodes are
+          prepared; nothing here pretends to be a player.
+        </p>
+      </div>
+
+      <div class="tx-list">
+        {
+          transmissions.map((tx, index) => (
+            <article
+              class="tx"
+              style={`--accent:${accents[index % accents.length]}`}
+            >
+              <div class="tx__frame">
+                <div
+                  class:list={[
+                    "tx__panel",
+                    "terminal",
+                    "terminal--scan",
+                    tx.panel === "9:16" && "tx__panel--portrait",
+                  ]}
+                >
+                  <span class="tx__code">TX-{String(index + 1).padStart(2, "0")}</span>
+                  <span class="tx__panel-title">{tx.title}</span>
+                  <span class="tx__panel-foot">Title card / not the film</span>
+                </div>
+              </div>
+
+              <div class="tx__body">
+                <div class="tx__top">
+                  <span class="tx__id">TX-{String(index + 1).padStart(2, "0")}</span>
+                  <span class="tx__panel-tag">{tx.panel}</span>
+                </div>
+
+                <h3 class="tx__title">{tx.title}</h3>
+                <p class="tx__note">{tx.note}</p>
+
+                <dl class="tx__meta">
+                  <div>
+                    <dt>Runtime</dt>
+                    <dd>{formatDuration(tx.seconds)}</dd>
+                  </div>
+                  <div>
+                    <dt>Source</dt>
+                    <dd>{tx.width}×{tx.height}</dd>
+                  </div>
+                  <div>
+                    <dt>Rate</dt>
+                    <dd>{tx.fps} fps</dd>
+                  </div>
+                  <div>
+                    <dt>Year</dt>
+                    <dd>{tx.year}</dd>
+                  </div>
+                </dl>
+
+                <p class="tx__status">
+                  <span class="tx__dot" aria-hidden="true" />
+                  Web encode pending · no player yet
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <span class="section__num">02 / Method</span>
+      <h2 class="closing__title" id="closing-title">Nothing autoplays.</h2>
+      <p class="closing__body">
+        The originals stay offline. When a cut is ready, it gets a poster and a
+        player that waits to be asked. Until then the reel is a list of things
+        that exist, not a promise about when they will arrive.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .tx-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .tx {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(28px, 4vw, 44px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tx__frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    padding: 18px;
+    background:
+      linear-gradient(135deg, rgb(233 227 211 / 0.03), transparent 60%),
+      var(--ink-850);
+    border: 1px solid var(--line);
+  }
+
+  .tx__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 14px 16px;
+    background:
+      radial-gradient(
+        120% 150% at 50% 120%,
+        color-mix(in srgb, var(--accent) 26%, transparent),
+        transparent 68%
+      ),
+      linear-gradient(160deg, var(--ink-800), var(--ink-950));
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+    overflow: hidden;
+  }
+
+  .tx__panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(233 227 211 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(233 227 211 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    opacity: 0.5;
+  }
+
+  .tx__panel--portrait {
+    width: auto;
+    max-width: 100%;
+    height: min(370px, 58vw);
+    aspect-ratio: 9 / 16;
+  }
+
+  .tx__code,
+  .tx__panel-foot {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .tx__code {
+    color: var(--accent);
+  }
+
+  .tx__panel-title {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--bone-100);
+    text-align: center;
+    padding-inline: 8px;
+  }
+
+  .tx__panel-foot {
+    text-align: right;
+  }
+
+  .tx__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tx__id {
+    color: var(--accent);
+  }
+
+  .tx__panel-tag {
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    font-size: 8px;
+    color: var(--bone-500);
+  }
+
+  .tx__title {
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .tx__note {
+    margin-top: 12px;
+    max-width: 46ch;
+    color: var(--bone-300);
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  .tx__meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-faint);
+  }
+
+  .tx__meta dt {
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .tx__meta dd {
+    margin-top: 3px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    color: var(--bone-300);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tx__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .tx__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--sodium-500);
+  }
+
+  .closing {
+    max-width: 820px;
+  }
+
+  .closing__title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 96;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .closing__body {
+    margin-top: 18px;
+    max-width: 62ch;
+    color: var(--bone-300);
+    font-size: var(--text-md);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 820px) {
+    .tx {
+      grid-template-columns: 1fr;
+    }
+
+    .tx__frame {
+      min-height: 0;
+    }
+
+    .tx__panel--portrait {
+      width: min(240px, 78%);
+      max-width: none;
+      height: auto;
+      aspect-ratio: 9 / 16;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .tx__meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

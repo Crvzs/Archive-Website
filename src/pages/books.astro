@@ -1,0 +1,204 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { books } from "../lib/data";
+
+const accents = [
+  "var(--sodium-500)",
+  "var(--verdigris-500)",
+  "var(--rain-500)",
+  "var(--blood-400)",
+  "var(--sodium-700)",
+];
+
+const originalLang = (slug: string) => {
+  if (slug === "no-longer-human") return "ja";
+  if (slug === "satantango") return "hu";
+  return "fr";
+};
+
+const translated = books.filter((book) => book.originalTitle).length;
+---
+
+<Base
+  title="Books — Crvzs"
+  description="Five books that left a mark, with notes on what stayed. Part of the Crvzs archive."
+>
+  <PageHeader
+    index="03"
+    kicker="Books"
+    title="Five books that left a mark."
+    lede="One of them is a warning. They are here because they keep showing up in the work, not because they are good for me."
+  >
+    <dl class="page-meta">
+      <div>
+        <dt>Volumes</dt>
+        <dd>{String(books.length).padStart(2, "0")}</dd>
+      </div>
+      <div>
+        <dt>Original titles</dt>
+        <dd>{String(translated).padStart(2, "0")}</dd>
+      </div>
+      <div>
+        <dt>Shelf</dt>
+        <dd>Personal</dd>
+      </div>
+    </dl>
+  </PageHeader>
+
+  <div class="page-body wrap">
+    <section class="page-section" aria-labelledby="shelf-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">01 / Shelf</span>
+          <h2 class="page-section__title" id="shelf-title">The shelf, annotated.</h2>
+        </div>
+        <p class="page-section__note">
+          Titles are given in English. The original is kept underneath where it
+          matters, because a translation is always also an interpretation.
+        </p>
+      </div>
+
+      <ol class="shelf-list">
+        {
+          books.map((book, index) => (
+            <li class="book-row" style={`--accent:${accents[index % accents.length]}`}>
+              <span class="book-row__spine" aria-hidden="true" />
+              <div class="book-row__main">
+                <span class="book-row__n">{String(index + 1).padStart(2, "0")}</span>
+                <h3 class="book-row__title">{book.title}</h3>
+                <p class="book-row__meta">
+                  {book.author} · {book.year}
+                </p>
+                {book.originalTitle && (
+                  <p class="book-row__original" lang={originalLang(book.slug)}>
+                    {book.originalTitle}
+                  </p>
+                )}
+              </div>
+              <p class="book-row__note">{book.note}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="closing" aria-labelledby="thread-title">
+      <span class="section__num">02 / Thread</span>
+      <h2 class="closing__title" id="thread-title">What they have in common.</h2>
+      <div class="closing__body">
+        <p>
+          A person dissolving into the surface of things. A trial that misses the
+          crime. A rock that must be pushed anyway. Rain that never stops falling
+          on a village that has already given up.
+        </p>
+        <p>
+          None of these books offer a way out. What they offer is attention —
+          the insistence that the looking itself is worth something, even when
+          the view is unbearable. That is the only argument this shelf makes.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .shelf-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .book-row {
+    display: grid;
+    grid-template-columns: 5px minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 20px clamp(20px, 3vw, 40px);
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .book-row__spine {
+    background: var(--accent);
+    opacity: 0.85;
+  }
+
+  .book-row__n {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--bone-700);
+  }
+
+  .book-row__title {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.3vw, 2rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .book-row__meta {
+    margin-top: 7px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .book-row__original {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--bone-500);
+  }
+
+  .book-row__note {
+    align-self: center;
+    color: var(--bone-300);
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  .closing {
+    max-width: 860px;
+    padding-top: clamp(8px, 2vw, 24px);
+  }
+
+  .closing__title {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 96;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .closing__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 3vw, 40px);
+    margin-top: 22px;
+    color: var(--bone-300);
+    font-size: var(--text-md);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 760px) {
+    .book-row {
+      grid-template-columns: 4px minmax(0, 1fr);
+    }
+
+    .book-row__note {
+      grid-column: 2;
+    }
+
+    .closing__body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

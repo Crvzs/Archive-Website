@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "red-dead-redemption-2",
+    "title": "Red Dead Redemption 2",
+    "year": 2018,
+    "studio": "Rockstar Games",
+    "note": "A cowboy simulator about the end of a way of life."
+  },
+  {
+    "slug": "doom-the-dark-ages",
+    "title": "Doom: The Dark Ages",
+    "year": 2025,
+    "studio": "id Software",
+    "note": "A chainsaw through a cathedral."
+  },
+  {
+    "slug": "hotline-miami",
+    "title": "Hotline Miami",
+    "year": 2012,
+    "studio": "Dennaton Games",
+    "note": "Neon, synth, and consequence at sixty frames."
+  },
+  {
+    "slug": "cyberpunk-2077",
+    "title": "Cyberpunk 2077",
+    "year": 2020,
+    "studio": "CD Projekt Red",
+    "note": "The city is the antagonist."
+  }
+]

@@ -1,0 +1,19 @@
+---
+interface Props {
+  num: string;
+  kicker?: string;
+  title: string;
+}
+
+const { num, kicker, title } = Astro.props;
+---
+
+<header class="section__head">
+  <div>
+    <span class="section__num">{num}{kicker ? ` / ${kicker}` : ""}</span>
+    <h2 class="section__title">{title}</h2>
+  </div>
+  <div class="section__aside">
+    <slot name="aside" />
+  </div>
+</header>

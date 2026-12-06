@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "no-longer-human",
+    "title": "No Longer Human",
+    "originalTitle": "人間失格",
+    "author": "Osamu Dazai",
+    "year": 1948,
+    "note": "A manual for disappearing in plain sight."
+  },
+  {
+    "slug": "american-psycho",
+    "title": "American Psycho",
+    "author": "Bret Easton Ellis",
+    "year": 1991,
+    "note": "Every surface polished until the person underneath vanishes."
+  },
+  {
+    "slug": "the-stranger",
+    "title": "The Stranger",
+    "originalTitle": "L'Étranger",
+    "author": "Albert Camus",
+    "year": 1942,
+    "note": "The sun does the killing. The trial is just paperwork."
+  },
+  {
+    "slug": "the-myth-of-sisyphus",
+    "title": "The Myth of Sisyphus",
+    "originalTitle": "Le Mythe de Sisyphe",
+    "author": "Albert Camus",
+    "year": 1942,
+    "note": "The rock is the point. So is the walk back down."
+  },
+  {
+    "slug": "satantango",
+    "title": "Satantango",
+    "originalTitle": "Sátántangó",
+    "author": "László Krasznahorkai",
+    "year": 1985,
+    "note": "Rain, mud, and the slowest apocalypse in literature. It taught me that attention is a form of patience."
+  }
+]

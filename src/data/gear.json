@@ -1,0 +1,32 @@
+[
+  {
+    "model": "DVD player",
+    "kind": "Disc transport",
+    "note": "The oldest thing in the chain, still earning its place.",
+    "stage": 1
+  },
+  {
+    "model": "SMSL D1",
+    "kind": "DAC",
+    "note": "Conversion, quietly.",
+    "stage": 2
+  },
+  {
+    "model": "Yamaha RX-V379",
+    "kind": "AV receiver",
+    "note": "The switchboard. Everything ends here.",
+    "stage": 3
+  },
+  {
+    "model": "Wharfedale Diamond 8.2",
+    "kind": "Bookshelf speakers",
+    "note": "The room's last opinion.",
+    "stage": 4
+  },
+  {
+    "model": "Yamaha YST-SW012",
+    "kind": "Subwoofer",
+    "note": "The floor decides.",
+    "stage": 4
+  }
+]

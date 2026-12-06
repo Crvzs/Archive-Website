@@ -1,0 +1,104 @@
+{
+  "source": "musicboard",
+  "sourceUrl": "https://musicboard.app/crvzs/reviews",
+  "fetchedAt": "2026-12-06T02:23:45.730Z",
+  "staleAfterHours": 36,
+  "items": [
+    {
+      "id": "6748659",
+      "album": "Facelift",
+      "artist": "Alice in Chains",
+      "year": 1990,
+      "rating": 10,
+      "reviewTitle": "The Primal Heartbeat of Grunge",
+      "review": "While Dirt captures the soul of grunge's sorrow, Facelift is its primal, aggressive heartbeat. This is, without question, my favorite Alice in Chains release. A relentless sequence of anthems that never lets up. From the moment \"Bleed the Freak\" begins, Layne Staley’s vocals deliver a visceral impact that still sends chills down my spine. there is an urgency here that feels almost dangerous.\n\nThere is a specific kind of energy found in this record. A raw, unpolished, and fiercely aggressive spirit that perfectly encapsulates the chaotic emotions of youth. It’s the kind of music that demands a physical response, fueled by a sense of rebellion and grit. Whether it's the heavy sludge or the soaring vocal harmonies, Facelift is an essential, high-energy masterpiece that I find myself returning to multiple times a week.\n\n\n-Some songs on here make me feel like I could tear a horse apart after downing a six pack and smoking a pack of cigs :D",
+      "createdAt": "2026-12-05T13:48:49.913409Z",
+      "url": "https://musicboard.app/crvzs/review/album/facelift/alice-in-chains/",
+      "cover": "/covers/facelift.webp"
+    },
+    {
+      "id": "6748637",
+      "album": "Dirt",
+      "artist": "Alice in Chains",
+      "year": 1992,
+      "rating": 10,
+      "reviewTitle": "A Masterclass in Melancholy and Rage",
+      "review": "My journey through the grunge landscape led me to \"Rooster,\" but it was the haunting, visceral power of Layne Staley’s vocals that truly pulled me into the world of Dirt. This album is a masterclass in emotional duality. It captures a profound sense of anger and sorrow that feels less like performance and more like raw, unfiltered catharsis.\n\nThe songwriting here is nothing short of masterful. Tracks like \"Them Bones,\" \"Rain When I Die,\" and the hauntingly beautiful \"Would?\" serve as pillars of an album that balances heavy, sludge-influenced riffs with deep, melodic melancholy. Dirt did more than just introduce me to a great band. It served as the final, definitive seal on my love for the grunge genre, cementing its place as a permanent fixture in my musical identity.",
+      "createdAt": "2026-12-05T13:37:39.590452Z",
+      "url": "https://musicboard.app/crvzs/review/album/dirt/alice-in-chains/",
+      "cover": "/covers/dirt.webp"
+    },
+    {
+      "id": "6748612",
+      "album": "Dopethrone",
+      "artist": "Electric Wizard",
+      "year": 2000,
+      "rating": 10,
+      "reviewTitle": "Riffs That Move Tectonic Plates",
+      "review": "If Black Sabbath provided the blueprint, Dopethrone is the absolute demolition. Following my descent into the world of metal via Paranoid, I stumbled upon Electric Wizard completely blind and the experience was nothing short of a sonic assault. This isn't just heavy, it is crushing. The riffs move with the unstoppable, tectonic weight of a giant tank, pulverizing everything in its path with a slow, deliberate momentum that defines the very essence of Doom Metal.\n\nWhile many have debated the title of \"the heaviest band of all time,\" Dopethrone makes a compelling case for it. It is an uncompromising masterclass in stoner and doom metal. Tracks like \"Barbarian\" stand out as pillars of this crushing atmosphere. This album did more than just expand my taste. It fundamentally redirected my musical trajectory, opening a portal into the depths of Doom that I have no intention of closing. For me, Dopethrone isn't just an album, it is the definitive standard for the genre.",
+      "createdAt": "2026-12-05T13:26:52.736654Z",
+      "url": "https://musicboard.app/crvzs/review/album/dopethrone/electric-wizard/",
+      "cover": "/covers/dopethrone.webp"
+    },
+    {
+      "id": "6748568",
+      "album": "Paranoid",
+      "artist": "Black Sabbath",
+      "year": 1970,
+      "rating": 9,
+      "reviewTitle": "Architects of Iron and Doom",
+      "review": "If Nevermind was my gateway to grunge, Paranoid was my entry point into the world of heavy metal. It is a remarkably accessible record that manages to balance sheer heaviness with an incredible sense of variety. Beyond the crushing weight of the riffs, which are instantly recognizable for very good reason, the album explores surprisingly profound themes of war and political unrest, giving it a depth that many of its contemporaries lacked.\n\nWhile the heavyweights like \"War Pigs,\" \"Paranoid,\" and \"Iron Man\" provide the foundation, I find the true brilliance lies in the tracks that pushed the boundaries of what metal could be. \"Electric Funeral\" and \"Planet Caravan\" carry a unique sonic DNA. A blend of doom and psychedelic experimentation, that helped shape entire subgenres. Black Sabbath isn't just a great band, they are the architects of a movement, and Paranoid is their definitive blueprint.",
+      "createdAt": "2026-12-05T13:09:23.010281Z",
+      "url": "https://musicboard.app/crvzs/review/album/paranoid-4/black-sabbath/",
+      "cover": "/covers/paranoid.webp"
+    },
+    {
+      "id": "6748536",
+      "album": "Incesticide",
+      "artist": "Nirvana",
+      "year": 1992,
+      "rating": 6,
+      "reviewTitle": "Rarities and Rough Edges",
+      "review": "While I’ve found immense value in the Nirvana trilogy, Incesticide has proven to be a much more difficult listen. As a collection of B-sides and rarities, it suffers from the inherent fragmentation that comes with the compilation format; while the band's DNA is present in every track, the album feels somewhat disjointed and \"all over the place\" compared to their cohesive studio efforts.\n\nThere is a theory to be found here, that this release served as a way to satisfy the massive influx of new fans following Nevermind without committing to a full-length studio cycle. While it contains flashes of brilliance, I find myself struggling with the lack of a singular vision. It remains a fascinating piece of media to own for the sake of completeness, but in terms of daily listening, it lacks the focused impact that makes their main albums so essential.",
+      "createdAt": "2026-12-05T12:56:24.755188Z",
+      "url": "https://musicboard.app/crvzs/review/album/incesticide/nirvana/",
+      "cover": "/covers/incesticide.webp"
+    },
+    {
+      "id": "6748507",
+      "album": "Bleach",
+      "artist": "Nirvana",
+      "year": 1989,
+      "rating": 7,
+      "reviewTitle": "Finding Their Footing",
+      "review": "Completing the trilogy by revisiting Bleach feels like looking at the blueprint for a revolution. It is clearly an album of a band still finding its footing. A raw, unrefined collection of ideas that lacks the polished precision of their later work. While it may not possess the immediate, iconic impact of Nevermind or the visceral intensity of In Utero, there is something deeply compelling about hearing Nirvana in their most developmental stage.\n\nThe album serves as a fascinating precursor to everything that followed; you can hear the seeds of their future greatness planted in tracks like \"Like a Girl\" and \"Floyd the Barber\". It isn't quite as memorable or cohesive as their subsequent masterpieces, but its lack of polish is precisely where its charm lies. Now that I have all three studio albums on my shelf, Bleach has earned its place. It’s the go-to choice when I want something unvarnished and unapologetically underground.",
+      "createdAt": "2026-12-05T12:46:58.151477Z",
+      "url": "https://musicboard.app/crvzs/review/album/bleach/nirvana/",
+      "cover": "/covers/bleach.webp"
+    },
+    {
+      "id": "6748494",
+      "album": "In Utero",
+      "artist": "Nirvana",
+      "year": 1993,
+      "rating": 8,
+      "reviewTitle": "Culling the Herd",
+      "review": "If Nevermind was the gateway, In Utero is the destination. After being captivated by their previous work, I went into this third studio album expecting more of the same, but instead found something far more abrasive and uncompromising. It’s a record that feels intentionally designed to \"cull the herd\". A raw, gritty, and loud response to the massive influx of mainstream fans following Nevermind.\n\nInitially, the production felt so different it almost sounded like a different band entirely. However, as I sat with it, the unmistakable DNA of Nirvana began to emerge through the noise. The album strikes a fascinating balance between high-concept songwriting and visceral aggression. While \"Heart Shaped Box,\" \"Milk It,\" and \"Pennyroyal Tea\" stand out as undeniable pillars of their sound, the true magic lies in the nuances—the melodic vulnerability of \"Dumb\" and the chaotic, stripped-back energy of \"Very Ape.\" It is a challenging, beautiful, and essential evolution.",
+      "createdAt": "2026-12-05T12:35:58.600901Z",
+      "url": "https://musicboard.app/crvzs/review/album/in-utero-20th-anniversary-remaster/nirvana/",
+      "cover": "/covers/in-utero.webp"
+    },
+    {
+      "id": "6748476",
+      "album": "Nevermind",
+      "artist": "Nirvana",
+      "year": 1991,
+      "rating": 10,
+      "reviewTitle": "A Gateway to Grunge",
+      "review": "I first experienced Nevermind in its entirety on May 13th, 2026, and it was an instant obsession. While “Smells Like Teen Spirit” is undeniably the giant that overshadows much of this record due to heavy radio play, I find that its popularity only exists because the songwriting is fundamentally undeniable. In fact, the album’s massive success often distracts from deeper cuts like the melodic grit of “Drain You” or the raw, chaotic energy of “Territorial Pissings”.\n\nThere is a perfect tension here between radio-friendly hooks and gritty, garage-band rebellion that feels incredibly authentic. This wasn’t just an album for me, it was a gateway drug that pushed me to dive deeper into the 90’s grunge scene and rock music as a whole. It’s overplayed because it’s perfect. A masterclass in capturing teenage angst and raw energy.",
+      "createdAt": "2026-12-05T12:16:48.766980Z",
+      "url": "https://musicboard.app/crvzs/review/album/nevermind/nirvana/",
+      "cover": "/covers/nevermind.webp"
+    }
+  ]
+}

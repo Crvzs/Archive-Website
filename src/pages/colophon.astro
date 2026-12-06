@@ -1,0 +1,421 @@
+---
+import Base from "../layouts/Base.astro";
+import { archiveCount, counts, musicboard, formatDateTime } from "../lib/data";
+
+const palette = [
+  { name: "ink-900", hex: "#080A08", use: "Ground" },
+  { name: "ink-800", hex: "#0E110E", use: "Surface" },
+  { name: "ink-700", hex: "#151915", use: "Raised" },
+  { name: "bone-100", hex: "#E9E3D3", use: "Primary text" },
+  { name: "bone-300", hex: "#C9C1AE", use: "Secondary text" },
+  { name: "bone-500", hex: "#948C7A", use: "Muted" },
+  { name: "bone-700", hex: "#8A8270", use: "Faint text" },
+  { name: "sodium-500", hex: "#E3A34B", use: "Accent" },
+  { name: "verdigris-500", hex: "#6F8F7C", use: "Organic data" },
+  { name: "rain-500", hex: "#7C8B92", use: "Cool neutral" },
+  { name: "blood-400", hex: "#D46A5E", use: "Warning / like" },
+  { name: "paper-100", hex: "#E7DFC9", use: "Paper insert" },
+  { name: "web-lime", hex: "#B7FF3C", use: "Relic" },
+  { name: "web-cyan", hex: "#57E8E8", use: "Relic" },
+  { name: "web-magenta", hex: "#FF5BD1", use: "Relic" },
+  { name: "web-yellow", hex: "#FFE45C", use: "Relic" },
+  { name: "web-cobalt", hex: "#5B7CFF", use: "Relic" },
+  { name: "web-red", hex: "#FF5A4E", use: "Relic" },
+];
+---
+
+<Base
+  title="Colophon — Crvzs"
+  description="The design system, typefaces, textures, data sources, and build notes behind crvzs.xyz."
+>
+  <article class="colophon">
+    <div class="wrap colophon__inner">
+      <p class="eyebrow">Colophon / Design system</p>
+      <h1 class="colophon__title">The site is the specification.</h1>
+      <p class="colophon__lede">
+        Observer OS is built from ink, bone, sodium, and oxidized copper. Paper
+        is a physical insert, not a light theme. The early web is a relic layer
+        at the edges, not a costume for the whole thing.
+      </p>
+
+      <section class="block">
+        <h2 class="block__head">Palette / Sodium &amp; Soil</h2>
+        <ul class="swatches">
+          {
+            palette.map((color) => (
+              <li class="swatch">
+                <span class="swatch__chip" style={`background:${color.hex}`} aria-hidden="true" />
+                <span class="swatch__name">{color.name}</span>
+                <span class="swatch__hex">{color.hex}</span>
+                <span class="swatch__use">{color.use}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="block__note">
+          One accent in the chrome: sodium marks the active chapter, the primary
+          action, focus, and the one number that matters. No hue gradients on
+          surfaces. The only iridescence is the edge of a record.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2 class="block__head">Type / Three families, strict roles</h2>
+        <div class="type-grid">
+          <div class="type-card">
+            <p class="type-card__specimen type-card__specimen--fraunces">
+              I keep what hums.
+            </p>
+            <p class="type-card__name">Fraunces</p>
+            <p class="type-card__meta">
+              Display · variable · SOFT 100, WONK 1, opsz 144 · SIL OFL
+            </p>
+          </div>
+
+          <div class="type-card">
+            <p class="type-card__specimen type-card__specimen--archivo">
+              Film, sound, literature. Quietly set, exactly placed.
+            </p>
+            <p class="type-card__name">Archivo</p>
+            <p class="type-card__meta">
+              UI and body · variable · 400–600 · SIL OFL
+            </p>
+          </div>
+
+          <div class="type-card">
+            <p class="type-card__specimen type-card__specimen--mono">
+              00:01:32:14 · 9:16 · 10/10
+            </p>
+            <p class="type-card__name">Departure Mono</p>
+            <p class="type-card__meta">
+              Data, timecode, ratings · pixel mono · MIT
+            </p>
+          </div>
+        </div>
+        <p class="block__note">
+          Typefaces are self-hosted as WOFF2. License texts ship beside them in
+          <code>/fonts</code>.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2 class="block__head">Texture / Seasoning, not sauce</h2>
+        <ul class="texture-list">
+          <li>
+            <span class="texture-list__name">Grain</span>
+            <span class="texture-list__note">256px tile, 5% soft-light, static</span>
+          </li>
+          <li>
+            <span class="texture-list__name">Paper</span>
+            <span class="texture-list__note">512px tile, 6% multiply, paper inserts only</span>
+          </li>
+          <li>
+            <span class="texture-list__name">Perforation</span>
+            <span class="texture-list__note">CSS radial gradient, 14px pitch, the signature</span>
+          </li>
+          <li>
+            <span class="texture-list__name">Scanlines</span>
+            <span class="texture-list__note">1px / 3px, 35% opacity, terminal panels only</span>
+          </li>
+          <li>
+            <span class="texture-list__name">Signal</span>
+            <span class="texture-list__note">88×31 GIF, 2 KB, still frame under reduced motion</span>
+          </li>
+          <li>
+            <span class="texture-list__name">Rule</span>
+            <span class="texture-list__note">1px hairlines, never heavier than the structure</span>
+          </li>
+        </ul>
+        <p class="block__note">
+          Maximum two textures on one surface. Never over text above 5%. No
+          animated grain, no fake VHS noise.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2 class="block__head">Data / Snapshots, not runtime calls</h2>
+        <dl class="sources">
+          <div>
+            <dt>Musicboard</dt>
+            <dd>
+              {counts.reviews} reviews, fetched {formatDateTime(musicboard.fetchedAt)}.
+              Snapshot committed to the repository.
+            </dd>
+          </div>
+          <div>
+            <dt>Letterboxd</dt>
+            <dd>{counts.films} films across canon, queue, and liked. Manual JSON.</dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd>{counts.stars} starred repositories. Snapshot.</dd>
+          </div>
+          <div>
+            <dt>Backloggd</dt>
+            <dd>Four featured games. Outbound link only, no scraping.</dd>
+          </div>
+          <div>
+            <dt>Books and gear</dt>
+            <dd>Local JSON, transcribed from the shelf and the rack.</dd>
+          </div>
+        </dl>
+        <p class="block__note">
+          The site never calls a third party at runtime. When a snapshot is old,
+          it says so.
+        </p>
+      </section>
+
+      <section class="block">
+        <h2 class="block__head">Build</h2>
+        <p class="block__note">
+          Astro 7 static output, no framework runtime, vanilla CSS tokens, no
+          Tailwind, no CMS, no database, no cookies. Hosted on Vercel. Fonts are
+          self-hosted and subset. The archive holds {archiveCount} observations.
+        </p>
+      </section>
+
+      <p class="colophon__back">
+        <a href="/">← Back to the deck</a>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .colophon {
+    padding-block: clamp(56px, 8vw, 120px);
+  }
+
+  .colophon__inner {
+    max-width: 1120px;
+  }
+
+  .colophon__title {
+    margin-top: 16px;
+    max-width: 16ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 120;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+
+  .colophon__lede {
+    margin-top: 22px;
+    max-width: 62ch;
+    color: var(--bone-300);
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+
+  .block {
+    margin-top: clamp(36px, 5vw, 64px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .block__head {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .block__note {
+    margin-top: 18px;
+    max-width: 72ch;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .swatch {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    align-items: center;
+  }
+
+  .swatch__chip {
+    grid-column: 1 / -1;
+    height: 56px;
+    border: 1px solid var(--line);
+  }
+
+  .swatch__name {
+    font-family: var(--font-data);
+    font-size: 10px;
+    color: var(--bone-100);
+  }
+
+  .swatch__hex {
+    font-family: var(--font-data);
+    font-size: 9px;
+    color: var(--bone-700);
+  }
+
+  .swatch__use {
+    grid-column: 1 / -1;
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .type-card {
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: var(--ink-800);
+  }
+
+  .type-card__specimen {
+    min-height: 120px;
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    line-height: 1.1;
+  }
+
+  .type-card__specimen--fraunces {
+    font-family: var(--font-display);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    letter-spacing: -0.03em;
+  }
+
+  .type-card__specimen--archivo {
+    font-family: var(--font-ui);
+    font-weight: 400;
+  }
+
+  .type-card__specimen--mono {
+    font-family: var(--font-data);
+    font-size: 1rem;
+    line-height: 1.8;
+    letter-spacing: 0.06em;
+  }
+
+  .type-card__name {
+    margin-top: 14px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .type-card__meta {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--bone-500);
+  }
+
+  .texture-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-top: 18px;
+  }
+
+  .texture-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-faint);
+  }
+
+  .texture-list__name {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-100);
+  }
+
+  .texture-list__note {
+    color: var(--bone-500);
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  .sources {
+    margin-top: 18px;
+    display: grid;
+    gap: 0;
+  }
+
+  .sources > div {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-faint);
+  }
+
+  .sources dt {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .sources dd {
+    color: var(--bone-300);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .colophon__back {
+    margin-top: 48px;
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .colophon__back a {
+    text-decoration: none;
+    color: var(--bone-500);
+  }
+
+  @media (max-width: 900px) {
+    .swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .type-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .texture-list {
+      grid-template-columns: 1fr;
+    }
+
+    .sources > div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

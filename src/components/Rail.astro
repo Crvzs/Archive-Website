@@ -1,0 +1,225 @@
+---
+import Monogram from "./Monogram.astro";
+import { chapters, archive } from "../lib/nav";
+import { buildDate } from "../lib/data";
+---
+
+<aside class="rail" aria-label="Archive index">
+  <a class="rail__brand" href="/">
+    <Monogram />
+    <span class="rail__brand-text">
+      <span class="rail__name">Crvzs</span>
+      <span class="rail__system">Observer OS</span>
+    </span>
+  </a>
+
+  <nav class="rail__nav" aria-label="Chapters">
+    <ol>
+      {
+        chapters.map((chapter) => (
+          <li>
+            <a href={chapter.href}>
+              <span class="rail__n">{chapter.n}</span>
+              <span class="rail__label">{chapter.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <nav class="rail__nav rail__nav--pages" aria-label="Archive pages">
+    <p class="rail__nav-head">Archive</p>
+    <ol>
+      {
+        archive.map((page) => (
+          <li>
+            <a href={page.href}>
+              <span class="rail__tick" aria-hidden="true">·</span>
+              <span class="rail__label">{page.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <div class="rail__status">
+    <span class="rail__status-line">
+      <span class="rail__dot" aria-hidden="true"></span>
+      <span>Budapest</span>
+      <time datetime={new Date().toISOString()}>{buildDate}</time>
+    </span>
+    <a class="rail__legal" href="/legal/">No cookies. No tracking.</a>
+    <span class="rail__build">BUILD 2026.12 / v0.1</span>
+  </div>
+</aside>
+
+<style>
+  .rail {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 50;
+    display: none;
+    width: var(--rail);
+    padding: 22px 18px 18px;
+    border-inline-end: 1px solid var(--line);
+    background: var(--ink-850);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @media (min-width: 960px) {
+    .rail {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+  }
+
+  .rail__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .rail__brand:hover {
+    color: var(--bone-100);
+  }
+
+  .rail__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .rail__name {
+    font-family: var(--font-display);
+    font-size: 21px;
+    letter-spacing: -0.02em;
+  }
+
+  .rail__system {
+    margin-top: 3px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .rail__nav ol {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rail__nav-head {
+    margin-bottom: 8px;
+    padding-inline-start: 10px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .rail__nav--pages a {
+    border-inline-start-color: var(--line-faint);
+  }
+
+  .rail__tick {
+    color: var(--bone-700);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .rail__nav--pages a:hover .rail__tick,
+  .rail__nav--pages a:focus-visible .rail__tick {
+    color: var(--sodium-500);
+  }
+
+  .rail__nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 8px 7px 10px;
+    border-inline-start: 2px solid transparent;
+    font-family: var(--font-data);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone-500);
+    transition:
+      color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
+  }
+
+  .rail__nav a:hover,
+  .rail__nav a:focus-visible {
+    color: var(--bone-100);
+    border-inline-start-color: var(--sodium-500);
+    background: rgb(233 227 211 / 0.035);
+  }
+
+  .rail__n {
+    color: var(--bone-700);
+    font-size: 9px;
+    transition: color var(--dur-1) var(--ease);
+  }
+
+  .rail__nav a:hover .rail__n,
+  .rail__nav a:focus-visible .rail__n {
+    color: var(--sodium-500);
+  }
+
+  .rail__status {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .rail__status-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .rail__status-line time {
+    margin-inline-start: auto;
+    color: var(--bone-500);
+  }
+
+  .rail__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--verdigris-500);
+  }
+
+  .rail__legal {
+    color: var(--bone-500);
+    text-decoration: none;
+  }
+
+  .rail__legal:hover {
+    color: var(--sodium-500);
+  }
+
+  .rail__build {
+    color: var(--bone-700);
+  }
+</style>

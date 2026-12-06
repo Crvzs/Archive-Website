@@ -1,0 +1,44 @@
+---
+interface Props {
+  rating: number | null;
+  label?: string;
+}
+
+const { rating, label } = Astro.props;
+const value = rating ?? 0;
+const accessibleLabel = label ?? (rating === null ? "Unrated" : `${rating} out of 10`);
+---
+
+<div class="rating" role="img" aria-label={accessibleLabel}>
+  {
+    Array.from({ length: 10 }, (_, index) => (
+      <span class:list={["rating__seg", index < value && "is-on"]} aria-hidden="true" />
+    ))
+  }
+</div>
+
+<style>
+  .rating {
+    display: inline-flex;
+    gap: 3px;
+    align-items: stretch;
+  }
+
+  .rating__seg {
+    width: 10px;
+    height: 9px;
+    background: var(--ink-600);
+    border: 1px solid var(--ink-500);
+  }
+
+  .rating__seg.is-on {
+    background: var(--sodium-500);
+    border-color: var(--sodium-500);
+  }
+
+  @media (forced-colors: active) {
+    .rating__seg.is-on {
+      background: Highlight;
+    }
+  }
+</style>

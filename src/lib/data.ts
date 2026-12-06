@@ -1,0 +1,110 @@
+import filmsRaw from "../data/films.json";
+import gamesRaw from "../data/games.json";
+import booksRaw from "../data/books.json";
+import starsRaw from "../data/stars.json";
+import gearRaw from "../data/gear.json";
+import transmissionsRaw from "../data/transmissions.json";
+import musicboardRaw from "../data/musicboard.json";
+import nowRaw from "../data/now.json";
+
+import {
+  filmsSchema,
+  gameSchema,
+  bookSchema,
+  starSchema,
+  gearSchema,
+  transmissionSchema,
+  musicboardSchema,
+  nowSchema,
+} from "./schema";
+
+export const films = filmsSchema.parse(filmsRaw);
+export const games = gameSchema.array().parse(gamesRaw);
+export const books = bookSchema.array().parse(booksRaw);
+export const stars = starSchema.array().parse(starsRaw);
+export const gear = gearSchema.array().parse(gearRaw);
+export const transmissions = transmissionSchema.array().parse(transmissionsRaw);
+export const musicboard = musicboardSchema.parse(musicboardRaw);
+export const now = nowSchema.parse(nowRaw);
+
+export const canon = films.canon;
+export const queue = films.queue;
+export const liked = films.liked;
+export const reviews = [...musicboard.items].sort(
+  (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+);
+export const latestReview = reviews[0];
+export const previousReviews = reviews.slice(1);
+
+const uniqueFilms = new Set([
+  ...canon.map((film) => film.slug),
+  ...liked.map((film) => film.slug),
+  ...queue.map((film) => `queue:${film.title}:${film.year}`),
+]);
+
+export const counts = {
+  films: uniqueFilms.size,
+  reviews: reviews.length,
+  books: books.length,
+  games: games.length,
+  stars: stars.length,
+  transmissions: transmissions.length,
+  gear: gear.length,
+};
+
+export const archiveCount =
+  counts.films +
+  counts.reviews +
+  counts.books +
+  counts.games +
+  counts.stars +
+  counts.transmissions +
+  counts.gear;
+
+export const musicboardIsStale =
+  Date.now() - new Date(musicboard.fetchedAt).getTime() >
+  musicboard.staleAfterHours * 3_600_000;
+
+const numberFormat = new Intl.NumberFormat("en-GB");
+const compactFormat = new Intl.NumberFormat("en-GB", {
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
+export const formatNumber = (value: number) => numberFormat.format(value);
+export const formatCompact = (value: number) => compactFormat.format(value);
+
+export const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Europe/Budapest",
+  }).format(new Date(iso));
+
+export const formatDateTime = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Budapest",
+    timeZoneName: "short",
+  }).format(new Date(iso));
+
+export const formatDuration = (seconds: number) => {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+};
+
+export const ratingLabel = (rating: number | null) =>
+  rating === null ? "Unrated" : `${rating}/10`;
+
+export const buildDate = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+  timeZone: "Europe/Budapest",
+}).format(new Date());

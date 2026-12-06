@@ -1,0 +1,141 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { games } from "../lib/data";
+
+const accents = [
+  "var(--sodium-500)",
+  "var(--verdigris-500)",
+  "var(--blood-400)",
+  "var(--rain-500)",
+];
+---
+
+<section class="section" id="save-file">
+  <div class="wrap">
+    <SectionHeader num="05" kicker="Save File" title="Four places I go to disappear.">
+      <p slot="aside">
+        Not a backlog. A short list of worlds I actually finished and still
+        think about.
+        <a href="/games/">The save file, expanded →</a>
+        <a href="https://backloggd.com/u/Crvzs/" target="_blank" rel="noopener noreferrer">
+          Full shelf on Backloggd ↗
+        </a>
+      </p>
+    </SectionHeader>
+
+    <div class="games">
+      {
+        games.map((game, index) => (
+          <article class="game" style={`--accent:${accents[index % accents.length]}`}>
+            <div class="game__top">
+              <span class="game__n">Game {String(index + 1).padStart(2, "0")}</span>
+              <span class="tag">Played</span>
+            </div>
+            <h3 class="game__title">{game.title}</h3>
+            <p class="game__studio">{game.studio} · {game.year}</p>
+            <p class="game__note">{game.note}</p>
+            <a
+              class="game__link"
+              href="https://backloggd.com/u/Crvzs/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              On Backloggd <span aria-hidden="true">↗</span>
+              <span class="sr-only">: {game.title}</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .games {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .game {
+    display: flex;
+    flex-direction: column;
+    min-height: 230px;
+    padding: 22px 22px 20px;
+    background: var(--ink-800);
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--accent);
+    transition:
+      background-color var(--dur-2) var(--ease),
+      border-color var(--dur-2) var(--ease);
+  }
+
+  .game:hover {
+    background: var(--ink-700);
+    border-color: var(--line-strong);
+  }
+
+  .game__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .game__n {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .game__title {
+    margin-top: clamp(22px, 3vw, 36px);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 72;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .game__studio {
+    margin-top: 8px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .game__note {
+    margin-top: 16px;
+    max-width: 34ch;
+    color: var(--bone-300);
+    font-size: var(--text-sm);
+  }
+
+  .game__link {
+    margin-top: auto;
+    padding-top: 18px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone-500);
+  }
+
+  .game__link:hover {
+    color: var(--sodium-500);
+  }
+
+  @media (max-width: 700px) {
+    .games {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
