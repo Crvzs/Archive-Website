@@ -1,4 +1,6 @@
 ---
+import Ticker from "./Ticker.astro";
+
 interface Props {
   index: string;
   kicker: string;
@@ -17,6 +19,9 @@ const { index, kicker, title, lede } = Astro.props;
     <slot />
   </div>
 </header>
+
+<Ticker />
+<div class="rainbow-rule" aria-hidden="true"></div>
 
 <style>
   .page-head {

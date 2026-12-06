@@ -32,6 +32,7 @@ restricted.
 | `npm run sync:musicboard` | Refresh the Musicboard snapshot and covers |
 | `npm run textures` | Regenerate grain and paper tiles |
 | `npm run signal` | Regenerate the 88×31 reliquary GIF |
+| `npm run toys` | Regenerate the seven animated GIF toys |
 | `npm run encode` | Encode transmissions from `_media/` into `public/media/` |
 
 ## Data
@@ -97,9 +98,9 @@ scripts/          Sync, encode, and texture tooling
 - Nocturnal only. Paper is a physical insert, not a light theme.
 - One accent in the chrome: sodium marks the active chapter, focus, and the
   primary action.
-- Early-web colour and one animated GIF appear only in the Reliquary, never as
-  a full-page costume.
-- Motion is minimal and disabled under `prefers-reduced-motion`, including the
+- Early-web colour, a scrolling ticker, and seven generated GIF toys appear only
+  at the edges, never as a full-page costume.
+- Motion is minimal and disabled under `prefers-reduced-motion`, including every
   GIF, which falls back to a still frame.
 - Images have intrinsic dimensions, links have visible underlines and focus
   rings, and every page keeps a single `h1`.

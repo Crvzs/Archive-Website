@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import WebToy from "../components/WebToy.astro";
 ---
 
 <Base title="Signal lost — Crvzs">
@@ -11,6 +12,17 @@ import Base from "../layouts/Base.astro";
         This page does not exist, or it was never recorded. Either way, the
         signal ends here.
       </p>
+
+      <div class="lost__toys">
+        <WebToy name="toy-construction" alt="Under construction badge" width={88} height={31} />
+        <WebToy name="toy-globe" alt="Spinning wireframe globe" width={64} height={64} />
+        <WebToy name="toy-800" alt="Best viewed at 800 by 600 badge" width={88} height={31} />
+      </div>
+
+      <p class="lost__note">
+        Found a dead link? <a href="mailto:bb@crvzs.xyz?subject=Dead%20link">Tell the observer</a>.
+      </p>
+
       <a class="lost__link" href="/">Return to the deck <span aria-hidden="true">↩</span></a>
     </div>
   </section>
@@ -41,6 +53,23 @@ import Base from "../layouts/Base.astro";
     margin-top: 24px;
     max-width: 46ch;
     color: var(--bone-300);
+  }
+
+  .lost__toys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .lost__note {
+    margin-top: 18px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-700);
   }
 
   .lost__link {

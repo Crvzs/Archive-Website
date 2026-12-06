@@ -1,5 +1,6 @@
 ---
 import { archiveCount, counts, buildDate, musicboard, formatDateTime, queue } from "../lib/data";
+import WebToy from "./WebToy.astro";
 ---
 
 <section class="hero" id="deck">
@@ -21,6 +22,21 @@ import { archiveCount, counts, buildDate, musicboard, formatDateTime, queue } fr
           Enter the archive <span aria-hidden="true">↓</span>
         </a>
         <a class="hero__link" href="#observer">Who is observing</a>
+      </div>
+
+      <div class="hero__badges">
+        <WebToy
+          name="toy-mail"
+          alt="Blinking envelope that says mail me"
+          width={88}
+          height={31}
+        />
+        <WebToy name="toy-globe" alt="Spinning wireframe globe" width={64} height={64} />
+        <p class="hero__badge-note">
+          Hand-coded.<br />
+          No framework.<br />
+          No exit.
+        </p>
       </div>
     </div>
 
@@ -135,6 +151,23 @@ import { archiveCount, counts, buildDate, musicboard, formatDateTime, queue } fr
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-500);
+  }
+
+  .hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+    margin-top: clamp(26px, 4vh, 44px);
+  }
+
+  .hero__badge-note {
+    font-family: var(--font-data);
+    font-size: 8px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-700);
   }
 
   .signal {

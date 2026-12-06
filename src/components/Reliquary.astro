@@ -1,42 +1,84 @@
 ---
 import { archiveCount } from "../lib/data";
+import WebToy from "./WebToy.astro";
 
 const buttons = [
-  { label: "No cookies", tone: "cyan" },
-  { label: "Made in Hungary", tone: "magenta" },
-  { label: "Doom metal", tone: "yellow" },
-  { label: "Film grain", tone: "cobalt" },
+  { label: "No cookies", tone: "cyan", href: "/legal/" },
+  { label: "Made in Hungary", tone: "magenta", href: "/about/" },
+  { label: "Doom metal", tone: "yellow", href: "/music/" },
+  { label: "Film grain", tone: "cobalt", href: "/films/" },
+  { label: "Sign the guestbook", tone: "lime", href: "mailto:bb@crvzs.xyz?subject=Guestbook" },
   { label: "Best 800×600", tone: "red" },
+];
+
+const toys = [
+  { name: "signal", alt: "Observer signal badge", width: 88, height: 31 },
+  { name: "toy-new", alt: "Animated NEW! sticker", width: 88, height: 31 },
+  { name: "toy-construction", alt: "Under construction badge", width: 88, height: 31 },
+  { name: "toy-mail", alt: "Blinking envelope that says mail me", width: 88, height: 31 },
+  { name: "toy-800", alt: "Best viewed at 800 by 600 badge", width: 88, height: 31 },
+  { name: "toy-globe", alt: "Spinning wireframe globe", width: 64, height: 64 },
+  { name: "toy-flame", alt: "Flickering flame", width: 48, height: 48 },
 ];
 
 const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
 ---
 
-<section class="reliquary" aria-label="Early web reliquary">
-  <div class="wrap reliquary__inner">
-    <div class="reliquary__buttons">
-      <picture class="reliquary__signal">
-        <source media="(prefers-reduced-motion: reduce)" srcset="/textures/signal-still.png" />
-        <img
-          src="/textures/signal.gif"
-          alt="Observer signal badge"
-          width="88"
-          height="31"
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+<section class="reliquary" aria-labelledby="reliquary-title">
+  <div class="reliquary__sky" aria-hidden="true"></div>
 
+  <div class="wrap reliquary__inner">
+    <div class="reliquary__head">
+      <p class="reliquary__kicker">Relics / a controlled infection</p>
+      <h2 class="reliquary__title" id="reliquary-title">The Reliquary</h2>
+      <p class="reliquary__note">
+        The old web is not a costume here, but it is allowed to leak. Badges,
+        blinkies, and one spinning globe. Nothing follows you out.
+      </p>
+    </div>
+
+    <div class="reliquary__shelf" role="list" aria-label="Animated badges">
       {
-        buttons.map((button) => (
-          <span class={`web-btn web-btn--${button.tone}`}>{button.label}</span>
+        toys.map((toy) => (
+          <div class="reliquary__toy" role="listitem">
+            <WebToy name={toy.name} alt={toy.alt} width={toy.width} height={toy.height} />
+          </div>
         ))
       }
     </div>
 
-    <p class="reliquary__count">
-      <span>Observations</span>
-      <strong>{archiveCount}</strong>
+    <div class="reliquary__badges">
+      {
+        buttons.map((button) =>
+          button.href ? (
+            <a class={`web-btn web-btn--${button.tone}`} href={button.href}>
+              {button.label}
+            </a>
+          ) : (
+            <span class={`web-btn web-btn--${button.tone}`}>{button.label}</span>
+          ),
+        )
+      }
+    </div>
+
+    <dl class="reliquary__meta">
+      <div>
+        <dt>Observations</dt>
+        <dd>{archiveCount}</dd>
+      </div>
+      <div>
+        <dt>Webring</dt>
+        <dd>01 / 01 — you are here</dd>
+      </div>
+      <div>
+        <dt>Host</dt>
+        <dd>Vercel, not Geocities</dd>
+      </div>
+    </dl>
+
+    <p class="reliquary__foot">
+      <span class="blink" aria-hidden="true">●</span>
+      This page is under construction, like everything else.
     </p>
   </div>
 
@@ -47,30 +89,95 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
 
 <style>
   .reliquary {
+    position: relative;
     border-top: 1px solid var(--line);
     background: var(--ink-950);
+    cursor: crosshair;
+    overflow: hidden;
+  }
+
+  .reliquary__sky {
+    position: absolute;
+    inset: 0;
+    background-image: url("/textures/toys/toy-stars.gif");
+    background-size: 96px 96px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reliquary__sky {
+      background-image: url("/textures/toys/toy-stars-still.png");
+    }
   }
 
   .reliquary__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-block: 22px;
+    position: relative;
+    display: grid;
+    gap: 24px;
+    padding-block: 40px 32px;
   }
 
-  .reliquary__buttons {
+  .reliquary__kicker {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .reliquary__title {
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1,
+      "opsz" 144;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(
+      90deg,
+      var(--web-lime),
+      var(--web-yellow),
+      var(--web-magenta),
+      var(--web-cyan),
+      var(--web-lime)
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: reliquary-shimmer 12s linear infinite;
+  }
+
+  @keyframes reliquary-shimmer {
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  .reliquary__note {
+    margin-top: 10px;
+    max-width: 52ch;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .reliquary__shelf {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: end;
+    gap: 10px;
+    padding-block: 10px;
+    border-block: 1px solid var(--line-faint);
+  }
+
+  .reliquary__badges {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-  }
-
-  .reliquary__signal img {
-    width: 88px;
-    height: 31px;
-    image-rendering: pixelated;
   }
 
   .web-btn {
@@ -93,6 +200,8 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
   .web-btn:hover {
     background: currentColor;
     color: var(--ink-900);
+    text-decoration: none;
+    cursor: pointer;
   }
 
   .web-btn--lime {
@@ -119,27 +228,77 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
     color: var(--web-red);
   }
 
-  .reliquary__count {
+  .reliquary__meta {
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .reliquary__meta dt {
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--web-cyan);
+  }
+
+  .reliquary__meta dd {
+    margin-top: 4px;
+    font-family: var(--font-data);
+    font-size: 11px;
+    color: var(--bone-300);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reliquary__foot {
+    display: flex;
+    align-items: center;
     gap: 10px;
     font-family: var(--font-data);
     font-size: 9px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--bone-500);
+    color: var(--bone-700);
   }
 
-  .reliquary__count strong {
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--web-lime);
-    font-variant-numeric: tabular-nums;
+  .reliquary__foot .blink {
+    color: var(--web-red);
   }
 
   .reliquary__rainbow {
     display: flex;
     height: 3px;
+  }
+
+  .reliquary__sparkle {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    font-family: var(--font-data);
+    font-size: 14px;
+    line-height: 1;
+    color: var(--web-lime);
+    text-shadow: 0 0 6px rgb(183 255 60 / 0.6);
+    animation: sparkle-fade 0.9s ease-out forwards;
+  }
+
+  @keyframes sparkle-fade {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -220%) scale(0.4) rotate(45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reliquary__sparkle {
+      display: none;
+    }
   }
 
   .reliquary__seg {
@@ -169,4 +328,47 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
   .reliquary__seg--cyan {
     background: var(--web-cyan);
   }
+
+  @media (max-width: 560px) {
+    .reliquary__inner {
+      padding-block: 32px 26px;
+    }
+
+    .reliquary__shelf {
+      gap: 8px;
+    }
+
+    .reliquary__meta {
+      gap: 10px 26px;
+    }
+  }
 </style>
+
+<script>
+  const reliquary = document.querySelector(".reliquary") as HTMLElement | null;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (reliquary && !reduced.matches) {
+    const glyphs = ["✦", "✧", "✶", "✺"];
+    const tones = ["#B7FF3C", "#57E8E8", "#FF5BD1", "#FFE45C"];
+    let last = 0;
+
+    reliquary.addEventListener("pointermove", (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      const now = performance.now();
+      if (now - last < 55) return;
+      last = now;
+
+      const rect = reliquary.getBoundingClientRect();
+      const sparkle = document.createElement("span");
+      sparkle.className = "reliquary__sparkle";
+      sparkle.setAttribute("aria-hidden", "true");
+      sparkle.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      sparkle.style.left = `${event.clientX - rect.left}px`;
+      sparkle.style.top = `${event.clientY - rect.top}px`;
+      sparkle.style.color = tones[Math.floor(Math.random() * tones.length)];
+      reliquary.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 950);
+    });
+  }
+</script>

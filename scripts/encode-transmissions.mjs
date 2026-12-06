@@ -103,35 +103,27 @@ for (const tx of transmissions) {
   await rm(dir, { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
 
-  const { duration } = probe(source);
+  const sourceMeta = probe(source);
+  const { duration } = sourceMeta;
   const posterAt = Math.min(Math.max(duration * 0.15, 1), 20);
 
-  // Poster frame, then WebP via sharp.
-  const frameFile = join(dir, "poster.png");
-  run("ffmpeg", [
-    "-y",
-    "-loglevel",
-    "error",
-    "-ss",
-    posterAt.toFixed(2),
-    "-i",
-    source,
-    "-frames:v",
-    "1",
-    "-update",
-    "1",
-    "-vf",
-    "scale='min(1080,iw)':-2",
-    frameFile,
-  ]);
+  // 1080p H.264. Portrait edits are pillarboxed in a landscape frame;
+  // crop to the real 9:16 content, then cap the long edge at 1080.
+  const filters = [];
+  if (tx.panel === "9:16") {
+    const cropWidth = Math.min(
+      sourceMeta.width,
+      Math.round((sourceMeta.height * 9) / 16 / 2) * 2,
+    );
+    const cropX = Math.round((sourceMeta.width - cropWidth) / 2);
+    filters.push(`crop=${cropWidth}:${sourceMeta.height}:${cropX}:0`);
+    filters.push("scale=1080:-2");
+  } else {
+    filters.push(
+      "scale=w='if(gte(iw,ih),-2,1080)':h='if(gte(iw,ih),1080,-2)'",
+    );
+  }
 
-  const sharp = (await import("sharp")).default;
-  await sharp(frameFile)
-    .webp({ quality: 82 })
-    .toFile(posterFile);
-  await rm(frameFile, { force: true });
-
-  // 1080p H.264: landscape caps height, portrait caps width.
   run("ffmpeg", [
     "-y",
     "-loglevel",
@@ -143,13 +135,13 @@ for (const tx of transmissions) {
     "-map",
     "0:a?",
     "-vf",
-    "scale=w='if(gte(iw,ih),-2,1080)':h='if(gte(iw,ih),1080,-2)'",
+    filters.join(","),
     "-c:v",
     "libx264",
     "-preset",
-    "medium",
+    "slow",
     "-crf",
-    "21",
+    "23",
     "-pix_fmt",
     "yuv420p",
     "-c:a",
@@ -164,6 +156,30 @@ for (const tx of transmissions) {
   ]);
 
   const videoMeta = probe(videoFile);
+
+  // Poster frame from the web encode, so it matches the crop.
+  const frameFile = join(dir, "poster.png");
+  run("ffmpeg", [
+    "-y",
+    "-loglevel",
+    "error",
+    "-ss",
+    posterAt.toFixed(2),
+    "-i",
+    videoFile,
+    "-frames:v",
+    "1",
+    "-update",
+    "1",
+    "-vf",
+    "scale='min(960,iw)':-2",
+    frameFile,
+  ]);
+
+  const sharp = (await import("sharp")).default;
+  await sharp(frameFile).webp({ quality: 82 }).toFile(posterFile);
+  await rm(frameFile, { force: true });
+
   const videoStat = await stat(videoFile);
 
   manifest[tx.slug] = {

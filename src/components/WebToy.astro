@@ -1,0 +1,36 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+const { name, alt, width, height } = Astro.props;
+
+const src = name === "signal" ? "/textures/signal.gif" : `/textures/toys/${name}.gif`;
+const still =
+  name === "signal"
+    ? "/textures/signal-still.png"
+    : `/textures/toys/${name}-still.png`;
+---
+
+<picture class="toy">
+  <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+  />
+</picture>
+
+<style>
+  .toy img {
+    width: auto;
+    height: auto;
+    image-rendering: pixelated;
+  }
+</style>

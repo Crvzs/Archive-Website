@@ -95,6 +95,11 @@
   a:hover {
     color: var(--sodium-500);
     text-decoration-color: currentColor;
+    text-decoration-style: wavy;
+  }
+
+  html {
+    scrollbar-color: var(--ink-600) var(--ink-900);
   }
 
   :focus-visible {
@@ -296,6 +301,35 @@
   .tag--warn {
     border-color: rgb(227 163 75 / 0.45);
     color: var(--sodium-500);
+  }
+
+  .rainbow-rule {
+    height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--web-magenta) 0 24px,
+      var(--web-yellow) 24px 48px,
+      var(--web-lime) 48px 72px,
+      var(--web-cyan) 72px 96px,
+      var(--web-cobalt) 96px 120px
+    );
+    animation: rainbow-rule-slide 6s linear infinite;
+  }
+
+  @keyframes rainbow-rule-slide {
+    to {
+      background-position: 120px 0;
+    }
+  }
+
+  .blink {
+    animation: site-blink 1.15s steps(1) infinite;
+  }
+
+  @keyframes site-blink {
+    50% {
+      opacity: 0;
+    }
   }
 
   .page-body {

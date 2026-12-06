@@ -1,2 +1,23 @@
 {
+  "glassworks": {
+    "poster": "/media/glassworks/poster.webp",
+    "video": "/media/glassworks/glassworks-1080.mp4",
+    "width": 1920,
+    "height": 1080,
+    "bytes": 36735040
+  },
+  "heroes": {
+    "poster": "/media/heroes/poster.webp",
+    "video": "/media/heroes/heroes-1080.mp4",
+    "width": 1080,
+    "height": 1918,
+    "bytes": 66213367
+  },
+  "ocean-man": {
+    "poster": "/media/ocean-man/poster.webp",
+    "video": "/media/ocean-man/ocean-man-1080.mp4",
+    "width": 1080,
+    "height": 1918,
+    "bytes": 29455718
+  }
 }

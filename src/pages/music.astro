@@ -197,12 +197,18 @@ const paragraphs = (latestReview.review ?? "")
       </div>
 
       <div class="rotation terminal terminal--scan">
-        <div class="rotation__head">
-          <span>Now playing, sort of</span>
-          <time datetime={now.updated}>{formatDate(now.updated)}</time>
+        <div class="rotation__disc" aria-hidden="true">
+          <span class="rotation__hole" />
         </div>
-        <p class="rotation__title">“{now.listening.title}”</p>
-        <p class="rotation__artist">{now.listening.artist}</p>
+
+        <div class="rotation__text">
+          <div class="rotation__head">
+            <span>Now playing, sort of</span>
+            <time datetime={now.updated}>{formatDate(now.updated)}</time>
+          </div>
+          <p class="rotation__title">“{now.listening.title}”</p>
+          <p class="rotation__artist">{now.listening.artist}</p>
+        </div>
       </div>
     </section>
   </div>
@@ -417,17 +423,61 @@ const paragraphs = (latestReview.review ?? "")
   }
 
   .rotation {
-    max-width: 520px;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 28px);
+    max-width: 560px;
     padding: 20px;
     background: var(--ink-950);
   }
 
+  .rotation__disc {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--sodium-500),
+      var(--web-lime),
+      var(--web-cyan),
+      var(--web-magenta),
+      var(--web-yellow),
+      var(--sodium-500)
+    );
+    box-shadow:
+      0 0 0 1px var(--line-strong),
+      inset 0 0 0 26px var(--ink-950);
+    animation: disc-spin 5.5s linear infinite;
+  }
+
+  .rotation__hole {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bone-300);
+  }
+
+  @keyframes disc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .rotation__text {
+    min-width: 0;
+  }
+
   .rotation__head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 12px;
+    gap: 6px 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-data);
     font-size: 9px;

@@ -1,0 +1,105 @@
+---
+const items = [
+  { text: "Crvzs", tone: "lime" },
+  { text: "Observer OS", tone: "bone" },
+  { text: "I keep what hums", tone: "bone" },
+  { text: "No cookies", tone: "cyan" },
+  { text: "No analytics", tone: "cyan" },
+  { text: "Made in Hungary", tone: "magenta" },
+  { text: "Best viewed at 800×600", tone: "yellow" },
+  { text: "Press play, never autoplay", tone: "cobalt" },
+];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {
+      [0, 1].map(() => (
+        <div class="ticker__sequence">
+          {items.map((item) => (
+            <span class={`ticker__item ticker__item--${item.tone}`}>
+              <span class="ticker__star">✦</span>
+              {item.text}
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: var(--ink-950);
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker-slide 46s linear infinite;
+  }
+
+  .ticker__sequence {
+    display: flex;
+    flex: none;
+  }
+
+  .ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 7px;
+    padding-inline-end: 26px;
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .ticker__star {
+    color: var(--sodium-500);
+  }
+
+  .ticker__item--lime {
+    color: var(--web-lime);
+  }
+
+  .ticker__item--cyan {
+    color: var(--web-cyan);
+  }
+
+  .ticker__item--magenta {
+    color: var(--web-magenta);
+  }
+
+  .ticker__item--yellow {
+    color: var(--web-yellow);
+  }
+
+  .ticker__item--cobalt {
+    color: var(--web-cobalt);
+  }
+
+  .ticker__item--bone {
+    color: var(--bone-300);
+  }
+
+  @keyframes ticker-slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker {
+      overflow-x: auto;
+    }
+
+    .ticker__track {
+      animation: none;
+    }
+  }
+</style>

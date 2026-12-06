@@ -1,8 +1,11 @@
 ---
 import { chapters, elsewhere } from "../lib/nav";
+import WebToy from "./WebToy.astro";
 ---
 
 <footer class="footer paper">
+  <div class="rainbow-rule" aria-hidden="true"></div>
+
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <p class="footer__word">Crvzs<span aria-hidden="true">.</span></p>
@@ -12,6 +15,12 @@ import { chapters, elsewhere } from "../lib/nav";
       <p class="footer__note">
         No cookies. No analytics. No accounts. Nothing follows you out.
       </p>
+
+      <div class="footer__toys" aria-label="Badges">
+        <WebToy name="toy-800" alt="Best viewed at 800 by 600 badge" width={88} height={31} />
+        <WebToy name="toy-mail" alt="Blinking envelope that says mail me" width={88} height={31} />
+        <WebToy name="toy-globe" alt="Spinning wireframe globe" width={64} height={64} />
+      </div>
     </div>
 
     <nav class="footer__col" aria-label="Footer index, part one">
@@ -122,6 +131,14 @@ import { chapters, elsewhere } from "../lib/nav";
     line-height: 1.7;
     text-transform: uppercase;
     color: rgb(26 27 23 / 0.74);
+  }
+
+  .footer__toys {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+    margin-top: 20px;
   }
 
   .footer__head {
