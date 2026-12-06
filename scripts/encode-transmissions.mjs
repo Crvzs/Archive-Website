@@ -16,7 +16,7 @@
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { extname, join } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
 
 const MEDIA_SRC = "_media";
 const MEDIA_OUT = "public/media";
@@ -91,13 +91,21 @@ const missing = [];
 for (const tx of transmissions) {
   if (only && tx.slug !== only) continue;
 
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tx.slug)) {
+    throw new Error(`Invalid transmission slug: ${tx.slug}`);
+  }
+
   const source = bySlug.get(normalize(tx.slug));
   if (!source) {
     missing.push(tx.slug);
     continue;
   }
 
-  const dir = join(MEDIA_OUT, tx.slug);
+  const mediaRoot = resolve(MEDIA_OUT);
+  const dir = resolve(MEDIA_OUT, tx.slug);
+  if (!dir.startsWith(mediaRoot + sep)) {
+    throw new Error(`Transmission slug escapes ${MEDIA_OUT}: ${tx.slug}`);
+  }
   const posterFile = join(dir, "poster.webp");
   const videoFile = join(dir, `${tx.slug}-1080.mp4`);
   await rm(dir, { recursive: true, force: true });

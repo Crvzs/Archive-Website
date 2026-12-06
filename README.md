@@ -105,6 +105,28 @@ scripts/          Sync, encode, and texture tooling
 - Images have intrinsic dimensions, links have visible underlines and focus
   rings, and every page keeps a single `h1`.
 
+## Security posture
+
+- Static output only: no server runtime, database, authentication, forms, or
+  API endpoints to protect.
+- No cookies, analytics, accounts, or runtime third-party subresources.
+- Response headers in `vercel.json`: `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`,
+  `Permissions-Policy`, and `Strict-Transport-Security: max-age=63072000`.
+  `includeSubDomains` and `preload` are intentionally deferred until every
+  subdomain is verified HTTPS-only.
+- Astro emits a hashed `content-security-policy` meta for bundled scripts and
+  inline styles. Inline `style` attributes are allowed through
+  `style-src-attr 'unsafe-inline'` because per-item accents and pointer
+  positions require them; `script-src` stays hash-only.
+- Zod rejects non-`github.com` star URLs, non-`musicboard.app` review URLs,
+  external cover/media paths, and unsafe slugs.
+- Musicboard sync: cover downloads are HTTPS-only, revalidated through at most
+  three redirects against a two-host allowlist, capped at 5 MB, checked by magic
+  bytes, and decoded with `sharp` pixel limits.
+- Dependabot checks npm weekly and GitHub Actions monthly.
+- `npm audit` reported 0 vulnerabilities at hardening time.
+
 ## Legal
 
 Private, non-commercial archive. No cookies, analytics, tracking pixels, or
