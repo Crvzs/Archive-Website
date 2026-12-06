@@ -1,13 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { transmissions, formatDuration } from "../lib/data";
+import { transmissions, formatDuration, media } from "../lib/data";
 
 const accents = [
   "var(--web-cyan)",
   "var(--web-magenta)",
   "var(--web-lime)",
 ];
+
+const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
 ---
 
 <Base
@@ -44,8 +46,13 @@ const accents = [
           <h2 class="page-section__title" id="cuts-title">The reel.</h2>
         </div>
         <p class="page-section__note">
-          Title cards, not frames. The cuts are offline while the web encodes are
-          prepared; nothing here pretends to be a player.
+          {
+            readyCount === transmissions.length
+              ? "All three cuts are encoded for the web. They play on request; nothing autoplays."
+              : readyCount === 0
+                ? "Title cards, not frames. The cuts are offline while the web encodes are prepared; nothing here pretends to be a player."
+                : `${readyCount} of ${transmissions.length} cuts are encoded. The rest stay title cards until their web versions exist.`
+          }
         </p>
       </div>
 
@@ -57,18 +64,42 @@ const accents = [
               style={`--accent:${accents[index % accents.length]}`}
             >
               <div class="tx__frame">
-                <div
-                  class:list={[
-                    "tx__panel",
-                    "terminal",
-                    "terminal--scan",
-                    tx.panel === "9:16" && "tx__panel--portrait",
-                  ]}
-                >
-                  <span class="tx__code">TX-{String(index + 1).padStart(2, "0")}</span>
-                  <span class="tx__panel-title">{tx.title}</span>
-                  <span class="tx__panel-foot">Title card / not the film</span>
-                </div>
+                {
+                  media[tx.slug] ? (
+                    <video
+                      class:list={[
+                        "tx__video",
+                        tx.panel === "9:16" && "tx__video--portrait",
+                      ]}
+                      controls
+                      preload="none"
+                      playsinline
+                      poster={media[tx.slug].poster}
+                      width={media[tx.slug].width}
+                      height={media[tx.slug].height}
+                      aria-label={`${tx.title} — web edit, ${formatDuration(tx.seconds)}`}
+                    >
+                      <source src={media[tx.slug].video} type="video/mp4" />
+                      <p>
+                        Your browser cannot play this video.{" "}
+                        <a href={media[tx.slug].video}>Download the MP4</a>.
+                      </p>
+                    </video>
+                  ) : (
+                    <div
+                      class:list={[
+                        "tx__panel",
+                        "terminal",
+                        "terminal--scan",
+                        tx.panel === "9:16" && "tx__panel--portrait",
+                      ]}
+                    >
+                      <span class="tx__code">TX-{String(index + 1).padStart(2, "0")}</span>
+                      <span class="tx__panel-title">{tx.title}</span>
+                      <span class="tx__panel-foot">Title card / not the film</span>
+                    </div>
+                  )
+                }
               </div>
 
               <div class="tx__body">
@@ -101,7 +132,11 @@ const accents = [
 
                 <p class="tx__status">
                   <span class="tx__dot" aria-hidden="true" />
-                  Web encode pending · no player yet
+                  {
+                    media[tx.slug]
+                      ? `Web encode ready · ${(media[tx.slug].bytes / 1024 / 1024).toFixed(1)} MB`
+                      : "Web encode pending · no player yet"
+                  }
                 </p>
               </div>
             </article>
@@ -183,6 +218,28 @@ const accents = [
     max-width: 100%;
     height: min(370px, 58vw);
     aspect-ratio: 9 / 16;
+  }
+
+  .tx__video {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    background: var(--ink-950);
+    border: 1px solid var(--line-strong);
+  }
+
+  .tx__video--portrait {
+    width: auto;
+    max-width: 100%;
+    max-height: 560px;
+    aspect-ratio: 9 / 16;
+  }
+
+  .tx__video p {
+    padding: 12px;
+    font-size: var(--text-xs);
+    color: var(--bone-500);
   }
 
   .tx__code,

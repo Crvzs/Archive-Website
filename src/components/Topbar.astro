@@ -1,6 +1,8 @@
 ---
 import Monogram from "./Monogram.astro";
 import { chapters, archive } from "../lib/nav";
+
+const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <header class="topbar">
@@ -46,7 +48,11 @@ import { chapters, archive } from "../lib/nav";
     <p class="index__pages-head">Archive</p>
     {
       archive.map((page) => (
-        <a href={page.href} data-index-link>
+        <a
+          href={page.href}
+          data-index-link
+          aria-current={page.href === path ? "page" : undefined}
+        >
           {page.label}
           <span aria-hidden="true">→</span>
         </a>
@@ -212,6 +218,10 @@ import { chapters, archive } from "../lib/nav";
   }
 
   .index__pages a:hover {
+    color: var(--sodium-500);
+  }
+
+  .index__pages a[aria-current="page"] {
     color: var(--sodium-500);
   }
 

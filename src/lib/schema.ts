@@ -97,3 +97,13 @@ export const nowSchema = z.object({
   building: z.string().min(1),
   status: z.string().min(1),
 });
+
+export const mediaEntrySchema = z.object({
+  poster: z.string().min(1),
+  video: z.string().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  bytes: z.number().int().nonnegative(),
+});
+
+export const mediaSchema = z.record(z.string(), mediaEntrySchema);

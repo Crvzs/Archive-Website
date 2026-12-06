@@ -32,6 +32,7 @@ restricted.
 | `npm run sync:musicboard` | Refresh the Musicboard snapshot and covers |
 | `npm run textures` | Regenerate grain and paper tiles |
 | `npm run signal` | Regenerate the 88×31 reliquary GIF |
+| `npm run encode` | Encode transmissions from `_media/` into `public/media/` |
 
 ## Data
 
@@ -46,6 +47,7 @@ All data is local JSON in `src/data/` and is validated by `src/lib/schema.ts`.
 | `stars.json` | GitHub stars | Manual snapshot |
 | `gear.json` | HiFi rack | Manual |
 | `transmissions.json` | DaVinci edits | Manual metadata, no video committed |
+| `media.json` | `npm run encode` | Generated manifest: poster, MP4, dimensions |
 | `now.json` | Hand-written snapshot | Manual |
 
 The site never calls a third party at runtime. Musicboard freshness is snapshotted
@@ -58,6 +60,19 @@ says so.
 manually. It commits `src/data/musicboard.json` and `public/covers/` only when
 they change. Vercel's Git integration deploys the commit. An optional
 `VERCEL_DEPLOY_HOOK` repository secret can trigger a deploy hook as well.
+
+### Transmission encodes
+
+Originals live in `_media/` (gitignored) with names matching the slugs:
+`Glassworks.mp4`, `Heroes.mp4`, `Ocean_man.mp4`. Run `npm run encode` with
+ffmpeg on PATH. For each match it writes a poster frame and a 1080p H.264 MP4
+with faststart, then records them in `src/data/media.json`. Files whose encodes
+are missing stay as typographic title cards — the page never promises a player
+it cannot back. Nothing autoplays: the player waits for a click and preloads
+only its poster.
+
+Large encodes can move to Vercel Blob or R2 by changing the `poster` and
+`video` URLs in `src/data/media.json`; the page does not care where they live.
 
 ## Structure
 
@@ -72,8 +87,9 @@ src/
 public/
   covers/         Musicboard cover snapshots
   fonts/          Self-hosted WOFF2 and license texts
+  media/          Encoded transmission posters and MP4s
   textures/       Grain, paper, and the signal GIF
-scripts/          Sync, texture, and screenshot tooling
+scripts/          Sync, encode, and texture tooling
 ```
 
 ## Design notes

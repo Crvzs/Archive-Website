@@ -13,6 +13,7 @@
     "check": "astro check",
     "textures": "node scripts/make-textures.mjs",
     "signal": "node scripts/make-signal-gif.mjs",
+    "encode": "node scripts/encode-transmissions.mjs",
     "sync:musicboard": "node scripts/sync-musicboard.mjs"
   },
   "dependencies": {
