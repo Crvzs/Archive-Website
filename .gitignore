@@ -22,5 +22,8 @@ npm-debug.log*
 # local design QA captures
 shots/
 
+# local agent configuration
+.opencode/
+
 # local media originals
 _media/

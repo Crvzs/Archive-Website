@@ -22,6 +22,19 @@ const palette = [
   { name: "web-cobalt", hex: "#5B7CFF", use: "Relic" },
   { name: "web-red", hex: "#FF5A4E", use: "Relic" },
 ];
+
+const routes = [
+  { path: "/", label: "Deck", note: "Ten chapters, one page" },
+  { path: "/films/", label: "Film", note: "Canon, queue, 73-title ledger" },
+  { path: "/music/", label: "Music", note: "Review snapshot and rotation" },
+  { path: "/books/", label: "Books", note: "Annotated shelf" },
+  { path: "/games/", label: "Games", note: "Four save files" },
+  { path: "/transmissions/", label: "Transmissions", note: "Three edits, encoded on demand" },
+  { path: "/gear/", label: "Signal Path", note: "The HiFi chain" },
+  { path: "/about/", label: "Observer", note: "House rules and numbers" },
+  { path: "/legal/", label: "Legal", note: "Privacy, plainly" },
+  { path: "/colophon/", label: "Colophon", note: "This document" },
+];
 ---
 
 <Base
@@ -174,6 +187,26 @@ const palette = [
         </p>
       </section>
 
+      <section class="block">
+        <h2 class="block__head">Routes / Ten documents</h2>
+        <ol class="routes">
+          {
+            routes.map((route) => (
+              <li>
+                <a href={route.path}>{route.path}</a>
+                <span class="routes__label">{route.label}</span>
+                <span class="routes__note">{route.note}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="block__note">
+          Every route is static HTML. The only script is the mobile index
+          dialog; the only animation is the signal GIF, which falls back to a
+          still frame under reduced motion.
+        </p>
+      </section>
+
       <p class="colophon__back">
         <a href="/">← Back to the deck</a>
       </p>
@@ -238,6 +271,45 @@ const palette = [
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-top: 20px;
+  }
+
+  .routes {
+    margin-top: 20px;
+    border-top: 1px solid var(--line-faint);
+  }
+
+  .routes li {
+    display: grid;
+    grid-template-columns: 150px 130px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line-faint);
+  }
+
+  .routes a {
+    font-family: var(--font-data);
+    font-size: 11px;
+    text-decoration: none;
+    color: var(--bone-100);
+  }
+
+  .routes a:hover {
+    color: var(--sodium-500);
+  }
+
+  .routes__label {
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .routes__note {
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.45;
   }
 
   .swatch {
@@ -416,6 +488,17 @@ const palette = [
     .sources > div {
       grid-template-columns: 1fr;
       gap: 4px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .routes li {
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 2px 12px;
+    }
+
+    .routes__note {
+      grid-column: 1 / -1;
     }
   }
 </style>
