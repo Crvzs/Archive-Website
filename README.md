@@ -75,6 +75,51 @@ only its poster.
 Large encodes can move to Vercel Blob or R2 by changing the `poster` and
 `video` URLs in `src/data/media.json`; the page does not care where they live.
 
+## Updating
+
+Deploys are push-driven. Edit data, commit, push to `main`; Vercel rebuilds and
+publishes. No dashboard changes and no DNS work after the initial setup.
+
+### Musicboard
+
+Automatic. `.github/workflows/sync-musicboard.yml` runs daily at 03:17 UTC,
+commits `src/data/musicboard.json` and `public/covers/`, and the push triggers
+Vercel. Trigger it early from **Actions → Sync Musicboard → Run workflow**, or
+locally:
+
+```powershell
+npm.cmd run sync:musicboard
+git add src/data/musicboard.json public/covers
+git commit -m "chore: musicboard snapshot"
+git push
+```
+
+A failed sync commits nothing, so the last good snapshot stays live. Past
+`staleAfterHours`, the homepage labels the snapshot as stale.
+
+### Hand-edited data
+
+`films.json`, `books.json`, `games.json`, `stars.json`, `gear.json`,
+`transmissions.json`, and `now.json` are edited by hand — see [Data](#data).
+Slugs stay lowercase and hyphenated, and URLs stay on `github.com` or
+`musicboard.app`; `npm run check` catches violations before they ship.
+
+From a phone, edit the JSON directly on GitHub and commit to `main`. An invalid
+build fails and Vercel keeps the previous deployment live.
+
+### Local loop
+
+```powershell
+npm.cmd run dev      # localhost:4321
+npm.cmd run check    # schemas and types
+git add -A
+git commit -m "films: add The Turin Horse"
+git push
+```
+
+Run `npm.cmd install` after pulling if `package.json` changed. Dependabot opens
+dependency PRs weekly.
+
 ## Structure
 
 ```
