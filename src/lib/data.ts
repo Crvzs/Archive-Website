@@ -93,7 +93,7 @@ export const formatDate = (iso: string) =>
     day: "2-digit",
     month: "short",
     year: "numeric",
-    timeZone: "Europe/Budapest",
+    timeZone: "UTC",
   }).format(new Date(iso));
 
 export const formatDateTime = (iso: string) =>
@@ -103,7 +103,7 @@ export const formatDateTime = (iso: string) =>
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "Europe/Budapest",
+    timeZone: "UTC",
     timeZoneName: "short",
   }).format(new Date(iso));
 
@@ -116,9 +116,13 @@ export const formatDuration = (seconds: number) => {
 export const ratingLabel = (rating: number | null) =>
   rating === null ? "Unrated" : `${rating}/10`;
 
+const builtAt = new Date();
+
 export const buildDate = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "short",
   year: "numeric",
-  timeZone: "Europe/Budapest",
-}).format(new Date());
+  timeZone: "UTC",
+}).format(builtAt);
+
+export const buildStamp = formatDateTime(builtAt.toISOString());

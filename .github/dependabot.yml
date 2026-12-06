@@ -7,7 +7,7 @@ updates:
       interval: weekly
       day: monday
       time: "04:00"
-      timezone: Europe/Budapest
+      timezone: UTC
     open-pull-requests-limit: 5
     groups:
       dev-dependencies:

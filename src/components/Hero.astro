@@ -1,12 +1,12 @@
 ---
-import { archiveCount, counts, buildDate, musicboard, formatDateTime, queue } from "../lib/data";
+import { archiveCount, counts, buildStamp, musicboard, formatDateTime, queue } from "../lib/data";
 import WebToy from "./WebToy.astro";
 ---
 
 <section class="hero" id="deck">
   <div class="wrap hero__top">
     <p class="mono">Observer OS / Build 2026.12</p>
-    <p class="mono">Budapest · {buildDate}</p>
+    <p class="mono">Built {buildStamp}</p>
   </div>
 
   <div class="wrap hero__main">
@@ -15,7 +15,7 @@ import WebToy from "./WebToy.astro";
       <h1 class="hero__title">I keep what hums.</h1>
       <p class="hero__lead">
         Film, sound, literature, and the machines that hold them. Kept in a
-        rain-streaked room in Hungary, updated when something earns its place.
+        rain-streaked room, updated when something earns its place.
       </p>
       <div class="hero__actions">
         <a class="hero__cta" href="#canon">
@@ -49,7 +49,7 @@ import WebToy from "./WebToy.astro";
         <div><dt>Catalog</dt><dd>{archiveCount}</dd></div>
         <div><dt>Films</dt><dd>{counts.films}</dd></div>
         <div><dt>Queue</dt><dd>{queue.length}</dd></div>
-        <div><dt>Records</dt><dd>{counts.reviews}</dd></div>
+        <div><dt>Albums</dt><dd>{counts.reviews}</dd></div>
         <div><dt>Books</dt><dd>{counts.books}</dd></div>
         <div><dt>Games</dt><dd>{counts.games}</dd></div>
         <div><dt>Stars</dt><dd>{counts.stars}</dd></div>
