@@ -7,9 +7,9 @@ import { transmissions, formatDuration } from "../lib/data";
   <div class="wrap">
     <SectionHeader num="09" kicker="Transmissions" title="Short edits. Found footage. No clean exits.">
       <p slot="aside">
-        Three core-core edits. One is a machine learning to want; the other two
+        Cuts from the same rain. One is a machine learning to want; the others
         are humans with a camera and no supervision.
-        <a href="/transmissions/">All three transmissions →</a>
+        <a href="/transmissions/">All {transmissions.length} transmissions →</a>
       </p>
     </SectionHeader>
 
@@ -57,7 +57,7 @@ import { transmissions, formatDuration } from "../lib/data";
 <style>
   .tx-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 16px;
   }
 

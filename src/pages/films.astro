@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { canon, liked, queue, formatNumber } from "../lib/data";
+import { canon, liked, queue, queueLabel, formatNumber } from "../lib/data";
 
 const ledger = [...liked].sort((a, b) =>
   a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
@@ -16,7 +16,7 @@ const ledger = [...liked].sort((a, b) =>
     index="01"
     kicker="Film"
     title="Everything I watched and kept."
-    lede="Four films form the canon. Seventeen sit in the queue. The rest is a ledger of everything that earned a like — kept alphabetical, not ranked."
+    lede={`Four films form the canon. The queue holds ${formatNumber(queue.length)}. The rest is a ledger of everything that earned a like — kept alphabetical, not ranked.`}
   >
     <dl class="page-meta">
       <div>
@@ -82,7 +82,7 @@ const ledger = [...liked].sort((a, b) =>
       <div class="page-section__head">
         <div>
           <span class="section__num">02 / Queue</span>
-          <h2 class="page-section__title" id="queue-title">Seventeen promises.</h2>
+          <h2 class="page-section__title" id="queue-title">{queueLabel}</h2>
         </div>
         <p class="page-section__note">
           The watchlist is a stack of films I have decided to owe myself. The
@@ -90,17 +90,21 @@ const ledger = [...liked].sort((a, b) =>
         </p>
       </div>
 
-      <ol class="queue-list">
-        {
-          queue.map((film, index) => (
-            <li class="queue-row">
-              <span class="queue-row__n">{String(index + 1).padStart(2, "0")}</span>
-              <span class="queue-row__title">{film.title}</span>
-              <span class="queue-row__year">{film.year}</span>
-            </li>
-          ))
-        }
-      </ol>
+      {
+        queue.length > 0 ? (
+          <ol class="queue-list">
+            {queue.map((film, index) => (
+              <li class="queue-row">
+                <span class="queue-row__n">{String(index + 1).padStart(2, "0")}</span>
+                <span class="queue-row__title">{film.title}</span>
+                <span class="queue-row__year">{film.year}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="queue__empty">Nothing waiting. The stack is empty.</p>
+        )
+      }
     </section>
 
     <section class="page-section" aria-labelledby="ledger-title">
@@ -241,6 +245,13 @@ const ledger = [...liked].sort((a, b) =>
     font-size: 10px;
     color: var(--bone-500);
     font-variant-numeric: tabular-nums;
+  }
+
+  .queue__empty {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    color: var(--bone-500);
+    font-size: var(--text-sm);
   }
 
   .ledger {

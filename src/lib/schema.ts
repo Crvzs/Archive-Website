@@ -35,8 +35,13 @@ export const queuedFilmSchema = z.object({
 });
 
 export const filmsSchema = z.object({
-  canon: z.array(canonFilmSchema).min(1),
-  queue: z.array(queuedFilmSchema).min(1),
+  canon: z
+    .array(canonFilmSchema)
+    .length(
+      4,
+      "The canon is locked at four. Update the copy, the four-column grid, and this schema together.",
+    ),
+  queue: z.array(queuedFilmSchema),
   liked: z.array(filmSchema).min(1),
 });
 
@@ -48,6 +53,13 @@ export const gameSchema = z.object({
   note: z.string().min(1).max(1000),
 });
 
+export const gamesSchema = z
+  .array(gameSchema)
+  .length(
+    4,
+    "The save file holds exactly four. Update the copy, the grid, and this schema together.",
+  );
+
 export const bookSchema = z.object({
   slug,
   title: z.string().min(1).max(300),
@@ -56,6 +68,13 @@ export const bookSchema = z.object({
   year: z.number().int(),
   note: z.string().min(1).max(1000),
 });
+
+export const booksSchema = z
+  .array(bookSchema)
+  .length(
+    5,
+    "The shelf holds exactly five. Update the copy, the spine styling, and this schema together.",
+  );
 
 export const starSchema = z.object({
   name: z.string().min(1).max(200),

@@ -10,8 +10,8 @@ import mediaRaw from "../data/media.json";
 
 import {
   filmsSchema,
-  gameSchema,
-  bookSchema,
+  gamesSchema,
+  booksSchema,
   starSchema,
   gearSchema,
   transmissionSchema,
@@ -21,8 +21,8 @@ import {
 } from "./schema";
 
 export const films = filmsSchema.parse(filmsRaw);
-export const games = gameSchema.array().parse(gamesRaw);
-export const books = bookSchema.array().parse(booksRaw);
+export const games = gamesSchema.parse(gamesRaw);
+export const books = booksSchema.parse(booksRaw);
 export const stars = starSchema.array().parse(starsRaw);
 export const gear = gearSchema.array().parse(gearRaw);
 export const transmissions = transmissionSchema.array().parse(transmissionsRaw);
@@ -76,6 +76,17 @@ const compactFormat = new Intl.NumberFormat("en-GB", {
 
 export const formatNumber = (value: number) => numberFormat.format(value);
 export const formatCompact = (value: number) => compactFormat.format(value);
+
+/** "12 repositories" / "1 repository" — digits, with the noun agreeing. */
+export const countLabel = (count: number, one: string, many: string) =>
+  `${numberFormat.format(count)} ${count === 1 ? one : many}`;
+
+export const queueLabel =
+  queue.length === 0
+    ? "No promises."
+    : queue.length === 1
+      ? "One promise."
+      : `${numberFormat.format(queue.length)} promises.`;
 
 export const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", {

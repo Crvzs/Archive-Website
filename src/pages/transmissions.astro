@@ -14,13 +14,13 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
 
 <Base
   title="Transmissions — Crvzs"
-  description="Three short edits. Found footage, title cards, and no clean exits. Part of the Crvzs archive."
+  description="Short edits. Found footage, title cards, and no clean exits. Part of the Crvzs archive."
 >
   <PageHeader
     index="05"
     kicker="Transmissions"
     title="Short edits. No clean exits."
-    lede="Three cuts from the same rain. One is a machine learning to want; the other two are humans with a camera and no supervision."
+    lede="Cuts from the same rain. One is a machine learning to want; the others are humans with a camera and no supervision."
   >
     <dl class="page-meta">
       <div>
@@ -48,7 +48,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
         <p class="page-section__note">
           {
             readyCount === transmissions.length
-              ? "All three cuts are encoded for the web. They play on request; nothing autoplays."
+              ? "Every cut is encoded for the web. They play on request; nothing autoplays."
               : readyCount === 0
                 ? "Title cards, not frames. The cuts are offline while the web encodes are prepared; nothing here pretends to be a player."
                 : `${readyCount} of ${transmissions.length} cuts are encoded. The rest stay title cards until their web versions exist.`

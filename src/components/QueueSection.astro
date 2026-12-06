@@ -1,42 +1,59 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { queue } from "../lib/data";
+import { queue, queueLabel } from "../lib/data";
 ---
 
 <section class="section" id="queue">
   <div class="wrap">
-    <SectionHeader num="03" kicker="Queue" title="Seventeen promises.">
+    <SectionHeader num="03" kicker="Queue" title={queueLabel}>
       <p slot="aside">
         Some will be kept. The watchlist is a stack of films I have decided to
         owe myself.
-        <a href="/films/#queue">See all seventeen in the queue →</a>
+        {
+          queue.length > 0 && (
+            <a href="/films/#queue">See all {queue.length} in the queue →</a>
+          )
+        }
         <a href="https://letterboxd.com/crvzs/watchlist/" target="_blank" rel="noopener noreferrer">
           See the watchlist on Letterboxd ↗
         </a>
       </p>
     </SectionHeader>
 
-    <div class="queue" role="region" aria-label="Letterboxd watchlist, seventeen films" tabindex="0">
-      <ol class="queue__track">
-        {
-          queue.map((film, index) => (
-            <li class="queue__frame">
-              <span class="perf" aria-hidden="true"></span>
-              <div class="queue__body">
-                <span class="queue__n">{String(index + 1).padStart(2, "0")}</span>
-                <span class="queue__title">{film.title}</span>
-                <span class="queue__year">{film.year}</span>
-              </div>
-              <span class="perf" aria-hidden="true"></span>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+    {
+      queue.length > 0 ? (
+        <div
+          class="queue"
+          role="region"
+          aria-label={`Letterboxd watchlist, ${queue.length} films`}
+          tabindex="0"
+        >
+          <ol class="queue__track">
+            {queue.map((film, index) => (
+              <li class="queue__frame">
+                <span class="perf" aria-hidden="true" />
+                <div class="queue__body">
+                  <span class="queue__n">{String(index + 1).padStart(2, "0")}</span>
+                  <span class="queue__title">{film.title}</span>
+                  <span class="queue__year">{film.year}</span>
+                </div>
+                <span class="perf" aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <p class="queue__empty mono">Nothing waiting. The stack is empty.</p>
+      )
+    }
 
-    <p class="queue__foot mono">
-      {queue.length} frames · scroll sideways · the order is the order
-    </p>
+    {
+      queue.length > 0 && (
+        <p class="queue__foot mono">
+          {queue.length} frames · scroll sideways · the order is the order
+        </p>
+      )
+    }
   </div>
 </section>
 
@@ -108,6 +125,12 @@ import { queue } from "../lib/data";
     color: var(--bone-700);
     text-transform: uppercase;
     letter-spacing: 0.1em;
+  }
+
+  .queue__empty {
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    color: var(--bone-500);
   }
 
   .queue__frame:hover .queue__title {

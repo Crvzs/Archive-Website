@@ -104,6 +104,10 @@ A failed sync commits nothing, so the last good snapshot stays live. Past
 Slugs stay lowercase and hyphenated, and URLs stay on `github.com` or
 `musicboard.app`; `npm run check` catches violations before they ship.
 
+Canon, games, and books are locked at four, four, and five in
+`src/lib/schema.ts`; changing one of those counts means changing its copy and
+layout in the same commit. The queue may be empty — the sections say so.
+
 From a phone, edit the JSON directly on GitHub and commit to `main`. An invalid
 build fails and Vercel keeps the previous deployment live.
 
