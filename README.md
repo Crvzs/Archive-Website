@@ -15,7 +15,7 @@ Live domain: [crvzs.xyz](https://crvzs.xyz)
 
 ## Requirements
 
-- Node.js `>=22.23.4`
+- Node.js `>=24 <27` (Vercel pinned to 24.x)
 - npm
 
 On Windows PowerShell, use `npm.cmd` instead of `npm` if script execution is
@@ -77,15 +77,32 @@ Large encodes can move to Vercel Blob or R2 by changing the `poster` and
 
 ## Updating
 
-Deploys are push-driven. Edit data, commit, push to `main`; Vercel rebuilds and
-publishes. No dashboard changes and no DNS work after the initial setup.
+The repository is the site: no database, no CMS, no runtime. Every push to
+`main` triggers a Vercel build, and that build replaces the live pages. No
+dashboard click, redeploy button, or DNS change is needed after initial setup.
 
-### Musicboard
+### Where each thing lives
 
-Automatic. `.github/workflows/sync-musicboard.yml` runs daily at 03:17 UTC,
-commits `src/data/musicboard.json` and `public/covers/`, and the push triggers
-Vercel. Trigger it early from **Actions → Sync Musicboard → Run workflow**, or
-locally:
+| What | File | Written by | Appears on |
+| --- | --- | --- | --- |
+| Music reviews | `musicboard.json`, `covers/` | Automatic, daily | `/music/`, homepage Listening Room |
+| Now: listening, building, status | `now.json` | Hand | Homepage Observer, `/about/`, `/music/` |
+| Films: canon, queue, liked | `films.json` | Hand, from Letterboxd | `/films/` |
+| Books | `books.json` | Hand | `/books/` |
+| Games | `games.json` | Hand | `/games/` |
+| Starred repos | `stars.json` | Hand snapshot | Homepage Stars |
+| Audio chain | `gear.json` | Hand | `/gear/` |
+| Video pieces | `transmissions.json`, `media.json` | `npm run encode` | `/transmissions/` |
+
+Counts are derived, never typed. Adding a film, star, or transmission moves the
+hero deck, the section headings, and the "Observations" total on its own.
+
+### Music: automatic
+
+`.github/workflows/sync-musicboard.yml` runs daily at 03:17 UTC, commits
+`src/data/musicboard.json` and `public/covers/`, and the push triggers Vercel.
+Write the review on Musicboard and it lands here within a day. Trigger it early
+from **Actions → Sync Musicboard → Run workflow**, or locally:
 
 ```powershell
 npm.cmd run sync:musicboard
@@ -94,35 +111,95 @@ git commit -m "chore: musicboard snapshot"
 git push
 ```
 
-A failed sync commits nothing, so the last good snapshot stays live. Past
-`staleAfterHours`, the homepage labels the snapshot as stale.
+Never edit `musicboard.json` or `public/covers/` by hand: the next sync
+overwrites them. A failed sync commits nothing, so the last good snapshot stays
+live. Past `staleAfterHours`, the page labels the snapshot as stale.
 
-### Hand-edited data
+### Now
 
-`films.json`, `books.json`, `games.json`, `stars.json`, `gear.json`,
-`transmissions.json`, and `now.json` are edited by hand — see [Data](#data).
-Slugs stay lowercase and hyphenated, and URLs stay on `github.com` or
-`musicboard.app`; `npm run check` catches violations before they ship.
+The smallest file and the one that changes most often:
 
-Canon, games, and books are locked at four, four, and five in
-`src/lib/schema.ts`; changing one of those counts means changing its copy and
-layout in the same commit. The queue may be empty — the sections say so.
+```json
+{
+  "updated": "2026-12-07",
+  "listening": { "title": "Rebel Yell", "artist": "Billy Idol" },
+  "building": "crvzs.xyz — Observer OS",
+  "status": "Done, for now."
+}
+```
 
-From a phone, edit the JSON directly on GitHub and commit to `main`. An invalid
-build fails and Vercel keeps the previous deployment live.
+One edit updates three places: the Observer block on the homepage, `/about/`,
+and the on-rotation card on `/music/`. Move `updated` to the day you change it —
+that is the date shown as "last updated".
+
+### Films
+
+`films.json` holds three arrays, each with its own rules:
+
+- `canon` — exactly **4**. Each entry needs `slug`, `title`, `year`, `director`,
+  `note`.
+- `queue` — any length, **including zero**. Needs only `title` and `year`; the
+  heading adapts ("17 promises." / "One promise." / "No promises.").
+- `liked` — the full Letterboxd ledger, alphabetised at render time. Needs only
+  `slug`, `title`, `year`.
+
+There is no Letterboxd sync by design: copy entries over by hand. That is the
+price of no API keys and no runtime third-party calls.
+
+### Books and games
+
+Both are locked: **5 books, 4 games**. Swap an entry out rather than adding one.
+The schema refuses the build otherwise, and its message names the copy, grid,
+and spine styling that have to change in the same commit.
+
+### Stars
+
+`stars.json` is a curated list of twelve repositories with `name`, `url`,
+`description`, `language`, `stars`, and `topics`. Star counts are **not
+refreshed automatically** — they are snapshots you paste in. File order is
+display order.
+
+### Transmissions
+
+Drop the original in `_media/<slug>/`, run `npm run encode`, then add the
+metadata to `transmissions.json`. Details in
+[Transmission encodes](#transmission-encodes). No encode, no player.
 
 ### Local loop
 
 ```powershell
-npm.cmd run dev      # localhost:4321
-npm.cmd run check    # schemas and types
+git pull --ff-only # after editing from a phone
+npm.cmd run dev    # localhost:4321
+npm.cmd run check  # schemas and types
 git add -A
 git commit -m "films: add The Turin Horse"
 git push
 ```
 
+`npm run check` catches a bad slug, a wrong count, a non-`github.com` star URL,
+or malformed JSON before it reaches Vercel. If something still slips through, the
+build fails and the previous deployment stays live, so the public site never
+breaks.
+
+From a phone, edit the JSON directly on GitHub and commit to `main` — same
+result, minus the local check.
+
 Run `npm.cmd install` after pulling if `package.json` changed. Dependabot opens
 dependency PRs weekly.
+
+### What never needs touching
+
+The Cloudflare DNS zone, Vercel domain and Node settings, the optional deploy
+hook, headers and CSP in `vercel.json`, and `robots.txt`. The music sync runs
+itself. The only recurring chore is merging Dependabot PRs, and those are
+one-line version bumps.
+
+### Cadence
+
+- **Daily, automatic** — Musicboard sync, commit, and deploy.
+- **When the listening or status changes** — `now.json`.
+- **When a film, book, or game is finished** — the matching JSON file.
+- **Weekly, occasional** — glance at Dependabot PRs.
 
 ## Structure
 
