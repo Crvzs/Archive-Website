@@ -149,8 +149,10 @@ price of no API keys and no runtime third-party calls.
 ### Books and games
 
 Both are locked: **5 books, 4 games**. Swap an entry out rather than adding one.
-The schema refuses the build otherwise, and its message names the copy, grid,
-and spine styling that have to change in the same commit.
+Each book needs a `goodreads` URL and each game a `backloggd` URL; the schema
+rejects links off those two hosts, and the title becomes the outbound link. The
+schema refuses the build if a count is wrong, and its message names the copy,
+grid, and spine styling that have to change in the same commit.
 
 ### Stars
 
@@ -163,7 +165,9 @@ display order.
 
 Drop the original in `_media/<slug>/`, run `npm run encode`, then add the
 metadata to `transmissions.json`. Details in
-[Transmission encodes](#transmission-encodes). No encode, no player.
+[Transmission encodes](#transmission-encodes). No encode, no player. Add a
+`warning` string when a cut contains flashing or strobing light; it renders as a
+banner above the player and is included in the video's accessible name.
 
 ### Local loop
 

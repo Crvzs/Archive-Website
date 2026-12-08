@@ -4,27 +4,31 @@
     "title": "Red Dead Redemption 2",
     "year": 2018,
     "studio": "Rockstar Games",
-    "note": "A cowboy simulator about the end of a way of life."
+    "note": "A cowboy simulator about the end of a way of life.",
+    "backloggd": "https://backloggd.com/games/red-dead-redemption-2/"
   },
   {
     "slug": "doom-the-dark-ages",
     "title": "Doom: The Dark Ages",
     "year": 2025,
     "studio": "id Software",
-    "note": "A chainsaw through a cathedral."
+    "note": "A chainsaw through a cathedral.",
+    "backloggd": "https://backloggd.com/games/doom-the-dark-ages/"
   },
   {
     "slug": "hotline-miami",
     "title": "Hotline Miami",
     "year": 2012,
     "studio": "Dennaton Games",
-    "note": "Neon, synth, and consequence at sixty frames."
+    "note": "Neon, synth, and consequence at sixty frames.",
+    "backloggd": "https://backloggd.com/games/hotline-miami/"
   },
   {
     "slug": "cyberpunk-2077",
     "title": "Cyberpunk 2077",
     "year": 2020,
     "studio": "CD Projekt Red",
-    "note": "The city is the antagonist."
+    "note": "The city is the antagonist.",
+    "backloggd": "https://backloggd.com/games/cyberpunk-2077/"
   }
 ]

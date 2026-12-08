@@ -5,14 +5,16 @@
     "originalTitle": "人間失格",
     "author": "Osamu Dazai",
     "year": 1948,
-    "note": "A manual for disappearing in plain sight."
+    "note": "A manual for disappearing in plain sight.",
+    "goodreads": "https://www.goodreads.com/book/show/194746"
   },
   {
     "slug": "american-psycho",
     "title": "American Psycho",
     "author": "Bret Easton Ellis",
     "year": 1991,
-    "note": "Every surface polished until the person underneath vanishes."
+    "note": "Every surface polished until the person underneath vanishes.",
+    "goodreads": "https://www.goodreads.com/book/show/28676"
   },
   {
     "slug": "the-stranger",
@@ -20,7 +22,8 @@
     "originalTitle": "L'Étranger",
     "author": "Albert Camus",
     "year": 1942,
-    "note": "The sun does the killing. The trial is just paperwork."
+    "note": "The sun does the killing. The trial is just paperwork.",
+    "goodreads": "https://www.goodreads.com/book/show/49552"
   },
   {
     "slug": "the-myth-of-sisyphus",
@@ -28,7 +31,8 @@
     "originalTitle": "Le Mythe de Sisyphe",
     "author": "Albert Camus",
     "year": 1942,
-    "note": "The rock is the point. So is the walk back down."
+    "note": "The rock is the point. So is the walk back down.",
+    "goodreads": "https://www.goodreads.com/book/show/91950"
   },
   {
     "slug": "satantango",
@@ -36,6 +40,7 @@
     "originalTitle": "Sátántangó",
     "author": "László Krasznahorkai",
     "year": 1985,
-    "note": "Rain, mud, and the slowest apocalypse in literature. It taught me that attention is a form of patience."
+    "note": "Rain, mud, and the slowest apocalypse in literature. It taught me that attention is a form of patience.",
+    "goodreads": "https://www.goodreads.com/book/show/11455485"
   }
 ]

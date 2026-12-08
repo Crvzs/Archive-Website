@@ -11,6 +11,14 @@ const musicboardUrl = z.url({
   protocol: /^https?$/,
   hostname: /^(www\.)?musicboard\.app$/,
 });
+const goodreadsUrl = z.url({
+  protocol: /^https$/,
+  hostname: /^(www\.)?goodreads\.com$/,
+});
+const backloggdUrl = z.url({
+  protocol: /^https$/,
+  hostname: /^(www\.)?backloggd\.com$/,
+});
 
 const coverPath = z.string().regex(/^\/covers\/[a-z0-9-]+\.webp$/);
 const mediaPosterPath = z.string().regex(/^\/media\/[a-z0-9-]+\/poster\.webp$/);
@@ -51,6 +59,7 @@ export const gameSchema = z.object({
   year: z.number().int(),
   studio: z.string().min(1).max(200),
   note: z.string().min(1).max(1000),
+  backloggd: backloggdUrl,
 });
 
 export const gamesSchema = z
@@ -67,6 +76,7 @@ export const bookSchema = z.object({
   author: z.string().min(1).max(200),
   year: z.number().int(),
   note: z.string().min(1).max(1000),
+  goodreads: goodreadsUrl,
 });
 
 export const booksSchema = z
@@ -102,6 +112,7 @@ export const transmissionSchema = z.object({
   fps: z.number().int().positive(),
   panel: z.enum(["16:9", "9:16"]),
   note: z.string().min(1).max(1000),
+  warning: z.string().min(1).max(500).optional(),
 });
 
 export const reviewSchema = z.object({

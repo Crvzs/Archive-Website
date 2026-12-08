@@ -16,7 +16,7 @@
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { extname, join, resolve, sep } from "node:path";
+import { extname, join, relative, resolve, sep } from "node:path";
 
 const MEDIA_SRC = "_media";
 const MEDIA_OUT = "public/media";
@@ -190,9 +190,13 @@ for (const tx of transmissions) {
 
   const videoStat = await stat(videoFile);
 
+  // Public URLs, independent of the machine that ran the encode.
+  const assetUrl = (file) =>
+    `/${relative(process.cwd(), file).replace(/\\/g, "/").replace(/^public\//, "")}`;
+
   manifest[tx.slug] = {
-    poster: `/${posterFile.replace(/\\/g, "/").replace(/^public\//, "")}`,
-    video: `/${videoFile.replace(/\\/g, "/").replace(/^public\//, "")}`,
+    poster: assetUrl(posterFile),
+    video: assetUrl(videoFile),
     width: videoMeta.width,
     height: videoMeta.height,
     bytes: videoStat.size,
