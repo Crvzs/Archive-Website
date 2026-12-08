@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "listening": {
-    "title": "Girls, Girls, Girls",
-    "artist": "Mötley Crüe"
+    "title": "Sharp Dressed Man",
+    "artist": "ZZ Top"
   },
   "building": "Music-Audio-Converter",
-  "status": "Groundwork done, UI redesign"
+  "status": "Shipped v0.1.4, I'll keep bughunting"
 }
