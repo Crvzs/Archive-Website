@@ -28,8 +28,8 @@ const languageColor = (language: string | null) => {
       title={`${countLabel(stars.length, "repository", "repositories")} I trust enough to keep.`}
     >
       <p slot="aside">
-        No public repos of my own yet. This is the reading list instead: tools,
-        references, and things that made the work easier.
+        The reading list first: tools, references, and things that made the
+        work easier. The one thing I built is below.
         <a href="https://github.com/Crvzs" target="_blank" rel="noopener noreferrer">
           github.com/Crvzs ↗
         </a>
@@ -68,22 +68,64 @@ const languageColor = (language: string | null) => {
       }
     </ol>
 
-    <article class="lab terminal">
+    <article class="lab terminal" id="audio-music-converter">
       <div class="lab__stripe" aria-hidden="true"></div>
       <div class="lab__body">
-        <div class="lab__top">
-          <span class="tag tag--warn">In development</span>
-          <span class="lab__status">No public repository yet</span>
+        <div class="lab__text">
+          <div class="lab__top">
+            <span class="tag tag--live">Shipped</span>
+            <span class="lab__status">Windows 10/11 · 64-bit · MIT</span>
+          </div>
+          <h3 class="lab__title">
+            <a
+              href="https://github.com/Crvzs/Audio-Music-Converter"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Audio-Music-Converter
+            </a>
+          </h3>
+          <p class="lab__desc">
+            Batch audio conversion with a naming-template engine recovered from
+            dBpoweramp: FLAC, MP3, WAV, OGG, AAC, Opus and ALAC; MP3 CBR/VBR/ABR;
+            parallel workers; the Observer OS interface. FFmpeg ships inside the
+            installer, so there is nothing else to set up.
+          </p>
+          <p class="lab__note">
+            Installer and portable zip on GitHub Releases. Unsigned build —
+            SmartScreen may ask once.
+          </p>
+          <p class="lab__links">
+            <a
+              class="lab__link lab__link--primary"
+              href="https://github.com/Crvzs/Audio-Music-Converter/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download ↗
+            </a>
+            <a
+              class="lab__link"
+              href="https://github.com/Crvzs/Audio-Music-Converter"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source ↗
+            </a>
+          </p>
         </div>
-        <h3 class="lab__title">Audio-Music-Converter</h3>
-        <p class="lab__desc">
-          Universal audio conversion between the formats that actually matter:
-          MP3, FLAC, AAC, OGG, Opus.
-        </p>
-        <p class="lab__note">
-          The bench is occupied. When it is ready, it will be announced here, not
-          before.
-        </p>
+
+        <figure class="lab__shot">
+          <img
+            src="/projects/audio-music-converter.png"
+            alt="MusicConverter — Observer OS: the observation deck, output controls and queue"
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Observer OS at app density · v0.1.4</figcaption>
+        </figure>
       </div>
     </article>
   </div>
@@ -192,6 +234,89 @@ const languageColor = (language: string | null) => {
 
   .lab__body {
     padding: 22px 22px 24px;
+    display: grid;
+    gap: 26px;
+    align-items: start;
+  }
+
+  @media (min-width: 860px) {
+    .lab__body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    }
+  }
+
+  .lab__shot {
+    margin: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--ink-950);
+  }
+
+  .lab__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .lab__shot figcaption {
+    padding: 8px 10px;
+    border-top: 1px solid var(--line-faint);
+    font-family: var(--font-data);
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .lab__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .lab__link {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-data);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-300);
+    text-decoration: none;
+    transition:
+      color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
+  }
+
+  .lab__link:hover {
+    border-color: var(--sodium-500);
+    color: var(--sodium-500);
+    text-decoration: none;
+  }
+
+  .lab__link--primary {
+    border-color: rgb(227 163 75 / 0.55);
+    background: rgb(227 163 75 / 0.08);
+    color: var(--sodium-500);
+  }
+
+  .lab__link--primary:hover {
+    background: var(--sodium-500);
+    color: var(--ink-950);
+  }
+
+  .lab__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lab__title a:hover {
+    color: var(--sodium-500);
+    text-decoration: none;
   }
 
   .lab__top {
