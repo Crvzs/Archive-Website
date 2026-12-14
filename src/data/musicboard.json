@@ -1,9 +1,21 @@
 {
   "source": "musicboard",
   "sourceUrl": "https://musicboard.app/crvzs/reviews",
-  "fetchedAt": "2026-12-13T17:38:39.698Z",
+  "fetchedAt": "2026-12-14T16:11:37.103Z",
   "staleAfterHours": 36,
   "items": [
+    {
+      "id": "6779395",
+      "album": "Minecraft - Volume Alpha",
+      "artist": "C418",
+      "year": null,
+      "rating": 10,
+      "reviewTitle": "Echoes of a Hazy Era",
+      "review": "To listen to Volume Alpha is to engage in a form of sonic time travel. For an entire generation, C418’s work served as the ambient backdrop to our formative years. The soundtrack to late nights spent building digital worlds and crafting identities alongside friends. It is a rare achievement: music that feels both incredibly intimate and vastly, almost unnervingly, empty.\n\nThe album operates on a fascinating emotional spectrum. On one hand, tracks like \"Mice on Venus\" act as a lens of nostalgia, capturing the hazy, joy-tinted warmth of childhood. On the other, there is an underlying sense of isolation. Track \"13,\" in particular, taps into a profound sense of liminality. That eerie, unsettling feeling that you are alone in a space where you shouldn't be. It evokes the same psychological unease found in \"liminal spaces\" or the \"backrooms\", the suspicion that within the endless plains and dark caves of our digital worlds, something else was watching from the shadows. Volume Alpha is more than just a collection of ambient tracks; it is the definitive sonic architecture of a childhood.",
+      "createdAt": "2026-12-14T16:08:43.625285Z",
+      "url": "https://musicboard.app/crvzs/review/album/minecraft-volume-alpha-2/c418/",
+      "cover": "/covers/minecraft---volume-alpha.webp"
+    },
     {
       "id": "6748659",
       "album": "Facelift",
@@ -11,7 +23,7 @@
       "year": 1990,
       "rating": 10,
       "reviewTitle": "The Primal Heartbeat of Grunge",
-      "review": "While Dirt captures the soul of grunge's sorrow, Facelift is its primal, aggressive heartbeat. This is, without question, my favorite Alice in Chains release. A relentless sequence of anthems that never lets up. From the moment \"Bleed the Freak\" begins, Layne Staley’s vocals deliver a visceral impact that still sends chills down my spine. there is an urgency here that feels almost dangerous.\n\nThere is a specific kind of energy found in this record. A raw, unpolished, and fiercely aggressive spirit that perfectly encapsulates the chaotic emotions of youth. It’s the kind of music that demands a physical response, fueled by a sense of rebellion and grit. Whether it's the heavy sludge or the soaring vocal harmonies, Facelift is an essential, high-energy masterpiece that I find myself returning to multiple times a week.\n\n\n-Some songs on here make me feel like I could tear a horse apart after downing a six pack and smoking a pack of cigs :D",
+      "review": "While Dirt captures the soul of grunge's sorrow, Facelift is its primal, aggressive heartbeat. This is, without question, my favorite Alice in Chains release. A relentless sequence of anthems that never lets up. From the moment \"Bleed the Freak\" begins, Layne Staley’s vocals deliver a visceral impact that still sends chills down my spine. there is an urgency here that feels almost dangerous.\n\nThere is a specific kind of energy found in this record. A raw, unpolished, and fiercely aggressive spirit that perfectly encapsulates the chaotic emotions of youth. It’s the kind of music that demands a physical response, fueled by a sense of rebellion and grit. Whether it's the heavy sludge or the soaring vocal harmonies, Facelift is an essential, high-energy masterpiece that I find myself returning to multiple times a week.",
       "createdAt": "2026-12-05T13:48:49.913409Z",
       "url": "https://musicboard.app/crvzs/review/album/facelift/alice-in-chains/",
       "cover": "/covers/facelift.webp"
