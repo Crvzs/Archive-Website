@@ -30,6 +30,7 @@ restricted.
 | `npm run preview` | Preview the production build |
 | `npm run check` | Astro and TypeScript checks |
 | `npm run sync:musicboard` | Refresh the Musicboard snapshot and covers |
+| `npm run sync:stars` | Refresh the starred repositories snapshot |
 | `npm run textures` | Regenerate grain and paper tiles |
 | `npm run signal` | Regenerate the 88×31 reliquary GIF |
 | `npm run toys` | Regenerate the seven animated GIF toys |
@@ -45,7 +46,7 @@ All data is local JSON in `src/data/` and is validated by `src/lib/schema.ts`.
 | `films.json` | Letterboxd | Manual: canon, queue, and the full liked ledger |
 | `books.json` | Local shelf | Manual |
 | `games.json` | Backloggd | Manual: four featured games, profile link only |
-| `stars.json` | GitHub stars | Manual snapshot |
+| `stars.json` | GitHub stars API | Automated weekly via GitHub Actions, or `npm run sync:stars` |
 | `gear.json` | HiFi rack | Manual |
 | `transmissions.json` | DaVinci edits | Manual metadata, no video committed |
 | `media.json` | `npm run encode` | Generated manifest: poster, MP4, dimensions |
@@ -61,6 +62,14 @@ says so.
 manually. It commits `src/data/musicboard.json` and `public/covers/` only when
 they change. Vercel's Git integration deploys the commit. An optional
 `VERCEL_DEPLOY_HOOK` repository secret can trigger a deploy hook as well.
+
+### GitHub stars automation
+
+`.github/workflows/sync-stars.yml` runs weekly on Mondays at 04:41 UTC and can be
+started manually. It reads the public starred list with the workflow's built-in
+`GITHUB_TOKEN` (no extra secret) and commits `src/data/stars.json` only when it
+changes. The push triggers Vercel, with the same optional `VERCEL_DEPLOY_HOOK`
+as the music sync.
 
 ### Transmission encodes
 
@@ -90,7 +99,7 @@ dashboard click, redeploy button, or DNS change is needed after initial setup.
 | Films: canon, queue, liked | `films.json` | Hand, from Letterboxd | `/films/` |
 | Books | `books.json` | Hand | `/books/` |
 | Games | `games.json` | Hand | `/games/` |
-| Starred repos | `stars.json` | Hand snapshot | Homepage Stars |
+| Starred repos | `stars.json` | Automatic, weekly | Homepage Stars |
 | Audio chain | `gear.json` | Hand | `/gear/` |
 | Video pieces | `transmissions.json`, `media.json` | `npm run encode` | `/transmissions/` |
 
@@ -121,10 +130,10 @@ The smallest file and the one that changes most often:
 
 ```json
 {
-  "updated": "2026-12-07",
-  "listening": { "title": "Rebel Yell", "artist": "Billy Idol" },
-  "building": "crvzs.xyz — Observer OS",
-  "status": "Done, for now."
+  "updated": "2026-12-18",
+  "listening": { "title": "Sex Type Thing", "artist": "Stone Temple Pilots" },
+  "building": "ObserverDL",
+  "status": "Shipped v0.2.0, taking a break for now"
 }
 ```
 
@@ -156,10 +165,20 @@ grid, and spine styling that have to change in the same commit.
 
 ### Stars
 
-`stars.json` is a curated list of twelve repositories with `name`, `url`,
-`description`, `language`, `stars`, and `topics`. Star counts are **not
-refreshed automatically** — they are snapshots you paste in. File order is
-display order.
+`stars.json` mirrors every repository starred on the `Crvzs` GitHub account,
+most recently starred first: `name`, `url`, `description`, `language`, `stars`,
+and `topics`. Never edit it by hand — the next sync overwrites it. Star the repo
+on GitHub and it lands here within a week. Trigger the sync early from
+**Actions → Sync Stars → Run workflow**, or locally:
+
+```powershell
+npm.cmd run sync:stars
+git add src/data/stars.json
+git commit -m "chore: sync stars snapshot"
+git push
+```
+
+A failed sync commits nothing, so the last good snapshot stays live.
 
 ### Transmissions
 
@@ -194,13 +213,14 @@ dependency PRs weekly.
 ### What never needs touching
 
 The Cloudflare DNS zone, Vercel domain and Node settings, the optional deploy
-hook, headers and CSP in `vercel.json`, and `robots.txt`. The music sync runs
-itself. The only recurring chore is merging Dependabot PRs, and those are
-one-line version bumps.
+hook, headers and CSP in `vercel.json`, and `robots.txt`. The music and stars
+syncs run themselves. The only recurring chore is merging Dependabot PRs, and
+those are one-line version bumps.
 
 ### Cadence
 
 - **Daily, automatic** — Musicboard sync, commit, and deploy.
+- **Weekly, automatic** — GitHub stars sync, commit, and deploy.
 - **When the listening or status changes** — `now.json`.
 - **When a film, book, or game is finished** — the matching JSON file.
 - **Weekly, occasional** — glance at Dependabot PRs.
@@ -254,6 +274,9 @@ scripts/          Sync, encode, and texture tooling
 - Musicboard sync: cover downloads are HTTPS-only, revalidated through at most
   three redirects against a two-host allowlist, capped at 5 MB, checked by magic
   bytes, and decoded with `sharp` pixel limits.
+- Stars sync: reads only the public GitHub starred endpoint, keeps only
+  `github.com` URLs and bounded text fields, and commits only
+  `src/data/stars.json`.
 - Dependabot checks npm weekly and GitHub Actions monthly.
 - `npm audit` reported 0 vulnerabilities at hardening time.
 

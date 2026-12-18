@@ -29,7 +29,7 @@ const languageColor = (language: string | null) => {
     >
       <p slot="aside">
         The reading list first: tools, references, and things that made the
-        work easier. The one thing I built is below.
+        work easier. The things I built are below.
         <a href="https://github.com/Crvzs" target="_blank" rel="noopener noreferrer">
           github.com/Crvzs ↗
         </a>
@@ -125,6 +125,68 @@ const languageColor = (language: string | null) => {
             decoding="async"
           />
           <figcaption>Observer OS at app density · v0.1.4</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="lab terminal" id="observerdl">
+      <div class="lab__stripe" aria-hidden="true"></div>
+      <div class="lab__body">
+        <div class="lab__text">
+          <div class="lab__top">
+            <span class="tag tag--live">Shipped</span>
+            <span class="lab__status">Windows 10/11 · 64-bit · MIT</span>
+          </div>
+          <h3 class="lab__title">
+            <a
+              href="https://github.com/Crvzs/ObserverDL"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ObserverDL
+            </a>
+          </h3>
+          <p class="lab__desc">
+            A local-first Windows download manager built in Rust: segmented
+            HTTP/2 downloads, native Mega decryption, sandboxed Lua resolvers for
+            Pixeldrain, Gofile, MediaFire, Google Drive and 1fichier, yt-dlp and
+            ffmpeg media downloads, archive auto-extraction, and a Manifest V3
+            browser companion. Zero telemetry; the Observer OS interface.
+          </p>
+          <p class="lab__note">
+            Installer and portable zip on GitHub Releases. Unsigned build —
+            SmartScreen may ask once.
+          </p>
+          <p class="lab__links">
+            <a
+              class="lab__link lab__link--primary"
+              href="https://github.com/Crvzs/ObserverDL/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download ↗
+            </a>
+            <a
+              class="lab__link"
+              href="https://github.com/Crvzs/ObserverDL"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source ↗
+            </a>
+          </p>
+        </div>
+
+        <figure class="lab__shot">
+          <img
+            src="/projects/observerdl.png"
+            alt="ObserverDL — Observer OS: an active download with the Observation Drawer segment map"
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Observer OS at app density · v0.2.0</figcaption>
         </figure>
       </div>
     </article>

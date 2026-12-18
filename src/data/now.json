@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-18",
   "listening": {
-    "title": "Sharp Dressed Man",
-    "artist": "ZZ Top"
+    "title": "Sex Type Thing",
+    "artist": "Stone Temple Pilots"
   },
-  "building": "Music-Audio-Converter",
-  "status": "Shipped v0.1.4, I'll keep bughunting"
+  "building": "ObserverDL",
+  "status": "Shipped v0.2.0, taking a break for now"
 }

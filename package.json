@@ -15,7 +15,8 @@
     "signal": "node scripts/make-signal-gif.mjs",
     "toys": "node scripts/make-webtoys.mjs",
     "encode": "node scripts/encode-transmissions.mjs",
-    "sync:musicboard": "node scripts/sync-musicboard.mjs"
+    "sync:musicboard": "node scripts/sync-musicboard.mjs",
+    "sync:stars": "node scripts/sync-stars.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
