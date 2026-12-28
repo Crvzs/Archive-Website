@@ -1,10 +1,26 @@
 [
   {
+    "name": "magnitudedev/magnitude",
+    "url": "https://github.com/magnitudedev/magnitude",
+    "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+    "language": "Rust",
+    "stars": 25816,
+    "topics": []
+  },
+  {
+    "name": "kalil0321/reverse-api-engineer",
+    "url": "https://github.com/kalil0321/reverse-api-engineer",
+    "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+    "language": "Python",
+    "stars": 14393,
+    "topics": []
+  },
+  {
     "name": "JustVugg/colibri",
     "url": "https://github.com/JustVugg/colibri",
     "description": "A hierarchical inference engine for frontier MoE models: hot experts on the GPU (CUDA, Vulkan), warm ones in RAM, cold ones streamed from NVMe. Written in C, runs on the hardware you already own.",
     "language": "C",
-    "stars": 57330,
+    "stars": 57860,
     "topics": []
   },
   {
@@ -12,7 +28,7 @@
     "url": "https://github.com/google/elephant-goldfish-model",
     "description": "Open-source plugin for designing and reviewing software with agents",
     "language": "Python",
-    "stars": 27799,
+    "stars": 28524,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -37,7 +53,7 @@
     "url": "https://github.com/DietrichGebert/ponytail",
     "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
     "language": "JavaScript",
-    "stars": 217518,
+    "stars": 220890,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -56,7 +72,7 @@
     "url": "https://github.com/Leonxlnx/unlazy",
     "description": "Anti-laziness skill for AI agents. Core: the Depth Tree method, which splits a task N layers deep and gives every leaf the full time budget of the whole task, so effort multiplies with depth. Grounded in 2025-2026 research on model laziness, underthinking and premature completion.",
     "language": "JavaScript",
-    "stars": 4725,
+    "stars": 4777,
     "topics": [
       "ai-agents",
       "claude",
@@ -72,7 +88,7 @@
     "url": "https://github.com/heydamir/unslop",
     "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
     "language": "JavaScript",
-    "stars": 32446,
+    "stars": 34708,
     "topics": []
   },
   {
@@ -80,7 +96,7 @@
     "url": "https://github.com/public-apis/public-apis",
     "description": "A collective list of free APIs",
     "language": "Python",
-    "stars": 505760,
+    "stars": 506789,
     "topics": [
       "api",
       "apis",
@@ -102,7 +118,7 @@
     "url": "https://github.com/cloudflare/security-audit-skill",
     "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
     "language": "JavaScript",
-    "stars": 89297,
+    "stars": 90731,
     "topics": []
   },
   {
@@ -110,7 +126,7 @@
     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
     "description": "Game dev agent skills for Claude Code, Codex, Cursor and more. 82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and 5 more engines, with a router that picks what your project needs. Game Loop turns a rough idea into a playable game and refines it through playtests.",
     "language": "Python",
-    "stars": 16980,
+    "stars": 18829,
     "topics": [
       "agent-skills",
       "awesome-list",
@@ -139,7 +155,7 @@
     "url": "https://github.com/FortoGraphy/prism-download-manager",
     "description": "Free, open-source IDM alternative for Windows, macOS and Linux — up to 32 connections, browser integration, video & MP3 downloads, torrents, crash-safe resume.",
     "language": "Rust",
-    "stars": 6186,
+    "stars": 7527,
     "topics": [
       "bittorrent",
       "browser-extension",
@@ -168,7 +184,7 @@
     "url": "https://github.com/jwasham/coding-interview-university",
     "description": "A complete computer science study plan to become a software engineer.",
     "language": null,
-    "stars": 365915,
+    "stars": 366202,
     "topics": [
       "algorithm",
       "algorithms",
@@ -189,7 +205,7 @@
     "url": "https://github.com/KytyPS5/KytyPS5",
     "description": "PlayStation 5 translation layer for Windows, Linux and macOS",
     "language": "C++",
-    "stars": 13156,
+    "stars": 13180,
     "topics": [
       "cpp",
       "gpu",
@@ -208,7 +224,7 @@
     "url": "https://github.com/boykopovar/AnyPS5",
     "description": "Tool for automatic PS5 executables porting to Linux and Windows",
     "language": "C++",
-    "stars": 63992,
+    "stars": 64081,
     "topics": [
       "anyps5",
       "dynamic-library",
@@ -224,7 +240,7 @@
     "url": "https://github.com/net-merge/net-merge",
     "description": "Use all your internet connections at once on Windows, macOS, Linux and Android: per-connection load balancing over Wi-Fi, Ethernet, mobile data and phone tethers",
     "language": "Go",
-    "stars": 5157,
+    "stars": 5350,
     "topics": [
       "android",
       "bandwidth-aggregation",
