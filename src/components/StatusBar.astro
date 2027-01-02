@@ -1,0 +1,170 @@
+---
+import { archiveCount } from "../lib/data";
+import { routeLabels } from "../lib/nav";
+
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const initialLocation = routeLabels[path] ?? "SIGNAL / LOST";
+---
+
+<div class="statusbar" role="region" aria-label="Observer OS status bar">
+  <div class="statusbar__left">
+    <span class="statusbar__led" aria-hidden="true"></span>
+    <span class="statusbar__os">Observer OS</span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <span class="statusbar__loc" data-status-location>{initialLocation}</span>
+  </div>
+
+  <div class="statusbar__right">
+    <span class="statusbar__item">Catalog {archiveCount}</span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <a class="statusbar__link" href="/legal/">No cookies</a>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <button
+      class="statusbar__btn"
+      type="button"
+      data-crt-toggle
+      aria-pressed="false"
+    >
+      CRT: <span data-crt-label>OFF</span>
+    </button>
+    <button
+      class="statusbar__btn statusbar__btn--accent"
+      type="button"
+      data-open-deck
+      aria-haspopup="dialog"
+      aria-controls="command-deck"
+    >
+      [ / ] Jump
+    </button>
+  </div>
+</div>
+
+<style>
+  .statusbar {
+    position: fixed;
+    inset-inline-start: var(--rail);
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    z-index: 45;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--status-bar-h);
+    padding-inline: 18px;
+    border-top: 1px solid var(--line);
+    background: var(--ink-950);
+    box-shadow: var(--bevel-well);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  @media (min-width: 960px) {
+    .statusbar {
+      display: flex;
+    }
+  }
+
+  .statusbar__left,
+  .statusbar__right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .statusbar__led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--verdigris-500);
+    flex: none;
+  }
+
+  .statusbar__os {
+    color: var(--bone-300);
+    white-space: nowrap;
+  }
+
+  .statusbar__loc {
+    color: var(--sodium-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .statusbar__sep {
+    color: var(--ink-500);
+  }
+
+  .statusbar__item {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .statusbar__link {
+    color: var(--bone-500);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .statusbar__link:hover {
+    color: var(--sodium-500);
+    text-decoration: none;
+  }
+
+  .statusbar__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    background: var(--ink-850);
+    color: var(--bone-300);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
+  }
+
+  .statusbar__btn:hover,
+  .statusbar__btn:focus-visible {
+    border-color: var(--sodium-500);
+    color: var(--sodium-500);
+  }
+
+  .statusbar__btn[aria-pressed="true"] {
+    border-color: var(--verdigris-500);
+    color: var(--verdigris-500);
+    background: rgb(111 143 124 / 0.12);
+  }
+
+  .statusbar__btn--accent {
+    border-color: rgb(227 163 75 / 0.45);
+    color: var(--sodium-500);
+  }
+
+  .statusbar__btn--accent:hover {
+    background: var(--sodium-500);
+    color: var(--ink-950);
+  }
+</style>
+
+<script>
+  const loc = document.querySelector("[data-status-location]");
+  window.addEventListener("observer:chapter", (event) => {
+    const detail = (event as CustomEvent<{ n: string; label: string }>).detail;
+    if (loc && detail) {
+      loc.textContent = `${detail.n} / ${detail.label}`;
+    }
+  });
+</script>

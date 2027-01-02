@@ -28,3 +28,16 @@ export const archive = [
   { label: "Signal Path", href: "/gear/" },
   { label: "Observer", href: "/about/" },
 ];
+
+export const routeLabels: Record<string, string> = {
+  "/": "01 / DECK",
+  "/films/": "ARCHIVE / FILM",
+  "/music/": "ARCHIVE / MUSIC",
+  "/books/": "ARCHIVE / BOOKS",
+  "/games/": "ARCHIVE / GAMES",
+  "/transmissions/": "ARCHIVE / TRANSMISSIONS",
+  "/gear/": "ARCHIVE / SIGNAL PATH",
+  "/about/": "ARCHIVE / OBSERVER",
+  "/colophon/": "SYSTEM / COLOPHON",
+  "/legal/": "SYSTEM / LEGAL",
+};

@@ -10,18 +10,29 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <Monogram size="sm" />
     <span>Crvzs</span>
   </a>
-  <button
-    class="topbar__toggle"
-    type="button"
-    data-open-index
-    aria-haspopup="dialog"
-    aria-controls="site-index"
-  >
-    Index
-  </button>
+  <div class="topbar__actions">
+    <button
+      class="topbar__toggle topbar__toggle--jump"
+      type="button"
+      data-open-deck
+      aria-haspopup="dialog"
+      aria-controls="command-deck"
+    >
+      Jump
+    </button>
+    <button
+      class="topbar__toggle"
+      type="button"
+      data-open-index
+      aria-haspopup="dialog"
+      aria-controls="site-index"
+    >
+      Index
+    </button>
+  </div>
 </header>
 
-<dialog id="site-index" class="index" aria-labelledby="index-title">
+<dialog id="site-index" class="index" closedby="any" aria-labelledby="index-title">
   <div class="index__head">
     <p id="index-title" class="eyebrow">Observer OS / Index</p>
     <button class="index__close" type="button" data-close-index aria-label="Close index">
@@ -79,8 +90,8 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     height: 56px;
     padding-inline: 16px;
     border-bottom: 1px solid var(--line);
-    background: rgb(8 10 8 / 0.92);
-    backdrop-filter: blur(10px);
+    background: rgb(8 10 8 / 0.94);
+    box-shadow: var(--bevel-panel);
   }
 
   @media (min-width: 960px) {
@@ -98,17 +109,34 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     text-decoration: none;
   }
 
-  .topbar__toggle {
-    padding: 8px 12px;
-    border: 1px solid var(--line-strong);
-    font-family: var(--font-data);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--bone-300);
+  .topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .topbar__toggle:hover {
+  .topbar__toggle {
+    padding: 7px 11px;
+    border: 1px solid var(--line-strong);
+    background: var(--ink-800);
+    box-shadow: var(--bevel-panel);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-300);
+    transition:
+      color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease);
+  }
+
+  .topbar__toggle--jump {
+    border-color: rgb(227 163 75 / 0.45);
+    color: var(--sodium-500);
+  }
+
+  .topbar__toggle:hover,
+  .topbar__toggle:focus-visible {
     color: var(--sodium-500);
     border-color: var(--sodium-500);
   }
@@ -142,8 +170,9 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   .index__close {
     padding: 8px 12px;
     border: 1px solid var(--line-strong);
+    background: var(--ink-800);
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bone-300);
@@ -174,7 +203,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
 
   .index__n {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     color: var(--sodium-500);
   }
@@ -196,7 +225,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     padding: 9px 0;
     border-bottom: 1px solid var(--line-faint);
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
@@ -207,8 +236,8 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     grid-column: 1 / -1;
     padding-bottom: 4px;
     font-family: var(--font-data);
-    font-size: 8px;
-    letter-spacing: 0.16em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bone-700);
   }
@@ -217,10 +246,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     color: var(--bone-700);
   }
 
-  .index__pages a:hover {
-    color: var(--sodium-500);
-  }
-
+  .index__pages a:hover,
   .index__pages a[aria-current="page"] {
     color: var(--sodium-500);
   }
@@ -233,7 +259,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     padding-top: 16px;
     border-top: 1px solid var(--line);
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -262,9 +288,19 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     dialog?.close();
   });
 
-  dialog?.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+  if (dialog && !("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = outside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && outside(e)) dialog.close();
+    });
+  }
 
   dialog?.querySelectorAll("[data-index-link]").forEach((link) => {
     link.addEventListener("click", () => dialog.close());

@@ -84,3 +84,28 @@ test("Task 2: scripts/make-og.mjs exists and public/og.png is a valid 1200x630 P
   assert.equal(width, 1200);
   assert.equal(height, 630);
 });
+
+test("Task 3: OS shell includes Rail mini-deck, StatusBar, CommandDeck dialog, and input shortcut guard", async () => {
+  const commandDeckSrc = await readFile(join(ROOT, "src/components/CommandDeck.astro"), "utf8");
+  assert.ok(commandDeckSrc.includes('closedby="any"'), "CommandDeck must use closedby=\"any\"");
+  assert.ok(!commandDeckSrc.includes('role="dialog"'), "Native dialog must not set role=\"dialog\"");
+  assert.ok(!commandDeckSrc.includes("aria-modal"), "Native dialog must not set aria-modal");
+  assert.ok(
+    commandDeckSrc.includes("INPUT") && commandDeckSrc.includes("isContentEditable"),
+    "CommandDeck shortcut handler must ignore text inputs and editable elements",
+  );
+
+  const topbarSrc = await readFile(join(ROOT, "src/components/Topbar.astro"), "utf8");
+  assert.ok(topbarSrc.includes('closedby="any"'), "Topbar index dialog must use closedby=\"any\"");
+  assert.doesNotMatch(topbarSrc, /font-size:\s*[89]px/, "Topbar must not use 8px/9px font-size");
+
+  const railSrc = await readFile(join(ROOT, "src/components/Rail.astro"), "utf8");
+  assert.ok(railSrc.includes("/music/#rotation"), "Rail Now Playing mini-deck must link to /music/#rotation");
+  assert.ok(railSrc.includes("IntersectionObserver"), "Rail must include scrollspy IntersectionObserver");
+  assert.doesNotMatch(railSrc, /font-size:\s*[89]px/, "Rail must not use 8px/9px font-size");
+
+  const html = await readFile(join(ROOT, "dist/index.html"), "utf8");
+  assert.ok(html.includes('id="command-deck"'), "Built index.html must include #command-deck");
+  assert.ok(html.includes('class="statusbar'), "Built index.html must include StatusBar");
+  assert.ok(html.includes('class="crt-overlay'), "Built index.html must include .crt-overlay");
+});

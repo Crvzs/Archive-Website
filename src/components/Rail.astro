@@ -1,7 +1,7 @@
 ---
 import Monogram from "./Monogram.astro";
 import { chapters, archive } from "../lib/nav";
-import { buildDate } from "../lib/data";
+import { buildDate, now, formatDate } from "../lib/data";
 
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
@@ -15,13 +15,19 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     </span>
   </a>
 
-  <nav class="rail__nav" aria-label="Homepage sections">
+  <nav class="rail__nav" aria-label="Homepage sections" data-rail-chapters>
     <p class="rail__nav-head">Sections</p>
     <ol>
       {
-        chapters.map((chapter) => (
+        chapters.map((chapter, idx) => (
           <li>
-            <a href={chapter.href}>
+            <a
+              href={chapter.href}
+              data-chapter-id={chapter.href.replace("/#", "")}
+              data-chapter-n={chapter.n}
+              data-chapter-label={chapter.label}
+              aria-current={path === "/" && idx === 0 ? "location" : undefined}
+            >
               <span class="rail__n">{chapter.n}</span>
               <span class="rail__label">{chapter.label}</span>
             </a>
@@ -47,14 +53,45 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     </ol>
   </nav>
 
+  <div class="mini-deck well" aria-label="Now playing">
+    <a class="mini-deck__main" href="/music/#rotation">
+      <span class="mini-deck__disc" aria-hidden="true">
+        <span class="mini-deck__hole"></span>
+      </span>
+      <span class="mini-deck__info">
+        <span class="mini-deck__kicker">
+          <span class="mini-deck__led" aria-hidden="true"></span>
+          <span>Now</span>
+          <time datetime={now.updated}>{formatDate(now.updated)}</time>
+        </span>
+        <span class="mini-deck__track">“{now.listening.title}”</span>
+        <span class="mini-deck__artist">{now.listening.artist}</span>
+      </span>
+    </a>
+    <p class="mini-deck__build">
+      <span>Build</span>
+      <strong>{now.building}</strong>
+    </p>
+  </div>
+
   <div class="rail__status">
+    <button
+      class="rail__jump"
+      type="button"
+      data-open-deck
+      aria-haspopup="dialog"
+      aria-controls="command-deck"
+    >
+      <span>Quick Jump</span>
+      <kbd>/</kbd>
+    </button>
     <span class="rail__status-line">
       <span class="rail__dot" aria-hidden="true"></span>
       <span>Built</span>
       <time datetime={new Date().toISOString()}>{buildDate}</time>
     </span>
     <a class="rail__legal" href="/legal/">No cookies. No tracking.</a>
-    <span class="rail__build">BUILD 2026.12 / v0.1</span>
+    <span class="rail__build">OBSERVER OS / v2.0</span>
   </div>
 </aside>
 
@@ -66,18 +103,20 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     z-index: 50;
     display: none;
     width: var(--rail);
-    padding: 22px 18px 18px;
+    padding: 20px 16px 16px;
     border-inline-end: 1px solid var(--line);
     background: var(--ink-850);
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-600) transparent;
   }
 
   @media (min-width: 960px) {
     .rail {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 22px;
     }
   }
 
@@ -107,8 +146,8 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   .rail__system {
     margin-top: 3px;
     font-family: var(--font-data);
-    font-size: 9px;
-    letter-spacing: 0.18em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bone-500);
   }
@@ -120,11 +159,11 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   }
 
   .rail__nav-head {
-    margin-bottom: 8px;
+    margin-bottom: 7px;
     padding-inline-start: 10px;
     font-family: var(--font-data);
-    font-size: 9px;
-    letter-spacing: 0.16em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bone-700);
   }
@@ -140,16 +179,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   }
 
   .rail__nav--pages a:hover .rail__tick,
-  .rail__nav--pages a:focus-visible .rail__tick {
-    color: var(--sodium-500);
-  }
-
-  .rail__nav--pages a[aria-current="page"] {
-    color: var(--bone-100);
-    border-inline-start-color: var(--sodium-500);
-    background: rgb(233 227 211 / 0.035);
-  }
-
+  .rail__nav--pages a:focus-visible .rail__tick,
   .rail__nav--pages a[aria-current="page"] .rail__tick {
     color: var(--sodium-500);
   }
@@ -158,11 +188,11 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     display: flex;
     align-items: baseline;
     gap: 10px;
-    padding: 7px 8px 7px 10px;
+    padding: 6px 8px 6px 10px;
     border-inline-start: 2px solid transparent;
     font-family: var(--font-data);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-size: var(--mono-sm);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--bone-500);
@@ -173,35 +203,201 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   }
 
   .rail__nav a:hover,
-  .rail__nav a:focus-visible {
+  .rail__nav a:focus-visible,
+  .rail__nav a[aria-current="page"],
+  .rail__nav a[aria-current="location"] {
     color: var(--bone-100);
     border-inline-start-color: var(--sodium-500);
-    background: rgb(233 227 211 / 0.035);
+    background: rgb(233 227 211 / 0.04);
   }
 
   .rail__n {
     color: var(--bone-700);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     transition: color var(--dur-1) var(--ease);
   }
 
   .rail__nav a:hover .rail__n,
-  .rail__nav a:focus-visible .rail__n {
+  .rail__nav a:focus-visible .rail__n,
+  .rail__nav a[aria-current="location"] .rail__n {
     color: var(--sodium-500);
   }
 
-  .rail__status {
+  .mini-deck {
     margin-top: auto;
+    padding: 10px;
+  }
+
+  .mini-deck__main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .mini-deck__main:hover {
+    text-decoration: none;
+    color: var(--bone-100);
+  }
+
+  .mini-deck__main:hover .mini-deck__track {
+    color: var(--sodium-500);
+  }
+
+  .mini-deck__disc {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--sodium-500),
+      var(--web-lime),
+      var(--web-cyan),
+      var(--web-magenta),
+      var(--web-yellow),
+      var(--sodium-500)
+    );
+    box-shadow:
+      0 0 0 1px var(--line-strong),
+      inset 0 0 0 10px var(--ink-950);
+    animation: mini-disc-spin 6s linear infinite;
+  }
+
+  .mini-deck__hole {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--bone-300);
+  }
+
+  @keyframes mini-disc-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .mini-deck__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mini-deck__kicker {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verdigris-500);
+  }
+
+  .mini-deck__kicker time {
+    margin-inline-start: auto;
+    color: var(--bone-700);
+    white-space: nowrap;
+  }
+
+  .mini-deck__led {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--verdigris-500);
+    flex: none;
+  }
+
+  .mini-deck__track {
+    margin-top: 3px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    line-height: 1.15;
+    color: var(--bone-100);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color var(--dur-1) var(--ease);
+  }
+
+  .mini-deck__artist {
+    margin-top: 2px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    color: var(--bone-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-deck__build {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--line-faint);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .mini-deck__build strong {
+    font-weight: 400;
+    color: var(--bone-300);
+  }
+
+  .rail__status {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-top: 18px;
+    padding-top: 14px;
     border-top: 1px solid var(--line);
     font-family: var(--font-data);
-    font-size: 9px;
-    letter-spacing: 0.1em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-700);
+  }
+
+  .rail__jump {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    background: var(--ink-800);
+    box-shadow: var(--bevel-panel);
+    color: var(--bone-300);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      border-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease);
+  }
+
+  .rail__jump:hover,
+  .rail__jump:focus-visible {
+    border-color: var(--sodium-500);
+    color: var(--sodium-500);
+  }
+
+  .rail__jump kbd {
+    padding: 1px 5px;
+    border: 1px solid var(--line-strong);
+    background: var(--ink-950);
+    font-family: inherit;
+    font-size: var(--mono-xs);
+    color: var(--sodium-500);
   }
 
   .rail__status-line {
@@ -236,3 +432,52 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     color: var(--bone-700);
   }
 </style>
+
+<script>
+  const nav = document.querySelector("[data-rail-chapters]");
+  const path = window.location.pathname.replace(/\/?$/, "/");
+
+  if (nav && path === "/") {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a[data-chapter-id]"));
+    const byId = new Map(links.map((a) => [a.dataset.chapterId!, a]));
+    const sections = links
+      .map((a) => document.getElementById(a.dataset.chapterId!))
+      .filter((el): el is HTMLElement => el !== null);
+
+    let activeId = links[0]?.dataset.chapterId ?? "deck";
+
+    const setActive = (id: string) => {
+      if (id === activeId && byId.get(id)?.getAttribute("aria-current") === "location") return;
+      activeId = id;
+      for (const link of links) {
+        if (link.dataset.chapterId === id) {
+          link.setAttribute("aria-current", "location");
+          window.dispatchEvent(
+            new CustomEvent("observer:chapter", {
+              detail: {
+                n: link.dataset.chapterN ?? "",
+                label: link.dataset.chapterLabel ?? "",
+              },
+            }),
+          );
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-18% 0px -65% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>
