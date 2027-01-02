@@ -1,11 +1,29 @@
 ---
 import { archiveCount, counts, buildStamp, musicboard, formatDateTime, queue } from "../lib/data";
 import WebToy from "./WebToy.astro";
+
+const breakdown = [
+  { label: "Films", value: counts.films, color: "var(--sodium-500)" },
+  { label: "Albums", value: counts.reviews, color: "var(--verdigris-500)" },
+  { label: "Stars", value: counts.stars, color: "var(--rain-500)" },
+  { label: "Shelf + Games + Edits", value: counts.books + counts.games + counts.transmissions + counts.gear, color: "var(--blood-400)" },
+];
+
+const total = Math.max(1, archiveCount);
+const segments = Array.from({ length: 16 }, (_, idx) => {
+  const ratio = (idx + 0.5) / 16;
+  let acc = 0;
+  for (const part of breakdown) {
+    acc += part.value / total;
+    if (ratio <= acc) return part.color;
+  }
+  return "var(--ink-600)";
+});
 ---
 
 <section class="hero" id="deck">
   <div class="wrap hero__top">
-    <p class="mono">Observer OS / Build 2026.12</p>
+    <p class="mono">Observer OS / v2.0</p>
     <p class="mono">Built {buildStamp}</p>
   </div>
 
@@ -25,13 +43,20 @@ import WebToy from "./WebToy.astro";
       </div>
 
       <div class="hero__badges">
-        <WebToy
-          name="toy-mail"
-          alt="Blinking envelope that says mail me"
-          width={88}
-          height={31}
-        />
+        <a
+          class="hero__toy-link"
+          href="mailto:bb@crvzs.xyz"
+          aria-label="Email bb@crvzs.xyz"
+        >
+          <WebToy
+            name="toy-mail"
+            alt="Blinking envelope that says mail me"
+            width={88}
+            height={31}
+          />
+        </a>
         <WebToy name="toy-globe" alt="Spinning wireframe globe" width={64} height={64} />
+        <WebToy name="toy-heart" alt="Rotating 3D faceted pixel heart" width={48} height={48} />
         <p class="hero__badge-note">
           Hand-coded.<br />
           No framework.<br />
@@ -40,9 +65,9 @@ import WebToy from "./WebToy.astro";
       </div>
     </div>
 
-    <aside class="signal terminal terminal--scan" aria-label="Archive readout">
+    <aside class="signal well terminal--scan" aria-label="Archive readout">
       <div class="signal__head">
-        <span>Observation deck</span>
+        <span>SYS.001 // Observation deck</span>
         <span class="signal__cursor" aria-hidden="true"></span>
       </div>
       <dl class="signal__list">
@@ -55,6 +80,11 @@ import WebToy from "./WebToy.astro";
         <div><dt>Stars</dt><dd>{counts.stars}</dd></div>
         <div><dt>Edits</dt><dd>{counts.transmissions}</dd></div>
       </dl>
+
+      <div class="signal__meter" aria-hidden="true">
+        {segments.map((color) => <span class="signal__seg" style={`background:${color}`} />)}
+      </div>
+
       <p class="signal__foot">
         Last observed<br />
         {formatDateTime(musicboard.fetchedAt)}
@@ -64,16 +94,31 @@ import WebToy from "./WebToy.astro";
 
   <div class="wrap hero__bottom">
     <p class="mono">Scroll / 01—10</p>
-    <p class="mono">No cookies · No analytics</p>
+    <p class="mono">Press / to jump · No cookies · No analytics</p>
   </div>
 </section>
 
 <style>
   .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
+    min-height: 92svh;
     padding-block: 18px 20px;
+    background:
+      radial-gradient(
+        820px 420px at 14% 12%,
+        rgb(227 163 75 / 0.085),
+        transparent 70%
+      ),
+      radial-gradient(
+        680px 380px at 88% 16%,
+        rgb(111 143 124 / 0.065),
+        transparent 72%
+      ),
+      linear-gradient(to right, rgb(233 227 211 / 0.024) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(233 227 211 / 0.024) 1px, transparent 1px);
+    background-size: auto, auto, 48px 48px, 48px 48px;
   }
 
   .hero__top {
@@ -91,7 +136,7 @@ import WebToy from "./WebToy.astro";
     grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
     align-items: center;
     gap: clamp(32px, 6vw, 96px);
-    padding-block: clamp(44px, 8vh, 104px);
+    padding-block: clamp(44px, 7vh, 96px);
   }
 
   .hero__title {
@@ -129,8 +174,9 @@ import WebToy from "./WebToy.astro";
     gap: 10px;
     padding: 12px 16px;
     border: 1px solid var(--sodium-500);
+    background: rgb(227 163 75 / 0.06);
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
@@ -142,12 +188,12 @@ import WebToy from "./WebToy.astro";
 
   .hero__cta:hover {
     background: var(--sodium-500);
-    color: var(--ink-900);
+    color: var(--ink-950);
   }
 
   .hero__link {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -157,25 +203,35 @@ import WebToy from "./WebToy.astro";
     display: flex;
     flex-wrap: wrap;
     align-items: end;
-    gap: 10px;
+    gap: 12px;
     margin-top: clamp(26px, 4vh, 44px);
+  }
+
+  .hero__toy-link {
+    display: inline-block;
+    line-height: 0;
+    border: 1px solid transparent;
+    transition: border-color var(--dur-1) var(--ease);
+  }
+
+  .hero__toy-link:hover,
+  .hero__toy-link:focus-visible {
+    border-color: var(--sodium-500);
   }
 
   .hero__badge-note {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     line-height: 1.5;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);
   }
 
   .signal {
     padding: 18px 18px 16px;
-    background: var(--ink-950);
-    border-color: var(--line-strong);
     font-family: var(--font-data);
-    font-size: 11px;
+    font-size: var(--mono-sm);
     letter-spacing: 0.05em;
   }
 
@@ -186,8 +242,8 @@ import WebToy from "./WebToy.astro";
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
     color: var(--sodium-500);
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
@@ -219,8 +275,8 @@ import WebToy from "./WebToy.astro";
   .signal__list dt {
     color: var(--bone-500);
     text-transform: uppercase;
-    font-size: 9px;
-    letter-spacing: 0.12em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
   }
 
   .signal__list dd {
@@ -228,9 +284,23 @@ import WebToy from "./WebToy.astro";
     font-variant-numeric: tabular-nums;
   }
 
+  .signal__meter {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 3px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-faint);
+  }
+
+  .signal__seg {
+    height: 6px;
+    opacity: 0.88;
+  }
+
   .signal__foot {
     margin-top: 12px;
-    font-size: 9px;
+    font-size: var(--mono-xs);
     line-height: 1.6;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -262,7 +332,8 @@ import WebToy from "./WebToy.astro";
       min-height: auto;
     }
 
-    .hero__top {
+    .hero__top,
+    .hero__bottom {
       flex-direction: column;
       gap: 4px;
     }

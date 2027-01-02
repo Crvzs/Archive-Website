@@ -1,6 +1,4 @@
 ---
-import Ticker from "./Ticker.astro";
-
 interface Props {
   index: string;
   kicker: string;
@@ -20,8 +18,7 @@ const { index, kicker, title, lede } = Astro.props;
   </div>
 </header>
 
-<Ticker />
-<div class="rainbow-rule" aria-hidden="true"></div>
+<div class="spectrum-rule" aria-hidden="true"></div>
 
 <style>
   .page-head {
@@ -74,5 +71,18 @@ const { index, kicker, title, lede } = Astro.props;
     color: var(--bone-300);
     font-size: var(--text-md);
     line-height: 1.6;
+  }
+
+  .spectrum-rule {
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--sodium-500) 0%,
+      var(--verdigris-500) 24%,
+      var(--web-cyan) 48%,
+      var(--web-magenta) 74%,
+      var(--web-yellow) 100%
+    );
+    opacity: 0.72;
   }
 </style>

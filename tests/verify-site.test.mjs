@@ -109,3 +109,35 @@ test("Task 3: OS shell includes Rail mini-deck, StatusBar, CommandDeck dialog, a
   assert.ok(html.includes('class="statusbar'), "Built index.html must include StatusBar");
   assert.ok(html.includes('class="crt-overlay'), "Built index.html must include .crt-overlay");
 });
+
+test("Task 4: Hero atmosphere, clickable mail toy, heart charm, live Ticker, subpage rule, Canon & Queue", async () => {
+  const indexHtml = await readFile(join(ROOT, "dist/index.html"), "utf8");
+  const filmsHtml = await readFile(join(ROOT, "dist/films/index.html"), "utf8");
+
+  assert.match(
+    indexHtml,
+    /<a[^>]+href="mailto:bb@crvzs\.xyz"[^>]*>[\s\S]*?toy-mail\.gif/,
+    "Hero must wrap toy-mail in mailto:bb@crvzs.xyz",
+  );
+  assert.ok(indexHtml.includes("toy-heart.gif"), "Hero must include toy-heart charm");
+  assert.ok(indexHtml.includes("Stone Temple Pilots"), "Ticker must include live snapshot artist from now.json");
+  assert.ok(!filmsHtml.includes('class="ticker'), "Subpages must not repeat the scrolling ticker");
+  assert.ok(filmsHtml.includes("spectrum-rule"), "Subpage PageHeader must render static .spectrum-rule");
+  assert.ok(indexHtml.includes("FR-01"), "Queue frames must render FR-01 frame numbering");
+  assert.match(
+    indexHtml,
+    /class="queue__link"[^>]+href="\/films\/#queue"/,
+    "Queue frames must link to /films/#queue",
+  );
+
+  for (const file of [
+    "src/components/Hero.astro",
+    "src/components/Ticker.astro",
+    "src/components/PageHeader.astro",
+    "src/components/CanonSection.astro",
+    "src/components/QueueSection.astro",
+  ]) {
+    const src = await readFile(join(ROOT, file), "utf8");
+    assert.doesNotMatch(src, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
+  }
+});

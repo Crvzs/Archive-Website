@@ -30,13 +30,13 @@ import { queue, queueLabel } from "../lib/data";
         >
           <ol class="queue__track">
             {queue.map((film, index) => (
-              <li class="queue__frame">
+              <li class="queue__frame panel">
                 <span class="perf" aria-hidden="true" />
-                <div class="queue__body">
-                  <span class="queue__n">{String(index + 1).padStart(2, "0")}</span>
+                <a class="queue__link" href="/films/#queue">
+                  <span class="queue__n">FR-{String(index + 1).padStart(2, "0")}</span>
                   <span class="queue__title">{film.title}</span>
                   <span class="queue__year">{film.year}</span>
-                </div>
+                </a>
                 <span class="perf" aria-hidden="true" />
               </li>
             ))}
@@ -59,12 +59,38 @@ import { queue, queueLabel } from "../lib/data";
 
 <style>
   .queue {
+    --fade-size: 2.5rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--fade-size);
     scrollbar-width: thin;
     scrollbar-color: var(--ink-500) transparent;
     padding-bottom: 10px;
+  }
+
+  @supports (animation-timeline: scroll(self inline)) {
+    .queue {
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: queue-fade-start linear both, queue-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+  }
+
+  @keyframes queue-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+
+  @keyframes queue-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
   }
 
   .queue__track {
@@ -75,49 +101,59 @@ import { queue, queueLabel } from "../lib/data";
   }
 
   .queue__frame {
-    flex: 0 0 214px;
+    flex: 0 0 216px;
     scroll-snap-align: start;
-    background: var(--ink-800);
-    border: 1px solid var(--line);
-    transition: border-color var(--dur-2) var(--ease);
+    overflow: hidden;
+    transition:
+      border-color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
   }
 
   .queue__frame:hover {
     border-color: var(--line-strong);
+    background: var(--ink-700);
   }
 
-  .queue__body {
+  .queue__link {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 148px;
+    min-height: 152px;
     padding: 14px 14px 16px;
+    text-decoration: none;
+  }
+
+  .queue__link:hover {
+    text-decoration: none;
+    color: inherit;
   }
 
   .queue__n {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     color: var(--sodium-500);
   }
 
   .queue__title {
-    margin-block: 18px;
+    margin-block: 16px;
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1.28rem;
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
       "opsz" 48;
-    line-height: 1.05;
+    line-height: 1.06;
     letter-spacing: -0.02em;
+    transition: color var(--dur-1) var(--ease);
   }
 
   .queue__year {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     color: var(--bone-500);
+    font-variant-numeric: tabular-nums;
   }
 
   .queue__foot {
@@ -133,13 +169,14 @@ import { queue, queueLabel } from "../lib/data";
     color: var(--bone-500);
   }
 
-  .queue__frame:hover .queue__title {
+  .queue__frame:hover .queue__title,
+  .queue__link:focus-visible .queue__title {
     color: var(--sodium-500);
   }
 
   @media (max-width: 560px) {
     .queue__frame {
-      flex-basis: 180px;
+      flex-basis: 184px;
     }
   }
 </style>
