@@ -69,6 +69,17 @@
     --line-faint: rgb(233 227 211 / 0.06);
     --focus: var(--sodium-500);
 
+    /* Observer OS 2.0 hardware bevels */
+    --bevel-panel:
+      inset 0 1px 0 rgb(233 227 211 / 0.06),
+      inset 0 -1px 0 rgb(0 0 0 / 0.45);
+    --bevel-well:
+      inset 0 1px 0 rgb(0 0 0 / 0.55),
+      inset 0 -1px 0 rgb(233 227 211 / 0.05);
+    --bevel-raised:
+      inset 0 1px 0 rgb(233 227 211 / 0.09),
+      inset 0 -1px 0 rgb(0 0 0 / 0.5);
+
     /* type */
     --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
     --font-ui: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
@@ -83,8 +94,14 @@
     --text-2xl: clamp(2.25rem, 4.6vw, 3.75rem);
     --text-3xl: clamp(3.25rem, 8.2vw, 7.5rem);
 
+    /* pixel-grid mono floor (no 8px/9px blur) */
+    --mono-xs: 0.625rem;
+    --mono-sm: 0.6875rem;
+    --mono-md: 0.75rem;
+
     /* layout */
     --rail: 248px;
+    --status-bar-h: 28px;
     --content: 1480px;
     --gutter: clamp(20px, 4vw, 56px);
 
