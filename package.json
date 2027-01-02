@@ -22,8 +22,8 @@
     "sync:posters": "node scripts/sync-posters.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.5.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.5",
     "zod": "^4.6.7"
   },
   "devDependencies": {
