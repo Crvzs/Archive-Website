@@ -141,3 +141,40 @@ test("Task 4: Hero atmosphere, clickable mail toy, heart charm, live Ticker, sub
     assert.doesNotMatch(src, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
   }
 });
+
+test("Task 5: mid-page paper Listening slip + spinning disc, per-game Save File slots, interactive Shelf tabs", async () => {
+  const indexHtml = await readFile(join(ROOT, "dist/index.html"), "utf8");
+
+  assert.match(indexHtml, /<article class="feature paper/, "Latest review must be a mid-page .paper insert");
+  assert.ok(indexHtml.includes("feature__disc"), "Listening Room must include peeking spinning CD");
+  assert.ok(indexHtml.includes("Listening slip"), "Listening paper insert must have archival header");
+
+  assert.ok(indexHtml.includes("MEM-01") && indexHtml.includes("MEM-04"), "Save File must show MEM-01..04 slots");
+  assert.ok(
+    indexHtml.includes("https://backloggd.com/games/red-dead-redemption-2/"),
+    "Save File must link directly to game.backloggd",
+  );
+  assert.ok(
+    indexHtml.includes("https://backloggd.com/games/hotline-miami/"),
+    "Save File must link directly to each game's Backloggd page",
+  );
+
+  assert.ok(indexHtml.includes('role="tablist"'), "Shelf must expose accessible tablist");
+  assert.ok(indexHtml.includes('role="tab"'), "Shelf spines must use role=\"tab\"");
+  assert.ok(indexHtml.includes('aria-selected="true"'), "Initial HTML must mark book 1 selected");
+  assert.ok(indexHtml.includes('hidden="until-found"'), "Inactive book panels must use hidden=\"until-found\"");
+  assert.ok(indexHtml.includes("https://www.goodreads.com/book/show/"), "Shelf panel must link to Goodreads");
+
+  const shelfSrc = await readFile(join(ROOT, "src/components/ShelfSection.astro"), "utf8");
+  assert.ok(shelfSrc.includes("beforematch"), "ShelfSection must sync selection on beforematch");
+  assert.ok(shelfSrc.includes(".book-slip__inner"), "ShelfSection must style inner wrapper, not [role=tabpanel]");
+
+  for (const file of [
+    "src/components/ListeningSection.astro",
+    "src/components/SaveFileSection.astro",
+    "src/components/ShelfSection.astro",
+  ]) {
+    const src = await readFile(join(ROOT, file), "utf8");
+    assert.doesNotMatch(src, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
+  }
+});

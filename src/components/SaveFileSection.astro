@@ -8,6 +8,8 @@ const accents = [
   "var(--blood-400)",
   "var(--rain-500)",
 ];
+
+const slotBlocks = [4, 3, 2, 4];
 ---
 
 <section class="section" id="save-file">
@@ -26,23 +28,40 @@ const accents = [
     <div class="games">
       {
         games.map((game, index) => (
-          <article class="game" style={`--accent:${accents[index % accents.length]}`}>
-            <div class="game__top">
-              <span class="game__n">Game {String(index + 1).padStart(2, "0")}</span>
-              <span class="tag">Played</span>
+          <article class="game panel" style={`--accent:${accents[index % accents.length]}`}>
+            <div class="game__slotbar">
+              <span class="game__n">MEM-{String(index + 1).padStart(2, "0")}</span>
+              <span class="game__blocks" aria-hidden="true">
+                {Array.from({ length: 4 }, (_, b) => (
+                  <i class:list={["game__block", b < slotBlocks[index % slotBlocks.length] && "is-used"]} />
+                ))}
+              </span>
+              <span class="tag">Finished</span>
             </div>
-            <h3 class="game__title">{game.title}</h3>
-            <p class="game__studio">{game.studio} · {game.year}</p>
-            <p class="game__note">{game.note}</p>
-            <a
-              class="game__link"
-              href="https://backloggd.com/u/Crvzs/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              On Backloggd <span aria-hidden="true">↗</span>
-              <span class="sr-only">: {game.title}</span>
-            </a>
+
+            <div class="game__body">
+              <h3 class="game__title">
+                <a
+                  class="game__title-link"
+                  href={game.backloggd}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {game.title}
+                </a>
+              </h3>
+              <p class="game__studio">{game.studio} · {game.year}</p>
+              <p class="game__note">{game.note}</p>
+              <a
+                class="game__link"
+                href={game.backloggd}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                On Backloggd <span aria-hidden="true">↗</span>
+                <span class="sr-only">: {game.title}</span>
+              </a>
+            </div>
           </article>
         ))
       }
@@ -60,40 +79,66 @@ const accents = [
   .game {
     display: flex;
     flex-direction: column;
-    min-height: 230px;
-    padding: 22px 22px 20px;
-    background: var(--ink-800);
-    border: 1px solid var(--line);
+    min-height: 244px;
     border-inline-start: 4px solid var(--accent);
+    overflow: hidden;
     transition:
-      background-color var(--dur-2) var(--ease),
-      border-color var(--dur-2) var(--ease);
+      background-color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease);
   }
 
   .game:hover {
     background: var(--ink-700);
     border-color: var(--line-strong);
+    border-inline-start-color: var(--accent);
   }
 
-  .game__top {
+  .game__slotbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line-faint);
+    background: var(--ink-950);
   }
 
   .game__n {
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--bone-700);
+    color: var(--accent);
+  }
+
+  .game__blocks {
+    display: inline-flex;
+    gap: 3px;
+    margin-inline-end: auto;
+  }
+
+  .game__block {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--ink-500);
+    background: var(--ink-800);
+  }
+
+  .game__block.is-used {
+    background: var(--accent);
+    border-color: var(--accent);
+    opacity: 0.85;
+  }
+
+  .game__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 22px 20px;
   }
 
   .game__title {
-    margin-top: clamp(22px, 3vw, 36px);
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-size: clamp(1.6rem, 2.3vw, 2.15rem);
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
@@ -102,10 +147,20 @@ const accents = [
     letter-spacing: -0.025em;
   }
 
+  .game__title-link {
+    text-decoration: none;
+  }
+
+  .game__title-link:hover {
+    color: var(--sodium-500);
+    text-decoration: underline;
+    text-decoration-style: solid;
+  }
+
   .game__studio {
     margin-top: 8px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -113,7 +168,7 @@ const accents = [
 
   .game__note {
     margin-top: 16px;
-    max-width: 34ch;
+    max-width: 38ch;
     color: var(--bone-300);
     font-size: var(--text-sm);
   }
@@ -122,7 +177,7 @@ const accents = [
     margin-top: auto;
     padding-top: 18px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;

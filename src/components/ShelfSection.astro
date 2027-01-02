@@ -9,167 +9,395 @@ const accents = [
   "var(--blood-400)",
   "var(--sodium-700)",
 ];
+
+const dimensions = [
+  { w: "68px", h: "238px" },
+  { w: "80px", h: "256px" },
+  { w: "62px", h: "218px" },
+  { w: "66px", h: "226px" },
+  { w: "88px", h: "272px" },
+];
+
+const originalLang = (slug: string) => {
+  if (slug === "no-longer-human") return "ja";
+  if (slug === "satantango") return "hu";
+  return "fr";
+};
 ---
 
 <section class="section" id="shelf">
   <div class="wrap">
     <SectionHeader num="06" kicker="Shelf" title="Five books that left a mark.">
       <p slot="aside">
-        One of them is a warning. They are here because they keep showing up in
-        the work, not because they are good for me.
+        One of them is a warning. Pick a spine to read the library slip.
         <a href="/books/">The shelf, annotated →</a>
       </p>
     </SectionHeader>
 
-    <div class="shelf">
-      {
-        books.map((book, index) => (
-          <article class="book">
-            <div
-              class:list={["book__spine", index === 4 && "book__spine--paper"]}
-              style={`--accent:${accents[index % accents.length]}`}
-            >
-              <span class="book__spine-title">{book.title}</span>
-              <span class="book__spine-year">{book.year}</span>
-            </div>
+    <div class="shelf-stage" data-shelf>
+      <div class="shelf-case">
+        <div
+          class="shelf-spines"
+          role="tablist"
+          aria-label="Books on the shelf"
+        >
+          {
+            books.map((book, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`book-tab-${book.slug}`}
+                class:list={["spine", index === 4 && "spine--paper"]}
+                aria-selected={index === 0 ? "true" : "false"}
+                tabindex={index === 0 ? 0 : -1}
+                data-shelf-tab={index}
+                style={`--accent:${accents[index % accents.length]};--spine-w:${dimensions[index].w};--spine-h:${dimensions[index].h}`}
+              >
+                <span class="spine__num">{String(index + 1).padStart(2, "0")}</span>
+                <span class="spine__title">{book.title}</span>
+                <span class="spine__year">{book.year}</span>
+              </button>
+            ))
+          }
+        </div>
+        <div class="shelf-ledge" aria-hidden="true"></div>
+        <p class="shelf-hint mono">Select a spine · ← → to browse</p>
+      </div>
 
-            <div class="book__info">
-              <h3 class="book__title">{book.title}</h3>
-              <p class="book__meta">{book.author} · {book.year}</p>
-              <p class="book__note">{book.note}</p>
-              {book.originalTitle && (
-                <p class="book__original" lang={book.slug === "satantango" ? "hu" : undefined}>
-                  {book.originalTitle}
-                </p>
-              )}
+      <div class="shelf-slips">
+        {
+          books.map((book, index) => (
+            <div
+              role="tabpanel"
+              id={`book-panel-${book.slug}`}
+              class="book-slip"
+              aria-labelledby={`book-tab-${book.slug}`}
+              data-shelf-panel={index}
+              hidden={index === 0 ? undefined : "until-found"}
+            >
+              <div
+                class="book-slip__inner panel"
+                style={`--accent:${accents[index % accents.length]}`}
+              >
+                <div class="book-slip__head">
+                  <span class="book-slip__idx">
+                    VOL {String(index + 1).padStart(2, "0")} / {String(books.length).padStart(2, "0")}
+                  </span>
+                  <span class="book-slip__year">{book.year}</span>
+                </div>
+
+                <h3 class="book-slip__title">{book.title}</h3>
+                {book.originalTitle && (
+                  <p class="book-slip__original" lang={originalLang(book.slug)}>
+                    {book.originalTitle}
+                  </p>
+                )}
+                <p class="book-slip__author">{book.author}</p>
+                <p class="book-slip__note">{book.note}</p>
+
+                <div class="book-slip__foot">
+                  <a
+                    class="book-slip__link"
+                    href={book.goodreads}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    On Goodreads <span aria-hidden="true">↗</span>
+                    <span class="sr-only">: {book.title}</span>
+                  </a>
+                  <a class="book-slip__all" href="/books/">Full shelf notes →</a>
+                </div>
+              </div>
             </div>
-          </article>
-        ))
-      }
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .shelf {
+  .shelf-stage {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(16px, 2.5vw, 32px);
-    align-items: start;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: end;
   }
 
-  .book {
+  .shelf-case {
     min-width: 0;
   }
 
-  .book__spine {
+  .shelf-spines {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 10px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-500) transparent;
+  }
+
+  .spine {
+    position: relative;
+    flex: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    width: 76px;
-    height: 232px;
-    padding: 12px 8px;
+    width: var(--spine-w);
+    height: var(--spine-h);
+    padding: 12px 6px;
     background: var(--ink-700);
     border: 1px solid var(--line);
     border-top: 4px solid var(--accent);
     box-shadow:
-      inset -7px 0 12px rgb(0 0 0 / 0.28),
-      7px 7px 0 rgb(0 0 0 / 0.18);
-    transition: transform var(--dur-2) var(--ease);
+      inset -7px 0 12px rgb(0 0 0 / 0.3),
+      inset 1px 0 0 rgb(233 227 211 / 0.08);
+    color: var(--bone-100);
+    transition:
+      transform var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
   }
 
-  .book:hover .book__spine {
-    transform: translateY(-4px);
+  .spine::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: 3px solid transparent;
   }
 
-  .book__spine--paper {
+  .spine:hover {
+    border-color: var(--line-strong);
+  }
+
+  .spine[aria-selected="true"] {
+    transform: translateY(-8px);
+    border-color: var(--sodium-500);
+    border-top-color: var(--accent);
+  }
+
+  .spine[aria-selected="true"]::after {
+    border-block-end-color: var(--sodium-500);
+  }
+
+  .spine--paper {
     background-color: var(--paper-100);
     background-image: url("/textures/paper.webp");
     background-size: 512px 512px;
     color: var(--paper-ink);
     box-shadow:
-      inset -7px 0 12px rgb(0 0 0 / 0.12),
-      7px 7px 0 rgb(0 0 0 / 0.18);
+      inset -7px 0 12px rgb(0 0 0 / 0.14),
+      inset 1px 0 0 rgb(255 255 255 / 0.45);
   }
 
-  .book__spine-title {
+  .spine__num,
+  .spine__year {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.06em;
+    color: var(--bone-500);
+  }
+
+  .spine--paper .spine__num,
+  .spine--paper .spine__year {
+    color: rgb(26 27 23 / 0.65);
+  }
+
+  .spine__title {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
     font-family: var(--font-display);
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
       "opsz" 48;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.01em;
     text-align: center;
   }
 
-  .book__spine-year {
+  .shelf-ledge {
+    height: 10px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(to bottom, var(--ink-600), var(--ink-950));
+    box-shadow: var(--bevel-panel);
+  }
+
+  .shelf-hint {
+    margin-top: 10px;
+    color: var(--bone-700);
+    text-transform: uppercase;
+  }
+
+  .shelf-slips {
+    display: grid;
+    min-width: 0;
+  }
+
+  .book-slip {
+    grid-area: 1 / 1;
+  }
+
+  .book-slip__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 272px;
+    padding: 24px 26px;
+    border-inline-start: 4px solid var(--accent);
+  }
+
+  .book-slip__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--line);
     font-family: var(--font-data);
-    font-size: 8px;
-    letter-spacing: 0.08em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .book-slip__idx {
+    color: var(--sodium-500);
+  }
+
+  .book-slip__year {
     color: var(--bone-500);
+    font-variant-numeric: tabular-nums;
   }
 
-  .book__spine--paper .book__spine-year {
-    color: rgb(26 27 23 / 0.55);
-  }
-
-  .book__info {
-    margin-top: 18px;
-    padding-right: 8px;
-  }
-
-  .book__title {
+  .book-slip__title {
+    margin-top: 20px;
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
-      "opsz" 48;
-    line-height: 1.1;
+      "opsz" 72;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
   }
 
-  .book__meta {
-    margin-top: 5px;
+  .book-slip__original {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    color: var(--bone-500);
+  }
+
+  .book-slip__author {
+    margin-top: 10px;
     font-family: var(--font-data);
-    font-size: 8px;
-    letter-spacing: 0.08em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-500);
   }
 
-  .book__note {
-    margin-top: 10px;
+  .book-slip__note {
+    margin-top: 16px;
+    max-width: 52ch;
     color: var(--bone-300);
-    font-size: 0.82rem;
-    line-height: 1.5;
+    font-size: var(--text-base);
+    line-height: 1.65;
   }
 
-  .book__original {
-    margin-top: 8px;
+  .book-slip__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: auto;
+    padding-top: 22px;
     font-family: var(--font-data);
-    font-size: 8px;
-    letter-spacing: 0.08em;
-    color: var(--bone-700);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  @media (max-width: 900px) {
-    .shelf {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 12px;
+  .book-slip__link {
+    color: var(--sodium-500);
+    text-decoration: none;
+  }
+
+  .book-slip__link:hover {
+    text-decoration: underline;
+  }
+
+  .book-slip__all {
+    color: var(--bone-500);
+    text-decoration: none;
+  }
+
+  .book-slip__all:hover {
+    color: var(--sodium-500);
+  }
+
+  @media (max-width: 960px) {
+    .shelf-stage {
+      grid-template-columns: 1fr;
     }
 
-    .book {
-      flex: 0 0 190px;
-      scroll-snap-align: start;
+    .book-slip__inner {
+      min-height: 0;
     }
   }
 </style>
+
+<script>
+  const shelf = document.querySelector("[data-shelf]");
+  if (shelf) {
+    const tabs = Array.from(shelf.querySelectorAll<HTMLButtonElement>("[data-shelf-tab]"));
+    const panels = Array.from(shelf.querySelectorAll<HTMLElement>("[data-shelf-panel]"));
+
+    const select = (index: number, moveFocus = false) => {
+      const targetIdx = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, idx) => {
+        const active = idx === targetIdx;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, idx) => {
+        if (idx === targetIdx) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+        }
+      });
+      if (moveFocus) {
+        tabs[targetIdx]?.focus();
+        tabs[targetIdx]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => select(idx, false));
+      tab.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          select(idx + 1, true);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          select(idx - 1, true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          select(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          select(tabs.length - 1, true);
+        }
+      });
+    });
+
+    panels.forEach((panel, idx) => {
+      panel.addEventListener("beforematch", () => select(idx, false));
+    });
+  }
+</script>
