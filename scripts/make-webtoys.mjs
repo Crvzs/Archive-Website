@@ -268,6 +268,159 @@ async function makeStars() {
   );
 }
 
+/** 3D HEART — rotating faceted/wireframe pixel heart. */
+async function makeHeart() {
+  const count = 12;
+  const heartPath =
+    "M0 13 C-2 10 -14 2 -14 -6 C-14 -12 -9 -15 -4 -15 C-1 -15 0 -12 0 -10 C0 -12 1 -15 4 -15 C9 -15 14 -12 14 -6 C14 2 2 10 0 13 Z";
+  const innerPath =
+    "M0 8 C-2 6 -9 0 -9 -5 C-9 -9 -6 -11 -3 -11 C-1 -11 0 -9 0 -7 C0 -9 1 -11 3 -11 C6 -11 9 -9 9 -5 C9 0 2 6 0 8 Z";
+
+  await makeGif(
+    "toy-heart",
+    frames(count, (i) => {
+      const angle = (i / count) * Math.PI * 2;
+      const sx = Math.cos(angle);
+      const absSx = Math.max(0.14, Math.abs(sx));
+      const depthOffset = Math.sin(angle) * 3.5;
+      const frontFill = sx >= 0 ? "#D46A5E" : "#B84A6A";
+      const sideFill = "#6E2334";
+      const glintOpacity = (0.35 + 0.55 * Math.max(0, Math.cos(angle - 0.6))).toFixed(2);
+      const bob = Math.sin(angle * 2) * 1.4;
+
+      return {
+        width: 48,
+        height: 48,
+        svg: svg(
+          48,
+          48,
+          `<rect width="48" height="48" fill="#080A08"/>
+           <g transform="translate(24 ${(25 + bob).toFixed(1)})">
+             <g transform="translate(${(-depthOffset).toFixed(1)} 0) scale(${absSx.toFixed(3)} 1)">
+               <path d="${heartPath}" fill="${sideFill}" stroke="#FF5BD1" stroke-opacity="0.45" stroke-width="0.9"/>
+             </g>
+             <g transform="translate(${(depthOffset * 0.35).toFixed(1)} 0) scale(${absSx.toFixed(3)} 1)">
+               <path d="${heartPath}" fill="${frontFill}" stroke="#E9E3D3" stroke-opacity="0.6" stroke-width="0.9"/>
+               <path d="${innerPath}" fill="#FF5BD1" fill-opacity="0.32" stroke="#FFE45C" stroke-opacity="${glintOpacity}" stroke-width="0.8"/>
+               <line x1="0" y1="-10" x2="0" y2="12" stroke="#E9E3D3" stroke-opacity="0.35" stroke-width="0.8"/>
+               <ellipse cx="-5" cy="-7" rx="2.4" ry="1.5" fill="#E9E3D3" fill-opacity="${glintOpacity}"/>
+             </g>
+           </g>
+           <rect x="1" y="1" width="4" height="1" fill="#E3A34B" fill-opacity="0.5"/>
+           <rect x="1" y="1" width="1" height="4" fill="#E3A34B" fill-opacity="0.5"/>
+           <rect x="43" y="46" width="4" height="1" fill="#E3A34B" fill-opacity="0.5"/>
+           <rect x="46" y="43" width="1" height="4" fill="#E3A34B" fill-opacity="0.5"/>`,
+        ),
+      };
+    }),
+  );
+}
+
+/** SKELETON — charming nodding/bobbing early-web pixel skeleton. */
+async function makeSkeleton() {
+  const count = 8;
+  const px = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+
+  await makeGif(
+    "toy-skeleton",
+    frames(count, (i) => {
+      const bob = [0, 0, 1, 2, 1, 0, -1, 0][i];
+      const armLift = [0, -2, -4, -2, 0, 2, 0, -1][i];
+      const jawOpen = i === 3 || i === 4 ? 1 : 0;
+      const eyeGlow = i % 4 === 0 ? "#E3A34B" : "#080A08";
+      const bone = "#E9E3D3";
+      const shade = "#948C7A";
+
+      return {
+        width: 48,
+        height: 64,
+        svg: svg(
+          48,
+          64,
+          `<rect width="48" height="64" fill="#080A08"/>
+           <g transform="translate(0 ${bob})">
+             <!-- cranium -->
+             ${px(18, 8, 12, 2, bone)}
+             ${px(16, 10, 16, 8, bone)}
+             ${px(18, 18, 12, 2, shade)}
+             <!-- eyes + nose -->
+             ${px(18, 12, 4, 4, "#080A08")}
+             ${px(26, 12, 4, 4, "#080A08")}
+             ${px(19, 13, 2, 2, eyeGlow)}
+             ${px(27, 13, 2, 2, eyeGlow)}
+             ${px(23, 16, 2, 2, "#080A08")}
+             <!-- jaw -->
+             ${px(19, 20 + jawOpen, 10, 3, bone)}
+             ${px(21, 21 + jawOpen, 1, 2, "#080A08")}
+             ${px(24, 21 + jawOpen, 1, 2, "#080A08")}
+             ${px(26, 21 + jawOpen, 1, 2, "#080A08")}
+             <!-- spine + collar -->
+             ${px(23, 24, 2, 16, bone)}
+             ${px(16, 26, 16, 2, bone)}
+             <!-- ribs -->
+             ${px(18, 29, 12, 2, bone)}
+             ${px(19, 32, 10, 2, shade)}
+             ${px(20, 35, 8, 2, bone)}
+             <!-- pelvis -->
+             ${px(18, 39, 12, 3, bone)}
+             ${px(20, 40, 2, 2, "#080A08")}
+             ${px(26, 40, 2, 2, "#080A08")}
+             <!-- arms -->
+             ${px(12, 27 + armLift, 4, 2, bone)}
+             ${px(10, 29 + armLift, 2, 8, bone)}
+             ${px(8, 35 + armLift, 4, 2, shade)}
+             ${px(32, 27 - armLift, 4, 2, bone)}
+             ${px(36, 29 - armLift, 2, 8, bone)}
+             ${px(36, 35 - armLift, 4, 2, shade)}
+           </g>
+           <!-- legs -->
+           ${px(19, 43, 2, 12, bone)}
+           ${px(27, 43, 2, 12, bone)}
+           ${px(18, 49, 4, 2, shade)}
+           ${px(26, 49, 4, 2, shade)}
+           ${px(16, 55, 5, 2, bone)}
+           ${px(27, 55, 5, 2, bone)}
+           <rect x="12" y="59" width="24" height="1" fill="#6F8F7C" fill-opacity="0.45"/>`,
+        ),
+      };
+    }),
+  );
+}
+
+/** OBSERVER OS — official 88x31 link-back site button. */
+async function makeObserverButton() {
+  const count = 8;
+  const segments = ["#B7FF3C", "#FFE45C", "#FF5A4E", "#FF5BD1", "#5B7CFF", "#57E8E8"];
+  const stripe = segments
+    .map((fill, idx) => `<rect x="${2 + idx * 14}" y="27" width="14" height="2" fill="${fill}"/>`)
+    .join("");
+
+  await makeGif(
+    "toy-observer",
+    frames(count, (i) => {
+      const ledOn = i % 8 < 5;
+      return {
+        width: 88,
+        height: 31,
+        svg: svg(
+          88,
+          31,
+          `<rect width="88" height="31" fill="#080A08"/>
+           <rect x="0.5" y="0.5" width="87" height="30" fill="none" stroke="#E9E3D3" stroke-opacity="0.28"/>
+           <line x1="1" y1="1.5" x2="87" y2="1.5" stroke="#E9E3D3" stroke-opacity="0.18"/>
+           <rect x="5" y="5" width="16" height="18" fill="#0E110E" stroke="#E3A34B" stroke-opacity="0.8"/>
+           ${text(10.5, 17, 9, "#E9E3D3", "B", 'text-anchor="middle" font-weight="bold"')}
+           ${text(15.5, 17, 9, "#E3A34B", "B", 'text-anchor="middle" font-weight="bold"')}
+           <circle cx="80" cy="8" r="2.2" fill="${ledOn ? "#6F8F7C" : "#1E231E"}"/>
+           ${text(26, 13, 8.5, "#E9E3D3", "CRVZS", 'font-weight="bold" letter-spacing="0.8"')}
+           ${text(26, 22, 6, "#E3A34B", "OBSERVER OS", 'letter-spacing="0.6"')}
+           ${stripe}`,
+        ),
+      };
+    }),
+  );
+}
+
 await mkdir(OUT, { recursive: true });
 
 const jobs = [
@@ -278,6 +431,9 @@ const jobs = [
   ["toy-flame", makeFlame],
   ["toy-800", makeBestViewed],
   ["toy-stars", makeStars],
+  ["toy-heart", makeHeart],
+  ["toy-skeleton", makeSkeleton],
+  ["toy-observer", makeObserverButton],
 ];
 
 for (const [, job] of jobs) await job();

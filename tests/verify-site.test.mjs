@@ -56,3 +56,31 @@ test("Privacy contract: zero localStorage or sessionStorage references across sr
     );
   }
 });
+
+test("Task 2: new weird GIF toys and reduced-motion stills exist with valid headers", async () => {
+  const toys = ["toy-heart", "toy-skeleton", "toy-observer"];
+  for (const name of toys) {
+    const gif = await readFile(join(ROOT, "public/textures/toys", `${name}.gif`));
+    assert.equal(gif.subarray(0, 6).toString("ascii"), "GIF89a", `${name}.gif must be GIF89a`);
+
+    const still = await readFile(join(ROOT, "public/textures/toys", `${name}-still.png`));
+    assert.deepEqual(
+      [...still.subarray(0, 8)],
+      [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+      `${name}-still.png must be a valid PNG`,
+    );
+  }
+});
+
+test("Task 2: scripts/make-og.mjs exists and public/og.png is a valid 1200x630 PNG", async () => {
+  const script = await readFile(join(ROOT, "scripts/make-og.mjs"), "utf8");
+  assert.ok(script.includes("I keep") && script.includes("what hums."), "OG script must include headline");
+  assert.ok(!script.includes("Hungary"), "OG script must not contain stale location copy");
+
+  const png = await readFile(join(ROOT, "public/og.png"));
+  assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  assert.equal(width, 1200);
+  assert.equal(height, 630);
+});

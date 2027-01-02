@@ -15,6 +15,7 @@
     "textures": "node scripts/make-textures.mjs",
     "signal": "node scripts/make-signal-gif.mjs",
     "toys": "node scripts/make-webtoys.mjs",
+    "og": "node scripts/make-og.mjs",
     "encode": "node scripts/encode-transmissions.mjs",
     "sync:musicboard": "node scripts/sync-musicboard.mjs",
     "sync:stars": "node scripts/sync-stars.mjs"
