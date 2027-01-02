@@ -29,7 +29,7 @@ import { now, formatDate } from "../lib/data";
       </p>
     </div>
 
-    <aside class="now terminal terminal--scan" aria-label="Current status">
+    <aside class="now well terminal--scan" aria-label="Current status">
       <div class="now__head">
         <span>Now</span>
         <time datetime={now.updated}>{formatDate(now.updated)}</time>
@@ -84,7 +84,7 @@ import { now, formatDate } from "../lib/data";
   .observer__contact {
     margin-top: 28px;
     font-family: var(--font-data);
-    font-size: 11px;
+    font-size: var(--mono-sm);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -98,7 +98,7 @@ import { now, formatDate } from "../lib/data";
   .observer__more {
     margin-top: 10px;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -114,7 +114,6 @@ import { now, formatDate } from "../lib/data";
 
   .now {
     padding: 18px;
-    background: var(--ink-950);
   }
 
   .now__head {
@@ -125,7 +124,7 @@ import { now, formatDate } from "../lib/data";
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -133,7 +132,7 @@ import { now, formatDate } from "../lib/data";
 
   .now__head time {
     color: var(--bone-500);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
   }
 
@@ -148,7 +147,7 @@ import { now, formatDate } from "../lib/data";
 
   .now__list dt {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -164,7 +163,7 @@ import { now, formatDate } from "../lib/data";
   .now__foot {
     margin-top: 12px;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);

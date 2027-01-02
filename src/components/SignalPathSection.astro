@@ -2,10 +2,17 @@
 import SectionHeader from "./SectionHeader.astro";
 import { gear } from "../lib/data";
 
-const stageLabels = ["Source", "Conversion", "Amplification", "Air"];
-const stages = stageLabels.map((label, index) => ({
+const stageMeta = [
+  { label: "Source", bus: "Optical / Coax" },
+  { label: "Conversion", bus: "Line RCA" },
+  { label: "Amplification", bus: "Speaker + LFE" },
+  { label: "Air", bus: "Room" },
+];
+
+const stages = stageMeta.map((meta, index) => ({
   n: index + 1,
-  label,
+  label: meta.label,
+  bus: meta.bus,
   items: gear.filter((item) => item.stage === index + 1),
 }));
 ---
@@ -21,15 +28,27 @@ const stages = stageLabels.map((label, index) => ({
 
     <ol class="rack">
       {
-        stages.map((stage) => (
+        stages.map((stage, idx) => (
           <li class="rack__stage">
-            <span class="rack__n">{String(stage.n).padStart(2, "0")}</span>
-            <span class="rack__label">{stage.label}</span>
+            <div class="rack__rail" aria-hidden="true">
+              <span class="rack__node"></span>
+            </div>
+
+            <div class="rack__meta">
+              <span class="rack__n">{String(stage.n).padStart(2, "0")}</span>
+              <span class="rack__label">{stage.label}</span>
+              <span class="rack__bus">
+                {idx < stages.length - 1 ? `OUT · ${stage.bus}` : `END · ${stage.bus}`}
+              </span>
+            </div>
+
             <div class="rack__items">
               {stage.items.map((item) => (
-                <div class="rack__item">
-                  <p class="rack__model">{item.model}</p>
-                  <p class="rack__kind">{item.kind}</p>
+                <div class="rack__item panel">
+                  <div class="rack__faceplate">
+                    <p class="rack__model">{item.model}</p>
+                    <p class="rack__kind">{item.kind}</p>
+                  </div>
                   <p class="rack__note">{item.note}</p>
                 </div>
               ))}
@@ -51,79 +70,108 @@ const stages = stageLabels.map((label, index) => ({
   .rack__stage {
     position: relative;
     display: grid;
-    grid-template-columns: 44px 170px minmax(0, 1fr);
+    grid-template-columns: 24px 190px minmax(0, 1fr);
     gap: 18px;
-    padding: 22px 0;
+    padding: 20px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .rack__stage::before {
+  .rack__rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .rack__rail::before {
     content: "";
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 9px;
+    inset-block: -20px;
     width: 1px;
-    background: var(--line);
+    background: var(--line-strong);
+  }
+
+  .rack__stage:first-child .rack__rail::before {
+    inset-block-start: 10px;
+  }
+
+  .rack__stage:last-child .rack__rail::before {
+    inset-block-end: calc(100% - 14px);
+  }
+
+  .rack__node {
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--sodium-500);
+    background: var(--ink-950);
+  }
+
+  .rack__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 2px;
   }
 
   .rack__n {
-    position: relative;
-    z-index: 1;
-    align-self: start;
-    justify-self: start;
-    padding-block: 2px;
-    background: var(--ink-900);
     font-family: var(--font-data);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: var(--mono-sm);
+    letter-spacing: 0.1em;
     color: var(--sodium-500);
   }
 
   .rack__label {
-    padding-top: 3px;
     font-family: var(--font-data);
-    font-size: 9px;
-    letter-spacing: 0.14em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--bone-500);
+    color: var(--bone-100);
+  }
+
+  .rack__bus {
+    margin-top: 4px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verdigris-500);
   }
 
   .rack__items {
     display: grid;
-    gap: 16px;
+    gap: 10px;
   }
 
   .rack__item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px 24px;
-    align-items: baseline;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 8px 24px;
+    align-items: center;
+    padding: 14px 18px;
   }
 
   .rack__model {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-    font-variation-settings:
-      "SOFT" 100,
-      "WONK" 1,
-      "opsz" 48;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: var(--font-ui);
+    font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--bone-100);
   }
 
   .rack__kind {
-    grid-column: 1;
+    margin-top: 4px;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--bone-700);
+    color: var(--bone-500);
   }
 
   .rack__note {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    color: var(--bone-500);
+    color: var(--bone-300);
     font-size: var(--text-sm);
     line-height: 1.5;
   }
@@ -134,12 +182,12 @@ const stages = stageLabels.map((label, index) => ({
     text-transform: uppercase;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 800px) {
     .rack__stage {
-      grid-template-columns: 34px minmax(0, 1fr);
+      grid-template-columns: 20px minmax(0, 1fr);
     }
 
-    .rack__label {
+    .rack__meta {
       grid-column: 2;
     }
 
@@ -147,17 +195,8 @@ const stages = stageLabels.map((label, index) => ({
       grid-column: 2;
     }
 
-    .rack__stage::before {
-      inset-inline-start: 7px;
-    }
-
     .rack__item {
       grid-template-columns: 1fr;
-    }
-
-    .rack__note {
-      grid-column: 1;
-      grid-row: auto;
     }
   }
 </style>

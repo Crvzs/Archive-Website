@@ -1,6 +1,6 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { transmissions, formatDuration } from "../lib/data";
+import { transmissions, formatDuration, media } from "../lib/data";
 ---
 
 <section class="section" id="transmissions">
@@ -15,36 +15,68 @@ import { transmissions, formatDuration } from "../lib/data";
 
     <div class="tx-grid">
       {
-        transmissions.map((tx, index) => (
-          <article class="tx">
-            <span class="perf" aria-hidden="true" />
-            <div class="tx__body">
-              <div class="tx__top">
-                <span class="tx__id">TX-{String(index + 1).padStart(2, "0")}</span>
-                <span class="tx__panel">{tx.panel}</span>
+        transmissions.map((tx, index) => {
+          const encode = media[tx.slug];
+          const href = `/transmissions/#tx-${tx.slug}`;
+          return (
+            <article class="tx panel">
+              <span class="perf" aria-hidden="true" />
+              <div class="tx__body">
+                <div class="tx__top">
+                  <span class="tx__id">TX-{String(index + 1).padStart(2, "0")}</span>
+                  <div class="tx__tags">
+                    {tx.warning && <span class="tx__warn">Flashing light</span>}
+                    <span class="tx__panel">{tx.panel}</span>
+                  </div>
+                </div>
+
+                <a class="tx__monitor well terminal--scan" href={href}>
+                  {encode ? (
+                    <img
+                      class:list={[
+                        "tx__poster",
+                        tx.panel === "9:16" && "tx__poster--portrait",
+                      ]}
+                      src={encode.poster}
+                      alt={`Still frame from ${tx.title}`}
+                      width={encode.width}
+                      height={encode.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="tx__fallback">
+                      <span class="tx__fallback-title">{tx.title}</span>
+                      <span class="tx__fallback-sub">Title card / offline</span>
+                    </div>
+                  )}
+                  <span class="tx__tc">{formatDuration(tx.seconds)}</span>
+                </a>
+
+                <h3 class="tx__title">
+                  <a href={href}>{tx.title}</a>
+                </h3>
+                <p class="tx__note">{tx.note}</p>
+
+                <dl class="tx__meta">
+                  <div>
+                    <dt>Runtime</dt>
+                    <dd>{formatDuration(tx.seconds)}</dd>
+                  </div>
+                  <div>
+                    <dt>Frame</dt>
+                    <dd>{tx.width}×{tx.height}</dd>
+                  </div>
+                  <div>
+                    <dt>Rate</dt>
+                    <dd>{tx.fps} fps</dd>
+                  </div>
+                </dl>
               </div>
-
-              <h3 class="tx__title">{tx.title}</h3>
-              <p class="tx__note">{tx.note}</p>
-
-              <dl class="tx__meta">
-                <div>
-                  <dt>Runtime</dt>
-                  <dd>{formatDuration(tx.seconds)}</dd>
-                </div>
-                <div>
-                  <dt>Frame</dt>
-                  <dd>{tx.width}×{tx.height}</dd>
-                </div>
-                <div>
-                  <dt>Rate</dt>
-                  <dd>{tx.fps} fps</dd>
-                </div>
-              </dl>
-            </div>
-            <span class="perf" aria-hidden="true" />
-          </article>
-        ))
+              <span class="perf" aria-hidden="true" />
+            </article>
+          );
+        })
       }
     </div>
 
@@ -57,16 +89,15 @@ import { transmissions, formatDuration } from "../lib/data";
 <style>
   .tx-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
     gap: 16px;
   }
 
   .tx {
     display: flex;
     flex-direction: column;
-    background: var(--ink-800);
-    border-inline: 1px solid var(--line);
-    transition: border-color var(--dur-2) var(--ease);
+    overflow: hidden;
+    transition: border-color var(--dur-1) var(--ease);
   }
 
   .tx:hover {
@@ -84,9 +115,9 @@ import { transmissions, formatDuration } from "../lib/data";
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
@@ -95,28 +126,112 @@ import { transmissions, formatDuration } from "../lib/data";
     color: var(--sodium-500);
   }
 
+  .tx__tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tx__warn {
+    padding: 2px 6px;
+    border: 1px solid rgb(212 106 94 / 0.55);
+    color: var(--blood-400);
+    font-size: var(--mono-xs);
+  }
+
   .tx__panel {
     padding: 2px 6px;
     border: 1px solid var(--line);
     color: var(--bone-500);
-    font-size: 8px;
+    font-size: var(--mono-xs);
+  }
+
+  .tx__monitor {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin-top: 14px;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .tx__monitor:hover {
+    border-color: var(--sodium-500);
+  }
+
+  .tx__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tx__poster--portrait {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .tx__fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .tx__fallback-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--bone-100);
+  }
+
+  .tx__fallback-sub {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .tx__tc {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    padding: 2px 6px;
+    border: 1px solid var(--line-strong);
+    background: rgb(5 6 5 / 0.86);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    color: var(--bone-100);
+    font-variant-numeric: tabular-nums;
   }
 
   .tx__title {
-    margin-top: clamp(26px, 4vw, 48px);
+    margin-top: 18px;
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-size: clamp(1.55rem, 2.2vw, 2.05rem);
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
       "opsz" 72;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.025em;
   }
 
+  .tx__title a {
+    text-decoration: none;
+  }
+
+  .tx__title a:hover {
+    color: var(--sodium-500);
+  }
+
   .tx__note {
-    margin-top: 12px;
-    max-width: 30ch;
+    margin-top: 10px;
+    max-width: 32ch;
     color: var(--bone-300);
     font-size: var(--text-sm);
     line-height: 1.55;
@@ -127,15 +242,14 @@ import { transmissions, formatDuration } from "../lib/data";
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin-top: auto;
-    padding-top: 28px;
+    padding-top: 20px;
     border-top: 1px solid var(--line-faint);
-    margin-top: 28px;
   }
 
   .tx__meta dt {
     font-family: var(--font-data);
-    font-size: 8px;
-    letter-spacing: 0.1em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-700);
   }
@@ -143,7 +257,7 @@ import { transmissions, formatDuration } from "../lib/data";
   .tx__meta dd {
     margin-top: 3px;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     color: var(--bone-300);
     font-variant-numeric: tabular-nums;
   }

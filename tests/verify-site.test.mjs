@@ -178,3 +178,44 @@ test("Task 5: mid-page paper Listening slip + spinning disc, per-game Save File 
     assert.doesNotMatch(src, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
   }
 });
+
+test("Task 6: Signal Path Archivo rack, Transmission poster monitors, Reliquary weird toys + copy/CRT, Footer mail link", async () => {
+  const indexHtml = await readFile(join(ROOT, "dist/index.html"), "utf8");
+
+  const signalSrc = await readFile(join(ROOT, "src/components/SignalPathSection.astro"), "utf8");
+  assert.match(signalSrc, /\.rack__model[\s\S]*?font-family:\s*var\(--font-ui\)/, "Rack models must use Archivo (--font-ui)");
+
+  const txSrc = await readFile(join(ROOT, "src/components/TransmissionsSection.astro"), "utf8");
+  assert.ok(txSrc.includes("media[tx.slug]"), "TransmissionsSection must check media[tx.slug] with fallback");
+  assert.ok(indexHtml.includes("/media/glassworks/poster.webp"), "Homepage must show Glassworks poster");
+  assert.ok(indexHtml.includes("/media/heroes/poster.webp"), "Homepage must show Heroes poster");
+  assert.ok(indexHtml.includes("/media/ocean-man/poster.webp"), "Homepage must show Ocean_man poster");
+  assert.ok(indexHtml.includes("/transmissions/#tx-glassworks"), "Transmissions cards must link to /transmissions/#tx-slug");
+  assert.ok(indexHtml.includes("Flashing light"), "Glassworks card must render flashing light warning badge");
+
+  assert.ok(indexHtml.includes("toy-skeleton.gif"), "Reliquary must include toy-skeleton");
+  assert.ok(indexHtml.includes("toy-observer.gif"), "Reliquary must include toy-observer 88x31 button");
+  assert.ok(indexHtml.includes("data-copy-badge"), "Reliquary must include copyable 88x31 snippet button");
+
+  const relSrc = await readFile(join(ROOT, "src/components/Reliquary.astro"), "utf8");
+  assert.ok(relSrc.includes("data-crt-toggle"), "Reliquary must include synced CRT scanline toggle");
+
+  const footerSrc = await readFile(join(ROOT, "src/components/Footer.astro"), "utf8");
+  assert.match(
+    footerSrc,
+    /<a[^>]+href="mailto:bb@crvzs\.xyz"[^>]*>[\s\S]*?toy-mail/,
+    "Footer must wrap toy-mail in mailto:bb@crvzs.xyz",
+  );
+
+  for (const file of [
+    "src/components/StarredSection.astro",
+    "src/components/SignalPathSection.astro",
+    "src/components/TransmissionsSection.astro",
+    "src/components/Reliquary.astro",
+    "src/components/ObserverSection.astro",
+    "src/components/Footer.astro",
+  ]) {
+    const src = await readFile(join(ROOT, file), "utf8");
+    assert.doesNotMatch(src, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
+  }
+});

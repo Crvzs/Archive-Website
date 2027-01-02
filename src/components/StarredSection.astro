@@ -68,7 +68,7 @@ const languageColor = (language: string | null) => {
       }
     </ol>
 
-    <article class="lab terminal" id="audio-music-converter">
+    <article class="lab panel" id="audio-music-converter">
       <div class="lab__stripe" aria-hidden="true"></div>
       <div class="lab__body">
         <div class="lab__text">
@@ -115,7 +115,7 @@ const languageColor = (language: string | null) => {
           </p>
         </div>
 
-        <figure class="lab__shot">
+        <figure class="lab__shot well">
           <img
             src="/projects/audio-music-converter.png"
             alt="MusicConverter — Observer OS: the observation deck, output controls and queue"
@@ -129,7 +129,7 @@ const languageColor = (language: string | null) => {
       </div>
     </article>
 
-    <article class="lab terminal" id="observerdl">
+    <article class="lab panel" id="observerdl">
       <div class="lab__stripe" aria-hidden="true"></div>
       <div class="lab__body">
         <div class="lab__text">
@@ -177,7 +177,7 @@ const languageColor = (language: string | null) => {
           </p>
         </div>
 
-        <figure class="lab__shot">
+        <figure class="lab__shot well">
           <img
             src="/projects/observerdl.png"
             alt="ObserverDL — Observer OS: an active download with the Observation Drawer segment map"
@@ -204,7 +204,7 @@ const languageColor = (language: string | null) => {
 
   .star__link {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
     gap: 16px;
     align-items: baseline;
     padding: 14px 8px 14px 0;
@@ -213,12 +213,12 @@ const languageColor = (language: string | null) => {
   }
 
   .star__link:hover {
-    background: rgb(233 227 211 / 0.025);
+    background: rgb(233 227 211 / 0.03);
   }
 
   .star__n {
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     color: var(--bone-700);
   }
@@ -231,7 +231,7 @@ const languageColor = (language: string | null) => {
 
   .star__name {
     font-family: var(--font-data);
-    font-size: 12px;
+    font-size: var(--mono-md);
     letter-spacing: 0.02em;
     color: var(--bone-100);
     word-break: break-word;
@@ -250,7 +250,7 @@ const languageColor = (language: string | null) => {
     align-items: center;
     gap: 18px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -285,7 +285,7 @@ const languageColor = (language: string | null) => {
   }
 
   .lab__stripe {
-    height: 10px;
+    height: 8px;
     background: repeating-linear-gradient(
       -45deg,
       var(--sodium-500) 0 10px,
@@ -309,8 +309,7 @@ const languageColor = (language: string | null) => {
 
   .lab__shot {
     margin: 0;
-    border: 1px solid var(--line-strong);
-    background: var(--ink-950);
+    overflow: hidden;
   }
 
   .lab__shot img {
@@ -323,7 +322,7 @@ const languageColor = (language: string | null) => {
     padding: 8px 10px;
     border-top: 1px solid var(--line-faint);
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -339,11 +338,12 @@ const languageColor = (language: string | null) => {
   .lab__link {
     display: inline-flex;
     align-items: center;
-    height: 30px;
+    height: 32px;
     padding: 0 12px;
     border: 1px solid var(--line-strong);
+    background: var(--ink-850);
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-300);
@@ -390,7 +390,7 @@ const languageColor = (language: string | null) => {
 
   .lab__status {
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -398,13 +398,10 @@ const languageColor = (language: string | null) => {
 
   .lab__title {
     margin-top: 16px;
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
-    font-variation-settings:
-      "SOFT" 100,
-      "WONK" 1,
-      "opsz" 72;
-    line-height: 1.02;
+    font-family: var(--font-ui);
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.08;
     letter-spacing: -0.025em;
   }
 
@@ -418,7 +415,7 @@ const languageColor = (language: string | null) => {
   .lab__note {
     margin-top: 12px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.06em;
     line-height: 1.7;
     text-transform: uppercase;
@@ -427,7 +424,7 @@ const languageColor = (language: string | null) => {
 
   @media (max-width: 720px) {
     .star__link {
-      grid-template-columns: 24px minmax(0, 1fr);
+      grid-template-columns: 28px minmax(0, 1fr);
     }
 
     .star__meta {

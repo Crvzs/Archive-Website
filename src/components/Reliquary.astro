@@ -12,16 +12,21 @@ const buttons = [
 ];
 
 const toys = [
+  { name: "toy-observer", alt: "Crvzs Observer OS 88 by 31 button", width: 88, height: 31 },
   { name: "signal", alt: "Observer signal badge", width: 88, height: 31 },
   { name: "toy-new", alt: "Animated NEW! sticker", width: 88, height: 31 },
   { name: "toy-construction", alt: "Under construction badge", width: 88, height: 31 },
   { name: "toy-mail", alt: "Blinking envelope that says mail me", width: 88, height: 31 },
   { name: "toy-800", alt: "Best viewed at 800 by 600 badge", width: 88, height: 31 },
   { name: "toy-globe", alt: "Spinning wireframe globe", width: 64, height: 64 },
+  { name: "toy-heart", alt: "Rotating 3D faceted pixel heart", width: 48, height: 48 },
+  { name: "toy-skeleton", alt: "Bobbing early-web pixel skeleton", width: 48, height: 64 },
   { name: "toy-flame", alt: "Flickering flame", width: 48, height: 48 },
 ];
 
 const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
+
+const badgeSnippet = `<a href="https://crvzs.xyz"><img src="https://crvzs.xyz/textures/toys/toy-observer.gif" alt="Crvzs — Observer OS" width="88" height="31"></a>`;
 ---
 
 <section class="reliquary" aria-labelledby="reliquary-title">
@@ -29,15 +34,16 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
 
   <div class="wrap reliquary__inner">
     <div class="reliquary__head">
-      <p class="reliquary__kicker">Relics / a controlled infection</p>
+      <p class="reliquary__kicker">Relics / weird web cabinet</p>
       <h2 class="reliquary__title" id="reliquary-title">The Reliquary</h2>
       <p class="reliquary__note">
-        The old web is not a costume here, but it is allowed to leak. Badges,
-        blinkies, and one spinning globe. Nothing follows you out.
+        The old web is not a costume here, but it is allowed to live in the
+        room. Spinning hearts, a skeleton, 88×31 buttons, and one wireframe
+        globe. Nothing follows you out.
       </p>
     </div>
 
-    <div class="reliquary__shelf" role="list" aria-label="Animated badges">
+    <div class="reliquary__shelf" role="list" aria-label="Animated badges and charms">
       {
         toys.map((toy) => (
           <div class="reliquary__toy" role="listitem">
@@ -45,6 +51,37 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
           </div>
         ))
       }
+    </div>
+
+    <div class="reliquary__controls">
+      <div class="reliquary__linkback well">
+        <div class="reliquary__linkback-head">
+          <span>Link back / 88×31</span>
+          <button class="reliquary__action" type="button" data-copy-badge>
+            Copy HTML
+          </button>
+        </div>
+        <div class="reliquary__linkback-body">
+          <WebToy name="toy-observer" alt="Crvzs Observer OS button" width={88} height={31} />
+          <code class="reliquary__code" data-badge-code>{badgeSnippet}</code>
+        </div>
+      </div>
+
+      <div class="reliquary__crt well">
+        <span class="reliquary__crt-kicker">Monitor / Let it bleed</span>
+        <p class="reliquary__crt-note">
+          Toggle static CRT scanlines across the page. Stays in memory only — no
+          cookies or storage.
+        </p>
+        <button
+          class="reliquary__action reliquary__action--crt"
+          type="button"
+          data-crt-toggle
+          aria-pressed="false"
+        >
+          CRT Scanlines: <span data-crt-label>OFF</span>
+        </button>
+      </div>
     </div>
 
     <div class="reliquary__badges">
@@ -115,12 +152,12 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
     position: relative;
     display: grid;
     gap: 24px;
-    padding-block: 40px 32px;
+    padding-block: 44px 34px;
   }
 
   .reliquary__kicker {
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -159,7 +196,7 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
 
   .reliquary__note {
     margin-top: 10px;
-    max-width: 52ch;
+    max-width: 56ch;
     color: var(--bone-500);
     font-size: var(--text-sm);
     line-height: 1.55;
@@ -169,9 +206,102 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
     display: flex;
     flex-wrap: wrap;
     align-items: end;
-    gap: 10px;
-    padding-block: 10px;
+    gap: 12px;
+    padding-block: 14px;
     border-block: 1px solid var(--line-faint);
+  }
+
+  .reliquary__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .reliquary__linkback,
+  .reliquary__crt {
+    padding: 14px 16px;
+    cursor: default;
+  }
+
+  .reliquary__linkback-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--web-cyan);
+  }
+
+  .reliquary__linkback-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .reliquary__code {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--line-faint);
+    background: var(--ink-900);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    color: var(--bone-300);
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .reliquary__crt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .reliquary__crt-kicker {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .reliquary__crt-note {
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .reliquary__action {
+    align-self: start;
+    padding: 5px 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--ink-800);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-100);
+    transition:
+      border-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
+  }
+
+  .reliquary__action:hover,
+  .reliquary__action:focus-visible {
+    border-color: var(--sodium-500);
+    color: var(--sodium-500);
+  }
+
+  .reliquary__action--crt[aria-pressed="true"] {
+    border-color: var(--verdigris-500);
+    background: rgb(111 143 124 / 0.14);
+    color: var(--verdigris-500);
   }
 
   .reliquary__badges {
@@ -184,17 +314,17 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 88px;
+    min-width: 96px;
     height: 31px;
     border: 1px solid currentColor;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-decoration: none;
     line-height: 1;
     text-align: center;
-    padding: 3px;
+    padding: 0 8px;
   }
 
   .web-btn:hover {
@@ -238,8 +368,8 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
 
   .reliquary__meta dt {
     font-family: var(--font-data);
-    font-size: 8px;
-    letter-spacing: 0.14em;
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--web-cyan);
   }
@@ -247,7 +377,7 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
   .reliquary__meta dd {
     margin-top: 4px;
     font-family: var(--font-data);
-    font-size: 11px;
+    font-size: var(--mono-sm);
     color: var(--bone-300);
     font-variant-numeric: tabular-nums;
   }
@@ -257,7 +387,7 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
     align-items: center;
     gap: 10px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -329,13 +459,28 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
     background: var(--web-cyan);
   }
 
+  @media (max-width: 820px) {
+    .reliquary__controls {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 560px) {
     .reliquary__inner {
       padding-block: 32px 26px;
     }
 
     .reliquary__shelf {
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .reliquary__linkback-body {
+      flex-direction: column;
+      align-items: start;
+    }
+
+    .reliquary__code {
+      width: 100%;
     }
 
     .reliquary__meta {
@@ -371,4 +516,20 @@ const rainbow = ["lime", "yellow", "red", "magenta", "cobalt", "cyan"];
       setTimeout(() => sparkle.remove(), 950);
     });
   }
+
+  const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-badge]");
+  const badgeCode = document.querySelector<HTMLElement>("[data-badge-code]");
+  copyBtn?.addEventListener("click", async () => {
+    const value = badgeCode?.textContent?.trim();
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      copyBtn.textContent = "Copied";
+      setTimeout(() => {
+        copyBtn.textContent = "Copy HTML";
+      }, 2000);
+    } catch {
+      copyBtn.textContent = "Select text";
+    }
+  });
 </script>

@@ -17,8 +17,10 @@ import WebToy from "./WebToy.astro";
       </p>
 
       <div class="footer__toys" aria-label="Badges">
-        <WebToy name="toy-800" alt="Best viewed at 800 by 600 badge" width={88} height={31} />
-        <WebToy name="toy-mail" alt="Blinking envelope that says mail me" width={88} height={31} />
+        <WebToy name="toy-observer" alt="Crvzs Observer OS button" width={88} height={31} />
+        <a class="footer__toy-link" href="mailto:bb@crvzs.xyz" aria-label="Email bb@crvzs.xyz">
+          <WebToy name="toy-mail" alt="Blinking envelope that says mail me" width={88} height={31} />
+        </a>
         <WebToy name="toy-globe" alt="Spinning wireframe globe" width={64} height={64} />
       </div>
     </div>
@@ -75,14 +77,14 @@ import WebToy from "./WebToy.astro";
       </ul>
       <h2 class="footer__head footer__head--spaced">Colophon</h2>
       <ul>
-        <li><a href="/colophon/">Design system</a></li>
+        <li><a href="/colophon/">Observer OS 2.0 spec</a></li>
         <li><a href="/legal/">Legal</a></li>
       </ul>
     </div>
   </div>
 
   <div class="wrap footer__base">
-    <p>© 2026 Crvzs</p>
+    <p>© 2027 Crvzs</p>
     <p>Set in Fraunces, Archivo, and Departure Mono.</p>
     <p>Best viewed at 800×600.</p>
   </div>
@@ -126,7 +128,7 @@ import WebToy from "./WebToy.astro";
     margin-top: 18px;
     max-width: 34ch;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.06em;
     line-height: 1.7;
     text-transform: uppercase;
@@ -141,12 +143,17 @@ import WebToy from "./WebToy.astro";
     margin-top: 20px;
   }
 
+  .footer__toy-link {
+    display: inline-block;
+    line-height: 0;
+  }
+
   .footer__head {
     margin-bottom: 12px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     font-weight: 400;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: rgb(26 27 23 / 0.7);
   }
@@ -170,7 +177,7 @@ import WebToy from "./WebToy.astro";
     display: inline-block;
     width: 2.2em;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     color: rgb(26 27 23 / 0.62);
   }
 
@@ -182,7 +189,7 @@ import WebToy from "./WebToy.astro";
     padding-block: 16px 22px;
     border-top: 1px solid rgb(26 27 23 / 0.16);
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgb(26 27 23 / 0.72);
