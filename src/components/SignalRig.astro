@@ -517,11 +517,18 @@ const vfdDur = Math.max(9, Math.round(vfdMarquee.length * 0.28));
   }
 
   .rig__unit:hover .rig__focus,
-  .rig__unit:focus-visible .rig__focus,
+  .rig__unit:focus .rig__focus,
   .rig__unit.is-selected .rig__focus {
     stroke: var(--sodium-500);
   }
 
+  .rig__unit:focus-visible .rig__focus {
+    stroke: var(--sodium-500);
+    stroke-width: 2.5;
+    stroke-dasharray: none;
+  }
+
+  .rig__unit:focus,
   .rig__unit:focus-visible {
     outline: none;
   }

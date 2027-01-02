@@ -370,3 +370,14 @@ test("Iteration 3: silver CD discs, clickable now.listening.url, and SignalRig V
   assert.ok(indexHtml.includes("SEX TYPE THING — STONE TEMPLE PILOTS"), "VFD must display both track and band");
   assert.ok(rigSrc.includes("rig-vfd-scroll") && rigSrc.includes("rig-vfd-clip"), "SignalRig VFD must scroll left and loop cleanly inside clipPath");
 });
+
+test("SignalRig SVG focus: suppresses native <g> bbox outline so speakers highlight separately and VFD marquee never stretches focus box", async () => {
+  const rigSrc = await readFile(join(ROOT, "src/components/SignalRig.astro"), "utf8");
+  assert.match(
+    rigSrc,
+    /\.rig__unit:focus,\s*\.rig__unit:focus-visible\s*\{\s*outline:\s*none;/,
+    "SignalRig must suppress native SVG <g> :focus outline in favor of per-unit .rig__focus rects",
+  );
+  const speakerFocusRects = rigSrc.match(/class="rig__focus" x="(106|660)"/g) ?? [];
+  assert.equal(speakerFocusRects.length, 2, "Speakers must have two separate .rig__focus highlight boxes");
+});
