@@ -349,6 +349,12 @@ const ledger = [...liked].sort((a, b) =>
     padding: 9px 12px;
   }
 
+  .ledger__filter:focus-within {
+    border-color: var(--sodium-500);
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
   .ledger__prompt {
     font-family: var(--font-data);
     font-size: var(--mono-sm);

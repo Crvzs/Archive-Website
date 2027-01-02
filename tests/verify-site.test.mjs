@@ -272,3 +272,29 @@ test("Task 7: Film ledger filter, Music #rotation anchor, Transmissions #tx anch
   assert.ok(colophonHtml.includes("ObserverDL"), "Colophon must document desktop portability for ObserverDL");
   assert.ok(colophonHtml.includes("Audio-Music-Converter"), "Colophon must document desktop portability for Audio-Music-Converter");
 });
+
+test("Final review fixes: Reliquary mail link & global sparkle, search focus-within, valid CommandDeck list, Shelf noscript, Rail Set scrollspy", async () => {
+  const relSrc = await readFile(join(ROOT, "src/components/Reliquary.astro"), "utf8");
+  assert.match(
+    relSrc,
+    /<a[^>]+href="mailto:bb@crvzs\.xyz"[^>]*>[\s\S]*?toy-mail/,
+    "Reliquary must wrap toy-mail in mailto:bb@crvzs.xyz",
+  );
+  assert.ok(
+    relSrc.includes(":global(.reliquary__sparkle)"),
+    "Reliquary sparkle styles must use :global(.reliquary__sparkle) for JS-created nodes",
+  );
+
+  const deckSrc = await readFile(join(ROOT, "src/components/CommandDeck.astro"), "utf8");
+  assert.ok(deckSrc.includes(".deck__search:focus-within"), "CommandDeck search wrapper must show :focus-within");
+  assert.ok(!deckSrc.includes('role="listbox"'), "CommandDeck list of <a> links must not use invalid role=\"listbox\"");
+
+  const filmsSrc = await readFile(join(ROOT, "src/pages/films.astro"), "utf8");
+  assert.ok(filmsSrc.includes(".ledger__filter:focus-within"), "Films ledger filter wrapper must show :focus-within");
+
+  const shelfSrc = await readFile(join(ROOT, "src/components/ShelfSection.astro"), "utf8");
+  assert.ok(shelfSrc.includes("<noscript>"), "ShelfSection must provide an explicit no-JS fallback");
+
+  const railSrc = await readFile(join(ROOT, "src/components/Rail.astro"), "utf8");
+  assert.ok(railSrc.includes("new Set"), "Rail scrollspy must track currently intersecting sections in a Set");
+});

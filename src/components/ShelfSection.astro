@@ -111,6 +111,11 @@ const originalLang = (slug: string) => {
             </div>
           ))
         }
+        <noscript>
+          <p class="shelf-noscript mono">
+            JavaScript is disabled — <a href="/books/">read all five annotated books on /books/ →</a>
+          </p>
+        </noscript>
       </div>
     </div>
   </div>
@@ -237,6 +242,12 @@ const originalLang = (slug: string) => {
   .shelf-slips {
     display: grid;
     min-width: 0;
+  }
+
+  .shelf-noscript {
+    margin-top: 12px;
+    color: var(--bone-500);
+    text-transform: uppercase;
   }
 
   .book-slip {

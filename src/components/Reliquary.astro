@@ -47,7 +47,17 @@ const badgeSnippet = `<a href="https://crvzs.xyz"><img src="https://crvzs.xyz/te
       {
         toys.map((toy) => (
           <div class="reliquary__toy" role="listitem">
-            <WebToy name={toy.name} alt={toy.alt} width={toy.width} height={toy.height} />
+            {toy.name === "toy-mail" ? (
+              <a
+                class="reliquary__toy-link"
+                href="mailto:bb@crvzs.xyz"
+                aria-label="Email bb@crvzs.xyz"
+              >
+                <WebToy name="toy-mail" alt={toy.alt} width={toy.width} height={toy.height} />
+              </a>
+            ) : (
+              <WebToy name={toy.name} alt={toy.alt} width={toy.width} height={toy.height} />
+            )}
           </div>
         ))
       }
@@ -402,7 +412,12 @@ const badgeSnippet = `<a href="https://crvzs.xyz"><img src="https://crvzs.xyz/te
     height: 3px;
   }
 
-  .reliquary__sparkle {
+  .reliquary__toy-link {
+    display: inline-block;
+    line-height: 0;
+  }
+
+  :global(.reliquary__sparkle) {
     position: absolute;
     z-index: 3;
     pointer-events: none;
@@ -426,7 +441,7 @@ const badgeSnippet = `<a href="https://crvzs.xyz"><img src="https://crvzs.xyz/te
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reliquary__sparkle {
+    :global(.reliquary__sparkle) {
       display: none;
     }
   }
