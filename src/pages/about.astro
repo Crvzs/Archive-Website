@@ -166,7 +166,17 @@ const rules = [
         <dl class="now__list">
           <div>
             <dt>Listening</dt>
-            <dd>“{now.listening.title}” — {now.listening.artist}</dd>
+            <dd>
+              {
+                now.listening.url ? (
+                  <a href={now.listening.url} target="_blank" rel="noopener noreferrer">
+                    “{now.listening.title}” — {now.listening.artist} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  `“${now.listening.title}” — ${now.listening.artist}`
+                )
+              }
+            </dd>
           </div>
           <div>
             <dt>Building</dt>

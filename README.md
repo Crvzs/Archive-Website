@@ -131,15 +131,21 @@ The smallest file and the one that changes most often:
 ```json
 {
   "updated": "2026-12-18",
-  "listening": { "title": "Sex Type Thing", "artist": "Stone Temple Pilots" },
+  "listening": {
+    "title": "Sex Type Thing",
+    "artist": "Stone Temple Pilots",
+    "url": "https://open.qobuz.com/album/0603497866885"
+  },
   "building": "ObserverDL",
   "status": "Shipped v0.2.0, taking a break for now"
 }
 ```
 
-One edit updates three places: the Observer block on the homepage, `/about/`,
-and the on-rotation card on `/music/`. Move `updated` to the day you change it —
-that is the date shown as "last updated".
+`listening.url` is optional (any `https://` link such as Qobuz or Bandcamp);
+when present, clicking the track opens it in a new tab. One edit updates the
+Rail mini-deck, the Yamaha RX-V379 VFD readout, the homepage Observer block,
+`/about/`, and the on-rotation card on `/music/`. Move `updated` to the day you
+change it — that is the date shown as "last updated".
 
 ### Films
 

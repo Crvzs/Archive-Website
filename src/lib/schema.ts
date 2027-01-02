@@ -143,6 +143,7 @@ export const nowSchema = z.object({
   listening: z.object({
     title: z.string().min(1).max(300),
     artist: z.string().min(1).max(300),
+    url: z.url({ protocol: /^https$/ }).optional(),
   }),
   building: z.string().min(1).max(300),
   status: z.string().min(1).max(300),

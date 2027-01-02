@@ -59,10 +59,9 @@ const units = gear.map((item) => {
   return { ...item, ...meta };
 });
 
-const vfdTrack =
-  now.listening.title.length > 18
-    ? `${now.listening.title.slice(0, 17)}…`
-    : now.listening.title;
+const vfdMarquee = `${now.listening.title} — ${now.listening.artist}   ·   `.toUpperCase();
+const vfdShift = Math.max(160, Math.round(vfdMarquee.length * 6.4));
+const vfdDur = Math.max(9, Math.round(vfdMarquee.length * 0.28));
 ---
 
 <div class="rig" data-signal-rig>
@@ -112,6 +111,9 @@ const vfdTrack =
             <stop offset="0%" stop-color="#1E231E" />
             <stop offset="100%" stop-color="#0B0D0B" />
           </linearGradient>
+          <clipPath id="rig-vfd-clip">
+            <rect x="325" y="105" width="132" height="32" />
+          </clipPath>
         </defs>
 
         <!-- Room backdrop & floor -->
@@ -235,8 +237,38 @@ const vfdTrack =
           <circle cx="300" cy="158" r="3" fill="#050605" stroke="#5B635B" />
           <!-- Central FL / VFD display -->
           <rect x="320" y="103" width="142" height="36" rx="2" fill="#040707" stroke="#2F3733" />
-          <text x="328" y="116" font-family="monospace" font-size="6.5" fill="#6F8F7C" letter-spacing="1.2">NOW PLAYING · DIRECT</text>
-          <text x="328" y="131" font-family="monospace" font-size="9.5" fill="#57E8E8" letter-spacing="0.6">{vfdTrack.toUpperCase()}</text>
+          <g clip-path="url(#rig-vfd-clip)">
+            <text x="328" y="116" font-family="monospace" font-size="6.5" fill="#6F8F7C" letter-spacing="1.2">NOW PLAYING · DIRECT</text>
+            <g transform="translate(328 131)">
+              <g
+                class="rig__vfd-track"
+                data-vfd-track
+                style={`--vfd-shift:-${vfdShift}px;--vfd-dur:${vfdDur}s`}
+              >
+                <text
+                  x="0"
+                  y="0"
+                  font-family="monospace"
+                  font-size="9.5"
+                  fill="#57E8E8"
+                  letter-spacing="0.6"
+                  xml:space="preserve"
+                  data-vfd-a
+                >{vfdMarquee}</text>
+                <text
+                  x={vfdShift}
+                  y="0"
+                  font-family="monospace"
+                  font-size="9.5"
+                  fill="#57E8E8"
+                  letter-spacing="0.6"
+                  xml:space="preserve"
+                  aria-hidden="true"
+                  data-vfd-b
+                >{vfdMarquee}</text>
+              </g>
+            </g>
+          </g>
           <!-- 4 SCENE buttons below display -->
           <rect x="324" y="146" width="24" height="7" rx="1" fill="#1C211C" stroke="#384038" />
           <rect x="354" y="146" width="24" height="7" rx="1" fill="#1C211C" stroke="#384038" />
@@ -451,6 +483,25 @@ const vfdTrack =
     stroke: var(--sodium-500);
     stroke-opacity: 0.95;
     stroke-width: 2;
+  }
+
+  .rig__vfd-track {
+    animation: rig-vfd-scroll var(--vfd-dur, 12s) linear infinite;
+  }
+
+  @keyframes rig-vfd-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(var(--vfd-shift, -240px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rig__vfd-track {
+      animation: none;
+    }
   }
 
   .rig__unit {
@@ -702,5 +753,17 @@ const vfdTrack =
     });
 
     resetBtn?.addEventListener("click", () => selectUnit(null));
+
+    const vfdTrack = rig.querySelector<SVGGElement>("[data-vfd-track]");
+    const vfdA = rig.querySelector<SVGTextElement>("[data-vfd-a]");
+    const vfdB = rig.querySelector<SVGTextElement>("[data-vfd-b]");
+    if (vfdTrack && vfdA && vfdB) {
+      const w = Math.ceil(vfdA.getComputedTextLength()) + 14;
+      if (w > 20) {
+        vfdB.setAttribute("x", String(w));
+        vfdTrack.style.setProperty("--vfd-shift", `-${w}px`);
+        vfdTrack.style.setProperty("--vfd-dur", `${Math.max(8, Math.round(w / 24))}s`);
+      }
+    }
   });
 </script>

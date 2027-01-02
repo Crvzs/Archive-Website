@@ -349,3 +349,24 @@ test("Iteration 2: Canon/Save File poster dropdowns, Queue reel posters, no Desc
   assert.ok(deckSrc.includes("event.isComposing"), "CommandDeck must guard against IME composition");
   assert.ok(deckSrc.includes('aria-label="Close quick jump"'), "CommandDeck close button must have descriptive aria-label");
 });
+
+test("Iteration 3: silver CD discs, clickable now.listening.url, and SignalRig VFD track+band scrolling marquee", async () => {
+  const indexHtml = await readFile(join(ROOT, "dist/index.html"), "utf8");
+  const musicHtml = await readFile(join(ROOT, "dist/music/index.html"), "utf8");
+  const aboutHtml = await readFile(join(ROOT, "dist/about/index.html"), "utf8");
+  const railSrc = await readFile(join(ROOT, "src/components/Rail.astro"), "utf8");
+  const rigSrc = await readFile(join(ROOT, "src/components/SignalRig.astro"), "utf8");
+
+  // Silver CD styling (no giant black inset hiding the disc)
+  assert.ok(!railSrc.includes("inset 0 0 0 10px var(--ink-950)"), "Rail CD must not be masked solid black");
+  assert.ok(railSrc.includes("#d8dde2") && railSrc.includes("mini-deck__hub"), "Rail must render silver metallic CD");
+
+  // Clickable now.listening.url across Rail, Observer, /music/, /about/
+  assert.ok(indexHtml.includes("https://open.qobuz.com/album/0603497866885"), "Homepage must link Now Playing to now.listening.url");
+  assert.ok(musicHtml.includes("https://open.qobuz.com/album/0603497866885"), "/music/ rotation must link to now.listening.url");
+  assert.ok(aboutHtml.includes("https://open.qobuz.com/album/0603497866885"), "/about/ Now must link to now.listening.url");
+
+  // SignalRig Yamaha RX-V379 VFD scrolling marquee with both track and band
+  assert.ok(indexHtml.includes("SEX TYPE THING — STONE TEMPLE PILOTS"), "VFD must display both track and band");
+  assert.ok(rigSrc.includes("rig-vfd-scroll") && rigSrc.includes("rig-vfd-clip"), "SignalRig VFD must scroll left and loop cleanly inside clipPath");
+});

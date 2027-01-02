@@ -54,14 +54,20 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   </nav>
 
   <div class="mini-deck well" aria-label="Now playing">
-    <a class="mini-deck__main" href="/music/#rotation">
+    <a
+      class="mini-deck__main"
+      href={now.listening.url ?? "/music/#rotation"}
+      target={now.listening.url ? "_blank" : undefined}
+      rel={now.listening.url ? "noopener noreferrer" : undefined}
+    >
       <span class="mini-deck__disc" aria-hidden="true">
+        <span class="mini-deck__hub"></span>
         <span class="mini-deck__hole"></span>
       </span>
       <span class="mini-deck__info">
         <span class="mini-deck__kicker">
           <span class="mini-deck__led" aria-hidden="true"></span>
-          <span>Now</span>
+          <span>Now{now.listening.url ? " ↗" : ""}</span>
           <time datetime={now.updated}>{formatDate(now.updated)}</time>
         </span>
         <span class="mini-deck__track">“{now.listening.title}”</span>
@@ -249,29 +255,48 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     flex: none;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      var(--sodium-500),
-      var(--web-lime),
-      var(--web-cyan),
-      var(--web-magenta),
-      var(--web-yellow),
-      var(--sodium-500)
-    );
+    background:
+      radial-gradient(circle, transparent 28%, rgb(255 255 255 / 0.16) 29% 34%, transparent 35%),
+      conic-gradient(
+        from 20deg,
+        #d8dde2 0deg,
+        #9aa3ac 35deg,
+        #7df0f0 70deg,
+        #f3c26e 105deg,
+        #eef2f6 145deg,
+        #929aa3 185deg,
+        #ff8de0 220deg,
+        #d4ff7a 255deg,
+        #dce1e6 300deg,
+        #98a1aa 335deg,
+        #d8dde2 360deg
+      );
     box-shadow:
-      0 0 0 1px var(--line-strong),
-      inset 0 0 0 10px var(--ink-950);
+      0 0 0 1px rgb(233 227 211 / 0.45),
+      inset 0 0 6px rgb(255 255 255 / 0.35);
     animation: mini-disc-spin 6s linear infinite;
   }
 
-  .mini-deck__hole {
-    width: 4px;
-    height: 4px;
+  .mini-deck__hub {
+    position: absolute;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
-    background: var(--bone-300);
+    background: rgb(20 24 22 / 0.52);
+    border: 1px solid rgb(233 227 211 / 0.55);
+  }
+
+  .mini-deck__hole {
+    position: relative;
+    z-index: 1;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-950);
+    border: 1px solid rgb(233 227 211 / 0.4);
   }
 
   @keyframes mini-disc-spin {

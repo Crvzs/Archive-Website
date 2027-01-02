@@ -2,7 +2,8 @@
   "updated": "2026-12-18",
   "listening": {
     "title": "Sex Type Thing",
-    "artist": "Stone Temple Pilots"
+    "artist": "Stone Temple Pilots",
+    "url": "https://open.qobuz.com/album/0603497866885"
   },
   "building": "ObserverDL",
   "status": "Shipped v0.2.0, taking a break for now"

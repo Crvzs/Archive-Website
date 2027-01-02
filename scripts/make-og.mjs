@@ -134,8 +134,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 
   <!-- Mini Now Playing Deck in Rail -->
   <rect x="20" y="476" width="184" height="82" rx="4" fill="#050605" stroke="#E9E3D3" stroke-opacity="0.22"/>
-  <circle cx="44" cy="517" r="14" fill="#0E110E" stroke="#E3A34B" stroke-width="3"/>
-  <circle cx="44" cy="517" r="3" fill="#E9E3D3"/>
+  <circle cx="44" cy="517" r="15" fill="#C6CDD4" stroke="#E9E3D3" stroke-opacity="0.6" stroke-width="1"/>
+  <circle cx="44" cy="517" r="6" fill="#2A302A" stroke="#E9E3D3" stroke-opacity="0.5" stroke-width="1"/>
+  <circle cx="44" cy="517" r="2.8" fill="#050605"/>
   <circle cx="70" cy="496" r="3" fill="#6F8F7C"/>
   <text x="79" y="500" font-family="Consolas, 'Courier New', monospace" font-size="10" letter-spacing="1.6" fill="#6F8F7C">NOW PLAYING</text>
   <text x="68" y="520" font-family="Georgia, serif" font-size="13" fill="#E9E3D3">${esc(truncate(now.listening.title, 18))}</text>

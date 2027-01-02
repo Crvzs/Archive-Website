@@ -67,6 +67,7 @@ const paragraphs = (latestReview.review ?? "")
         <div class="feature__sleeve">
           <div class="feature__disc" aria-hidden="true">
             <span class="feature__disc-ring"></span>
+            <span class="feature__disc-hub"></span>
             <span class="feature__disc-hole"></span>
           </div>
           <div class="feature__cover-wrap">
@@ -208,6 +209,8 @@ const paragraphs = (latestReview.review ?? "")
 
       <div class="rotation well terminal--scan">
         <div class="rotation__disc" aria-hidden="true">
+          <span class="rotation__ring" />
+          <span class="rotation__hub" />
           <span class="rotation__hole" />
         </div>
 
@@ -216,8 +219,27 @@ const paragraphs = (latestReview.review ?? "")
             <span>Now playing, sort of</span>
             <time datetime={now.updated}>{formatDate(now.updated)}</time>
           </div>
-          <p class="rotation__title">“{now.listening.title}”</p>
-          <p class="rotation__artist">{now.listening.artist}</p>
+          {
+            now.listening.url ? (
+              <a
+                class="rotation__link"
+                href={now.listening.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <p class="rotation__title">“{now.listening.title}”</p>
+                <p class="rotation__artist">
+                  {now.listening.artist} <span aria-hidden="true">↗</span>
+                </p>
+                <span class="rotation__listen">Listen on Qobuz / Stream ↗</span>
+              </a>
+            ) : (
+              <>
+                <p class="rotation__title">“{now.listening.title}”</p>
+                <p class="rotation__artist">{now.listening.artist}</p>
+              </>
+            )
+          }
         </div>
       </div>
     </section>
@@ -287,35 +309,54 @@ const paragraphs = (latestReview.review ?? "")
     height: 204px;
     margin-top: -102px;
     border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      var(--sodium-500),
-      var(--web-lime),
-      var(--web-cyan),
-      var(--web-magenta),
-      var(--web-yellow),
-      var(--sodium-500)
-    );
+    background:
+      radial-gradient(circle, transparent 29%, rgb(255 255 255 / 0.2) 30% 34%, transparent 35%),
+      conic-gradient(
+        from 20deg,
+        #d8dde2 0deg,
+        #9aa3ac 35deg,
+        #7df0f0 70deg,
+        #f3c26e 105deg,
+        #eef2f6 145deg,
+        #929aa3 185deg,
+        #ff8de0 220deg,
+        #d4ff7a 255deg,
+        #dce1e6 300deg,
+        #98a1aa 335deg,
+        #d8dde2 360deg
+      );
     box-shadow:
-      0 0 0 1px rgb(26 27 23 / 0.35),
-      inset 0 0 0 60px var(--ink-950);
+      0 0 0 1px rgb(26 27 23 / 0.42),
+      inset 0 0 14px rgb(255 255 255 / 0.35);
     animation: disc-spin 8.5s linear infinite;
   }
 
   .feature__disc-ring {
     position: absolute;
-    width: 60px;
-    height: 60px;
+    width: 66px;
+    height: 66px;
     border-radius: 50%;
-    border: 1px solid rgb(233 227 211 / 0.25);
+    border: 1px solid rgb(26 27 23 / 0.25);
+    background: rgb(26 27 23 / 0.14);
+  }
+
+  .feature__disc-hub {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    background: rgb(231 223 201 / 0.45);
   }
 
   .feature__disc-hole {
-    width: 16px;
-    height: 16px;
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: var(--paper-100);
-    border: 1px solid rgb(26 27 23 / 0.35);
+    border: 1px solid rgb(26 27 23 / 0.38);
   }
 
   .feature__cover-wrap {
@@ -540,29 +581,80 @@ const paragraphs = (latestReview.review ?? "")
     flex: none;
     display: grid;
     place-items: center;
-    width: 88px;
-    height: 88px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      var(--sodium-500),
-      var(--web-lime),
-      var(--web-cyan),
-      var(--web-magenta),
-      var(--web-yellow),
-      var(--sodium-500)
-    );
+    background:
+      radial-gradient(circle, transparent 28%, rgb(255 255 255 / 0.22) 29% 34%, transparent 35%),
+      conic-gradient(
+        from 20deg,
+        #d8dde2 0deg,
+        #9aa3ac 35deg,
+        #7df0f0 70deg,
+        #f3c26e 105deg,
+        #eef2f6 145deg,
+        #929aa3 185deg,
+        #ff8de0 220deg,
+        #d4ff7a 255deg,
+        #dce1e6 300deg,
+        #98a1aa 335deg,
+        #d8dde2 360deg
+      );
     box-shadow:
-      0 0 0 1px var(--line-strong),
-      inset 0 0 0 26px var(--ink-950);
+      0 0 0 1px rgb(233 227 211 / 0.45),
+      inset 0 0 10px rgb(255 255 255 / 0.35);
     animation: disc-spin 5.5s linear infinite;
   }
 
-  .rotation__hole {
-    width: 7px;
-    height: 7px;
+  .rotation__ring {
+    position: absolute;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background: var(--bone-300);
+    background: rgb(20 24 22 / 0.45);
+    border: 1px solid rgb(233 227 211 / 0.45);
+  }
+
+  .rotation__hub {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.35);
+  }
+
+  .rotation__hole {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink-950);
+    border: 1px solid rgb(233 227 211 / 0.42);
+  }
+
+  .rotation__link {
+    display: block;
+    text-decoration: none;
+  }
+
+  .rotation__link:hover {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .rotation__link:hover .rotation__title {
+    color: var(--sodium-500);
+  }
+
+  .rotation__listen {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
   }
 
   @keyframes disc-spin {
@@ -631,9 +723,6 @@ const paragraphs = (latestReview.review ?? "")
       width: 156px;
       height: 156px;
       margin-top: -78px;
-      box-shadow:
-        0 0 0 1px rgb(26 27 23 / 0.35),
-        inset 0 0 0 44px var(--ink-950);
     }
 
     .record {

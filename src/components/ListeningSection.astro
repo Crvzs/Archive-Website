@@ -45,6 +45,7 @@ const isNew =
         <div class="feature__sleeve">
           <div class="feature__disc" aria-hidden="true">
             <span class="feature__disc-ring"></span>
+            <span class="feature__disc-hub"></span>
             <span class="feature__disc-hole"></span>
           </div>
           <div class="feature__cover-wrap">
@@ -196,35 +197,54 @@ const isNew =
     height: 196px;
     margin-top: -98px;
     border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      var(--sodium-500),
-      var(--web-lime),
-      var(--web-cyan),
-      var(--web-magenta),
-      var(--web-yellow),
-      var(--sodium-500)
-    );
+    background:
+      radial-gradient(circle, transparent 29%, rgb(255 255 255 / 0.2) 30% 34%, transparent 35%),
+      conic-gradient(
+        from 20deg,
+        #d8dde2 0deg,
+        #9aa3ac 35deg,
+        #7df0f0 70deg,
+        #f3c26e 105deg,
+        #eef2f6 145deg,
+        #929aa3 185deg,
+        #ff8de0 220deg,
+        #d4ff7a 255deg,
+        #dce1e6 300deg,
+        #98a1aa 335deg,
+        #d8dde2 360deg
+      );
     box-shadow:
-      0 0 0 1px rgb(26 27 23 / 0.35),
-      inset 0 0 0 58px var(--ink-950);
+      0 0 0 1px rgb(26 27 23 / 0.42),
+      inset 0 0 14px rgb(255 255 255 / 0.35);
     animation: listening-disc-spin 9s linear infinite;
   }
 
   .feature__disc-ring {
     position: absolute;
-    width: 58px;
-    height: 58px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    border: 1px solid rgb(233 227 211 / 0.25);
+    border: 1px solid rgb(26 27 23 / 0.25);
+    background: rgb(26 27 23 / 0.14);
+  }
+
+  .feature__disc-hub {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.45);
+    background: rgb(231 223 201 / 0.45);
   }
 
   .feature__disc-hole {
-    width: 16px;
-    height: 16px;
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: var(--paper-100);
-    border: 1px solid rgb(26 27 23 / 0.35);
+    border: 1px solid rgb(26 27 23 / 0.38);
   }
 
   @keyframes listening-disc-spin {
@@ -447,9 +467,6 @@ const isNew =
       width: 156px;
       height: 156px;
       margin-top: -78px;
-      box-shadow:
-        0 0 0 1px rgb(26 27 23 / 0.35),
-        inset 0 0 0 44px var(--ink-950);
     }
 
     .reviews {
