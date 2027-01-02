@@ -7,6 +7,7 @@ import transmissionsRaw from "../data/transmissions.json";
 import musicboardRaw from "../data/musicboard.json";
 import nowRaw from "../data/now.json";
 import mediaRaw from "../data/media.json";
+import postersRaw from "../data/posters.json";
 
 import {
   filmsSchema,
@@ -18,6 +19,7 @@ import {
   musicboardSchema,
   nowSchema,
   mediaSchema,
+  postersSchema,
 } from "./schema";
 
 export const films = filmsSchema.parse(filmsRaw);
@@ -29,6 +31,21 @@ export const transmissions = transmissionSchema.array().parse(transmissionsRaw);
 export const musicboard = musicboardSchema.parse(musicboardRaw);
 export const now = nowSchema.parse(nowRaw);
 export const media = mediaSchema.parse(mediaRaw);
+export const posters = postersSchema.parse(postersRaw);
+
+export const slugifyTitle = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+export const filmPoster = (slugOrTitle: string) =>
+  posters.films[slugOrTitle] ?? posters.films[slugifyTitle(slugOrTitle)] ?? null;
+
+export const gamePoster = (slug: string) => posters.games[slug] ?? null;
 
 export const canon = films.canon;
 export const queue = films.queue;

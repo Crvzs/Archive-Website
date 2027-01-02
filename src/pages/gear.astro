@@ -1,25 +1,33 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
+import SignalRig from "../components/SignalRig.astro";
 import { gear } from "../lib/data";
 
-const stageLabels = ["Source", "Conversion", "Amplification", "Air"];
-const stages = stageLabels.map((label, index) => ({
+const stageMeta = [
+  { label: "Source", bus: "Optical / Coax" },
+  { label: "Conversion", bus: "Line RCA" },
+  { label: "Amplification", bus: "Speaker + LFE" },
+  { label: "Air", bus: "Room" },
+];
+
+const stages = stageMeta.map((meta, index) => ({
   n: index + 1,
-  label,
+  label: meta.label,
+  bus: meta.bus,
   items: gear.filter((item) => item.stage === index + 1),
 }));
 ---
 
 <Base
   title="Signal Path — Crvzs"
-  description="Source, conversion, amplification, air. The HiFi chain that fills the room. Part of the Crvzs archive."
+  description="Source, conversion, amplification, air. The interactive HiFi chain that fills the room. Part of the Crvzs archive."
 >
   <PageHeader
     index="06"
     kicker="Signal Path"
     title="Source → conversion → amplification → air."
-    lede="No measurements, no graphs. Just the chain that fills the room, in the order the signal travels."
+    lede="No measurements, no graphs. Just the chain that fills the room — click any unit in the schematic below to zoom in and inspect it."
   >
     <dl class="page-meta">
       <div>
@@ -38,66 +46,63 @@ const stages = stageLabels.map((label, index) => ({
   </PageHeader>
 
   <div class="page-body wrap">
-    <section class="page-section" aria-labelledby="chain-title">
+    <section class="page-section" aria-labelledby="rig-title">
       <div class="page-section__head">
         <div>
-          <span class="section__num">01 / Chain</span>
-          <h2 class="page-section__title" id="chain-title">The path.</h2>
+          <span class="section__num">01 / Room Schematic</span>
+          <h2 class="page-section__title" id="rig-title">The setup, interactive.</h2>
         </div>
         <p class="page-section__note">
-          Every component has one job. The room has the final say.
+          Every component has one job. Click any piece of gear to highlight its
+          connections and notes.
         </p>
       </div>
 
-      <ol class="signal panel" aria-label="Signal path overview">
-        {
-          stages.map((stage, index) => (
-            <li class="signal__step">
-              <span class="signal__n">{String(stage.n).padStart(2, "0")}</span>
-              <span class="signal__label">{stage.label}</span>
-              {index < stages.length - 1 && (
-                <span class="signal__arrow" aria-hidden="true">
-                  →
-                </span>
-              )}
-            </li>
-          ))
-        }
-      </ol>
+      <SignalRig />
     </section>
 
-    <div class="stages">
-      {
-        stages.map((stage) => (
-          <section class="stage" aria-labelledby={`stage-${stage.n}`}>
-            <div class="stage__head">
-              <span class="stage__n">{String(stage.n).padStart(2, "0")}</span>
-              <h2 class="stage__label" id={`stage-${stage.n}`}>
-                {stage.label}
-              </h2>
-              <span class="stage__count">
-                {stage.items.length} {stage.items.length === 1 ? "unit" : "units"}
-              </span>
-            </div>
+    <section class="page-section" aria-labelledby="stages-title">
+      <div class="page-section__head">
+        <div>
+          <span class="section__num">02 / Breakdown</span>
+          <h2 class="page-section__title" id="stages-title">Stage by stage.</h2>
+        </div>
+        <p class="page-section__note">
+          In the exact order the signal travels from disc to air.
+        </p>
+      </div>
 
-            <div class="stage__items">
-              {stage.items.map((item) => (
-                <article class="unit">
-                  <div class="unit__main">
-                    <h3 class="unit__model">{item.model}</h3>
-                    <p class="unit__kind">{item.kind}</p>
-                  </div>
-                  <p class="unit__note">{item.note}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))
-      }
-    </div>
+      <div class="stages">
+        {
+          stages.map((stage) => (
+            <section class="stage" aria-labelledby={`stage-${stage.n}`}>
+              <div class="stage__head">
+                <span class="stage__n">{String(stage.n).padStart(2, "0")}</span>
+                <h3 class="stage__label" id={`stage-${stage.n}`}>
+                  {stage.label}
+                </h3>
+                <span class="stage__bus">{stage.bus}</span>
+              </div>
+
+              <div class="stage__items">
+                {stage.items.map((item) => (
+                  <article class="unit panel">
+                    <div class="unit__main">
+                      <h4 class="unit__model">{item.model}</h4>
+                      <p class="unit__kind">{item.kind}</p>
+                    </div>
+                    <p class="unit__note">{item.note}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </section>
 
     <section class="closing" aria-labelledby="closing-title">
-      <span class="section__num">02 / Room</span>
+      <span class="section__num">03 / Room</span>
       <h2 class="closing__title" id="closing-title">The room is the last component.</h2>
       <p class="closing__body">
         The chain ends at the air, not at the speakers. Everything upstream can
@@ -110,48 +115,12 @@ const stages = stageLabels.map((label, index) => ({
 </Base>
 
 <style>
-  .signal {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 18px;
-    padding: 18px 20px;
-    border: 1px solid var(--line);
-    background: var(--ink-850);
-  }
-
-  .signal__step {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-
-  .signal__n {
-    font-family: var(--font-data);
-    font-size: var(--mono-xs);
-    letter-spacing: 0.08em;
-    color: var(--sodium-500);
-  }
-
-  .signal__label {
-    font-family: var(--font-data);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--bone-300);
-  }
-
-  .signal__arrow {
-    color: var(--bone-700);
-    margin-inline-start: 6px;
-  }
-
   .stages {
     border-top: 1px solid var(--line);
   }
 
   .stage {
-    padding: 26px 0;
+    padding: 24px 0;
     border-bottom: 1px solid var(--line);
   }
 
@@ -164,7 +133,7 @@ const stages = stageLabels.map((label, index) => ({
 
   .stage__n {
     font-family: var(--font-data);
-    font-size: 11px;
+    font-size: var(--mono-sm);
     letter-spacing: 0.1em;
     color: var(--sodium-500);
   }
@@ -180,37 +149,32 @@ const stages = stageLabels.map((label, index) => ({
     letter-spacing: -0.02em;
   }
 
-  .stage__count {
+  .stage__bus {
     font-family: var(--font-data);
     font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--bone-700);
+    color: var(--verdigris-500);
   }
 
   .stage__items {
-    margin-top: 18px;
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
     margin-inline-start: 58px;
-    border-top: 1px solid var(--line-faint);
   }
 
   .unit {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: 8px clamp(24px, 4vw, 56px);
-    align-items: baseline;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line-faint);
-  }
-
-  .unit:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
+    align-items: center;
+    padding: 16px 20px;
   }
 
   .unit__model {
     font-family: var(--font-ui);
-    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -226,7 +190,7 @@ const stages = stageLabels.map((label, index) => ({
   }
 
   .unit__note {
-    color: var(--bone-500);
+    color: var(--bone-300);
     font-size: var(--text-sm);
     line-height: 1.55;
   }
@@ -266,12 +230,12 @@ const stages = stageLabels.map((label, index) => ({
       grid-template-columns: 32px minmax(0, 1fr);
     }
 
-    .stage__count {
+    .stage__bus {
       grid-column: 2;
     }
 
     .stage__items {
-      margin-inline-start: 32px;
+      margin-inline-start: 0;
     }
 
     .unit {

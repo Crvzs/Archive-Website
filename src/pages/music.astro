@@ -49,64 +49,74 @@ const paragraphs = (latestReview.review ?? "")
   </PageHeader>
 
   <div class="page-body wrap">
-    <article class="feature" aria-labelledby="latest-title">
-      <div class="feature__cover-wrap">
+    <article class="feature paper" aria-labelledby="latest-title">
+      <div class="feature__slip-head">
+        <span class="feature__slip-label">
+          Listening slip // Observed {formatDate(latestReview.createdAt)}
+        </span>
         {
-          latestReview.cover ? (
-            <img
-              class="feature__cover"
-              src={latestReview.cover}
-              alt={`Cover of ${latestReview.album} by ${latestReview.artist}`}
-              width="500"
-              height="500"
-              decoding="async"
-            />
+          musicboardIsStale ? (
+            <span class="feature__slip-tag feature__slip-tag--warn">Snapshot may be stale</span>
           ) : (
-            <div class="feature__cover feature__cover--empty" aria-hidden="true" />
+            <span class="feature__slip-tag">Archival copy</span>
           )
         }
       </div>
 
-      <div class="feature__body">
-        <div class="feature__kicker">
-          <span class="eyebrow">Latest review / {formatDate(latestReview.createdAt)}</span>
-          {
-            musicboardIsStale ? (
-              <span class="tag tag--warn">Snapshot may be stale</span>
-            ) : (
-              <span class="tag">Observed</span>
-            )
-          }
+      <div class="feature__grid">
+        <div class="feature__sleeve">
+          <div class="feature__disc" aria-hidden="true">
+            <span class="feature__disc-ring"></span>
+            <span class="feature__disc-hole"></span>
+          </div>
+          <div class="feature__cover-wrap">
+            {
+              latestReview.cover ? (
+                <img
+                  class="feature__cover"
+                  src={latestReview.cover}
+                  alt={`Cover of ${latestReview.album} by ${latestReview.artist}`}
+                  width="500"
+                  height="500"
+                  decoding="async"
+                />
+              ) : (
+                <div class="feature__cover feature__cover--empty" aria-hidden="true" />
+              )
+            }
+          </div>
         </div>
 
-        <h2 class="feature__title" id="latest-title">
-          {latestReview.reviewTitle ?? latestReview.album}
-        </h2>
+        <div class="feature__body">
+          <h2 class="feature__title" id="latest-title">
+            {latestReview.reviewTitle ?? latestReview.album}
+          </h2>
 
-        <p class="feature__album">
-          <span>{latestReview.album}</span>
-          <span aria-hidden="true">—</span>
-          <span>{latestReview.artist}</span>
-          {latestReview.year && <span class="feature__year">{latestReview.year}</span>}
-        </p>
+          <p class="feature__album">
+            <span>{latestReview.album}</span>
+            <span aria-hidden="true">—</span>
+            <span>{latestReview.artist}</span>
+            {latestReview.year && <span class="feature__year">{latestReview.year}</span>}
+          </p>
 
-        <div class="feature__rating">
-          <RatingMeter rating={latestReview.rating} />
-          <span class="feature__score">{ratingLabel(latestReview.rating)}</span>
+          <div class="feature__rating">
+            <RatingMeter rating={latestReview.rating} />
+            <span class="feature__score">{ratingLabel(latestReview.rating)}</span>
+          </div>
+
+          <div class="review-prose">
+            {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+
+          <a
+            class="feature__link"
+            href={latestReview.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read this review on Musicboard <span aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        <div class="review-prose">
-          {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-
-        <a
-          class="feature__link"
-          href={latestReview.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Read this review on Musicboard <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </article>
 
@@ -127,7 +137,7 @@ const paragraphs = (latestReview.review ?? "")
           previousReviews.map((review) => {
             const excerpt = review.review?.split("\n")[0] ?? "";
             return (
-              <li class="record">
+              <li class="record panel">
                 <a
                   class="record__cover-link"
                   href={review.url}
@@ -216,39 +226,116 @@ const paragraphs = (latestReview.review ?? "")
 
 <style>
   .feature {
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--paper-300);
+    border-radius: var(--radius-1);
+  }
+
+  .feature__slip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 14px;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    border-bottom: 1px dashed rgb(26 27 23 / 0.25);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .feature__slip-label {
+    color: var(--sodium-700);
+  }
+
+  .feature__slip-tag {
+    padding: 2px 8px;
+    border: 1px solid rgb(26 27 23 / 0.3);
+    border-radius: 999px;
+    color: rgb(26 27 23 / 0.78);
+  }
+
+  .feature__slip-tag--warn {
+    border-color: var(--sodium-700);
+    color: var(--sodium-700);
+  }
+
+  .feature__grid {
     display: grid;
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 56px);
     align-items: start;
   }
 
-  .feature__cover-wrap {
+  .feature__sleeve {
     position: sticky;
     top: 28px;
-    max-width: 340px;
+    max-width: 360px;
+    padding-inline-end: 58px;
+  }
+
+  .feature__disc {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 204px;
+    height: 204px;
+    margin-top: -102px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      var(--sodium-500),
+      var(--web-lime),
+      var(--web-cyan),
+      var(--web-magenta),
+      var(--web-yellow),
+      var(--sodium-500)
+    );
+    box-shadow:
+      0 0 0 1px rgb(26 27 23 / 0.35),
+      inset 0 0 0 60px var(--ink-950);
+    animation: disc-spin 8.5s linear infinite;
+  }
+
+  .feature__disc-ring {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgb(233 227 211 / 0.25);
+  }
+
+  .feature__disc-hole {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--paper-100);
+    border: 1px solid rgb(26 27 23 / 0.35);
+  }
+
+  .feature__cover-wrap {
+    position: relative;
+    z-index: 2;
   }
 
   .feature__cover {
     width: 100%;
     height: auto;
-    border: 1px solid var(--line-strong);
+    border: 1px solid rgb(26 27 23 / 0.3);
     background: var(--ink-800);
-    box-shadow: 12px 12px 0 rgb(0 0 0 / 0.22);
+    box-shadow: 10px 10px 0 rgb(26 27 23 / 0.18);
   }
 
   .feature__cover--empty {
     aspect-ratio: 1;
   }
 
-  .feature__kicker {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-  }
-
   .feature__title {
-    margin-top: 14px;
     max-width: 22ch;
     font-family: var(--font-display);
     font-size: clamp(2rem, 3.6vw, 3.2rem);
@@ -258,6 +345,7 @@ const paragraphs = (latestReview.review ?? "")
       "opsz" 96;
     line-height: 1.02;
     letter-spacing: -0.03em;
+    color: var(--paper-ink);
   }
 
   .feature__album {
@@ -267,18 +355,18 @@ const paragraphs = (latestReview.review ?? "")
     gap: 8px;
     margin-top: 12px;
     font-family: var(--font-data);
-    font-size: 11px;
+    font-size: var(--mono-sm);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--bone-300);
+    color: rgb(26 27 23 / 0.78);
   }
 
   .feature__album > span:first-child {
-    color: var(--bone-100);
+    color: var(--paper-ink);
   }
 
   .feature__year {
-    color: var(--bone-700);
+    color: rgb(26 27 23 / 0.72);
   }
 
   .feature__rating {
@@ -286,21 +374,31 @@ const paragraphs = (latestReview.review ?? "")
     align-items: center;
     gap: 12px;
     margin-top: 18px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    border-bottom: 1px dashed rgb(26 27 23 / 0.22);
+  }
+
+  .feature__rating :global(.rating__seg) {
+    background: rgb(26 27 23 / 0.14);
+    border-color: rgb(26 27 23 / 0.28);
+  }
+
+  .feature__rating :global(.rating__seg.is-on) {
+    background: var(--sodium-700);
+    border-color: var(--sodium-700);
   }
 
   .feature__score {
     font-family: var(--font-data);
-    font-size: 11px;
+    font-size: var(--mono-sm);
     letter-spacing: 0.06em;
-    color: var(--sodium-500);
+    color: var(--sodium-700);
   }
 
   .review-prose {
     max-width: 68ch;
-    margin-top: 22px;
-    color: var(--bone-300);
+    margin-top: 20px;
+    color: rgb(26 27 23 / 0.88);
     font-size: var(--text-base);
     line-height: 1.7;
   }
@@ -316,12 +414,12 @@ const paragraphs = (latestReview.review ?? "")
     font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--bone-500);
-    text-decoration: none;
+    color: var(--paper-ink);
   }
 
   .record-list {
-    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 12px;
   }
 
   .record {
@@ -329,8 +427,15 @@ const paragraphs = (latestReview.review ?? "")
     grid-template-columns: 84px minmax(0, 1fr) auto;
     gap: 18px;
     align-items: start;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 16px 18px;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease);
+  }
+
+  .record:hover {
+    background: var(--ink-700);
+    border-color: var(--line-strong);
   }
 
   .record__cover {
@@ -428,7 +533,6 @@ const paragraphs = (latestReview.review ?? "")
     gap: clamp(16px, 3vw, 28px);
     max-width: 560px;
     padding: 20px;
-    background: var(--ink-950);
   }
 
   .rotation__disc {
@@ -506,20 +610,30 @@ const paragraphs = (latestReview.review ?? "")
   .rotation__artist {
     margin-top: 6px;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-500);
   }
 
-  @media (max-width: 820px) {
-    .feature {
+  @media (max-width: 860px) {
+    .feature__grid {
       grid-template-columns: 1fr;
     }
 
-    .feature__cover-wrap {
+    .feature__sleeve {
       position: static;
-      max-width: 260px;
+      max-width: 280px;
+      padding-inline-end: 44px;
+    }
+
+    .feature__disc {
+      width: 156px;
+      height: 156px;
+      margin-top: -78px;
+      box-shadow:
+        0 0 0 1px rgb(26 27 23 / 0.35),
+        inset 0 0 0 44px var(--ink-950);
     }
 
     .record {

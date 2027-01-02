@@ -1,6 +1,6 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { canon } from "../lib/data";
+import { canon, filmPoster } from "../lib/data";
 
 const accents = [
   "var(--sodium-500)",
@@ -14,41 +14,60 @@ const accents = [
   <div class="wrap">
     <SectionHeader num="02" kicker="Canon" title="Four films I return to.">
       <p slot="aside">
-        Make of that what you will. These are not a ranking, and they are not
-        recent activity. They are the ones that stayed.
+        Make of that what you will. Click any film to pull down its poster.
         <a href="/films/">Open the full film ledger →</a>
       </p>
     </SectionHeader>
 
     <div class="canon">
       {
-        canon.map((film, index) => (
-          <article class="canon__item panel" style={`--film-accent:${accents[index % accents.length]}`}>
-            <div class="canon__slate">
-              <span class="canon__index">35MM · {String(index + 1).padStart(2, "0")}</span>
-              <span class="canon__meta">{film.year}</span>
-            </div>
+        canon.map((film, index) => {
+          const poster = filmPoster(film.slug);
+          return (
+            <article class="canon__item panel" style={`--film-accent:${accents[index % accents.length]}`}>
+              <div class="canon__slate">
+                <span class="canon__index">35MM · {String(index + 1).padStart(2, "0")}</span>
+                <span class="canon__meta">{film.year}</span>
+              </div>
 
-            <div class="canon__frame" aria-hidden="true">
-              <span class="canon__bars" />
-              <span class="canon__code">REEL {String(index + 1).padStart(2, "0")}</span>
-            </div>
+              <details class="canon__drawer">
+                <summary class="canon__summary">
+                  <div class="canon__head">
+                    <h3 class="canon__title">{film.title}</h3>
+                    <span class="canon__toggle" aria-hidden="true">+</span>
+                  </div>
+                  <p class="canon__director">{film.director}</p>
+                  <p class="canon__note">{film.note}</p>
+                  <span class="canon__hint">Poster</span>
+                </summary>
 
-            <h3 class="canon__title">{film.title}</h3>
-            <p class="canon__director">{film.director}</p>
-            <p class="canon__note">{film.note}</p>
+                {poster && (
+                  <div class="canon__poster-wrap well">
+                    <img
+                      class="canon__poster"
+                      src={poster}
+                      alt={`Poster for ${film.title} (${film.year})`}
+                      width="360"
+                      height="540"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
+              </details>
 
-            <a
-              class="canon__link"
-              href={`https://letterboxd.com/film/${film.slug}/`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              On Letterboxd <span aria-hidden="true">↗</span>
-              <span class="sr-only">: {film.title}</span>
-            </a>
-          </article>
-        ))
+              <a
+                class="canon__link"
+                href={`https://letterboxd.com/film/${film.slug}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                On Letterboxd <span aria-hidden="true">↗</span>
+                <span class="sr-only">: {film.title}</span>
+              </a>
+            </article>
+          );
+        })
       }
     </div>
   </div>
@@ -59,13 +78,14 @@ const accents = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
+    align-items: start;
   }
 
   .canon__item {
     display: flex;
     flex-direction: column;
-    min-height: 340px;
-    padding: 0 0 22px;
+    min-height: 310px;
+    padding: 0 0 20px;
     border-top: 2px solid var(--film-accent);
     overflow: hidden;
     transition:
@@ -98,47 +118,72 @@ const accents = [
     color: var(--sodium-500);
   }
 
-  .canon__frame {
+  .canon__drawer {
+    flex: 1;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+  }
+
+  .canon__summary {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 18px 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .canon__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .canon__summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .canon__head {
+    display: flex;
+    align-items: start;
     justify-content: space-between;
     gap: 10px;
-    margin: 14px 18px 0;
-    padding: 7px 10px;
-    border: 1px solid var(--line-faint);
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--film-accent) 18%, transparent), transparent 65%),
-      var(--ink-900);
-  }
-
-  .canon__bars {
-    width: 28px;
-    height: 12px;
-    border-block: 2px solid var(--film-accent);
-    opacity: 0.7;
-  }
-
-  .canon__code {
-    font-family: var(--font-data);
-    font-size: var(--mono-xs);
-    letter-spacing: 0.12em;
-    color: var(--bone-700);
   }
 
   .canon__title {
-    margin: clamp(22px, 3vw, 36px) 18px 0;
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 2.2vw, 2.15rem);
+    font-size: clamp(1.55rem, 2.15vw, 2.05rem);
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
       "opsz" 72;
     line-height: 1.02;
     letter-spacing: -0.025em;
+    transition: color var(--dur-1) var(--ease);
+  }
+
+  .canon__summary:hover .canon__title {
+    color: var(--sodium-500);
+  }
+
+  .canon__toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line-strong);
+    background: var(--ink-950);
+    font-family: var(--font-data);
+    font-size: 14px;
+    color: var(--sodium-500);
+    transition: transform var(--dur-1) var(--ease);
+  }
+
+  .canon__drawer[open] .canon__toggle {
+    transform: rotate(45deg);
   }
 
   .canon__director {
-    margin: 10px 18px 0;
+    margin-top: 10px;
     font-family: var(--font-data);
     font-size: var(--mono-xs);
     letter-spacing: 0.08em;
@@ -147,16 +192,44 @@ const accents = [
   }
 
   .canon__note {
-    margin: 18px 18px 0;
+    margin-top: 16px;
     max-width: 26ch;
     color: var(--bone-300);
     font-size: var(--text-sm);
     line-height: 1.55;
   }
 
+  .canon__hint {
+    margin-top: 16px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .canon__drawer[open] .canon__hint {
+    color: var(--sodium-500);
+  }
+
+  .canon__poster-wrap {
+    margin: 4px 18px 14px;
+    padding: 6px;
+    overflow: hidden;
+  }
+
+  .canon__poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: 1px solid var(--line-faint);
+  }
+
   .canon__link {
     margin: auto 18px 0;
-    padding-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-faint);
     font-family: var(--font-data);
     font-size: var(--mono-xs);
     letter-spacing: 0.1em;

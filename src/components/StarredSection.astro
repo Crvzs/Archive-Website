@@ -18,6 +18,8 @@ const languageColor = (language: string | null) => {
       return "var(--bone-700)";
   }
 };
+const featuredStars = stars.slice(0, 6);
+const remainingStars = stars.slice(6);
 ---
 
 <section class="section" id="starred">
@@ -28,45 +30,86 @@ const languageColor = (language: string | null) => {
       title={`${countLabel(stars.length, "repository", "repositories")} I trust enough to keep.`}
     >
       <p slot="aside">
-        The reading list first: tools, references, and things that made the
-        work easier. The things I built are below.
+        Most recently starred first — tools and references that made the work
+        easier. The things I built are below.
         <a href="https://github.com/Crvzs" target="_blank" rel="noopener noreferrer">
           github.com/Crvzs ↗
         </a>
       </p>
     </SectionHeader>
 
-    <ol class="stars" aria-label="Starred repositories">
+    <ol class="stars-grid" aria-label="Recently starred repositories">
       {
-        stars.map((repo, index) => (
-          <li class="star">
+        featuredStars.map((repo, index) => (
+          <li class="star-card panel">
             <a
-              class="star__link"
+              class="star-card__link"
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span class="star__n">{String(index + 1).padStart(2, "0")}</span>
-              <span class="star__main">
-                <span class="star__name">{repo.name}</span>
-                <span class="star__desc">{repo.description}</span>
+              <span class="star-card__top">
+                <span class="star-card__n">{String(index + 1).padStart(2, "0")}</span>
+                <span class="star-card__count">{formatCompact(repo.stars)} ★</span>
               </span>
-              <span class="star__meta">
-                <span class="star__lang">
-                  <i
-                    class="star__dot"
-                    style={`--lang:${languageColor(repo.language)}`}
-                    aria-hidden="true"
-                  />
-                  {repo.language ?? "Docs"}
-                </span>
-                <span class="star__count">{formatCompact(repo.stars)} ★</span>
+              <span class="star-card__name">{repo.name}</span>
+              <span class="star-card__desc">{repo.description}</span>
+              <span class="star-card__lang">
+                <i
+                  class="star__dot"
+                  style={`--lang:${languageColor(repo.language)}`}
+                  aria-hidden="true"
+                />
+                {repo.language ?? "Docs"}
               </span>
             </a>
           </li>
         ))
       }
     </ol>
+
+    {
+      remainingStars.length > 0 && (
+        <details class="stars-more">
+          <summary class="stars-more__summary panel">
+            <span>
+              Show {remainingStars.length} more starred {remainingStars.length === 1 ? "repository" : "repositories"}
+            </span>
+            <span class="stars-more__icon" aria-hidden="true">+</span>
+          </summary>
+
+          <ol class="stars-grid stars-grid--more" aria-label="Earlier starred repositories">
+            {
+              remainingStars.map((repo, idx) => (
+                <li class="star-card panel">
+                  <a
+                    class="star-card__link"
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="star-card__top">
+                      <span class="star-card__n">{String(idx + featuredStars.length + 1).padStart(2, "0")}</span>
+                      <span class="star-card__count">{formatCompact(repo.stars)} ★</span>
+                    </span>
+                    <span class="star-card__name">{repo.name}</span>
+                    <span class="star-card__desc">{repo.description}</span>
+                    <span class="star-card__lang">
+                      <i
+                        class="star__dot"
+                        style={`--lang:${languageColor(repo.language)}`}
+                        aria-hidden="true"
+                      />
+                      {repo.language ?? "Docs"}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </details>
+      )
+    }
 
     <article class="lab panel" id="audio-music-converter">
       <div class="lab__stripe" aria-hidden="true"></div>
@@ -194,73 +237,94 @@ const languageColor = (language: string | null) => {
 </section>
 
 <style>
-  .stars {
-    border-top: 1px solid var(--line);
-  }
-
-  .star {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .star__link {
+  .stars-grid {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-    gap: 16px;
-    align-items: baseline;
-    padding: 14px 8px 14px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stars-grid--more {
+    margin-top: 12px;
+  }
+
+  .star-card {
+    transition:
+      background-color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease);
+  }
+
+  .star-card:hover {
+    background: var(--ink-700);
+    border-color: var(--line-strong);
+  }
+
+  .star-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px 16px;
     text-decoration: none;
-    transition: background-color var(--dur-1) var(--ease);
   }
 
-  .star__link:hover {
-    background: rgb(233 227 211 / 0.03);
+  .star-card__link:hover {
+    color: inherit;
+    text-decoration: none;
   }
 
-  .star__n {
+  .star-card__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
     font-family: var(--font-data);
     font-size: var(--mono-xs);
     letter-spacing: 0.08em;
+  }
+
+  .star-card__n {
     color: var(--bone-700);
   }
 
-  .star__main {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+  .star-card__count {
+    color: var(--sodium-500);
+    font-variant-numeric: tabular-nums;
   }
 
-  .star__name {
+  .star-card__name {
+    margin-top: 10px;
     font-family: var(--font-data);
     font-size: var(--mono-md);
-    letter-spacing: 0.02em;
     color: var(--bone-100);
     word-break: break-word;
+    transition: color var(--dur-1) var(--ease);
   }
 
-  .star__desc {
-    margin-top: 3px;
-    max-width: 78ch;
+  .star-card__link:hover .star-card__name {
+    color: var(--sodium-500);
+  }
+
+  .star-card__desc {
+    margin-top: 6px;
     color: var(--bone-500);
     font-size: var(--text-sm);
     line-height: 1.45;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
   }
 
-  .star__meta {
-    display: flex;
+  .star-card__lang {
+    margin-top: auto;
+    padding-top: 12px;
+    display: inline-flex;
     align-items: center;
-    gap: 18px;
+    gap: 6px;
     font-family: var(--font-data);
     font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-500);
-    white-space: nowrap;
-  }
-
-  .star__lang {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
   }
 
   .star__dot {
@@ -270,13 +334,46 @@ const languageColor = (language: string | null) => {
     background: var(--lang);
   }
 
-  .star__count {
-    color: var(--bone-300);
-    font-variant-numeric: tabular-nums;
+  .stars-more {
+    margin-top: 12px;
   }
 
-  .star__link:hover .star__name {
+  .stars-more__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-300);
+    transition:
+      border-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease);
+  }
+
+  .stars-more__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .stars-more__summary:hover,
+  .stars-more__summary:focus-visible {
+    border-color: var(--sodium-500);
     color: var(--sodium-500);
+  }
+
+  .stars-more__icon {
+    font-size: 14px;
+    color: var(--sodium-500);
+    transition: transform var(--dur-1) var(--ease);
+  }
+
+  .stars-more[open] .stars-more__icon {
+    transform: rotate(45deg);
   }
 
   .lab {
@@ -422,15 +519,15 @@ const languageColor = (language: string | null) => {
     color: var(--bone-700);
   }
 
-  @media (max-width: 720px) {
-    .star__link {
-      grid-template-columns: 28px minmax(0, 1fr);
+  @media (max-width: 960px) {
+    .stars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
 
-    .star__meta {
-      grid-column: 2;
-      justify-content: flex-start;
-      margin-top: 6px;
+  @media (max-width: 600px) {
+    .stars-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

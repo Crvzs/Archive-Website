@@ -61,92 +61,96 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
           transmissions.map((tx, index) => (
             <article
               id={`tx-${tx.slug}`}
-              class="tx"
+              class="tx panel"
               style={`--accent:${accents[index % accents.length]}`}
             >
-              {tx.warning && (
-                <p class="tx__warning" role="note">
-                  <span class="tx__warning-label">Warning</span>
-                  <span>{tx.warning}</span>
-                </p>
-              )}
+              <span class="perf tx__perf" aria-hidden="true" />
+              <div class="tx__inner">
+                {tx.warning && (
+                  <p class="tx__warning" role="note">
+                    <span class="tx__warning-label">Warning</span>
+                    <span>{tx.warning}</span>
+                  </p>
+                )}
 
-              <div class="tx__frame well">
-                {
-                  media[tx.slug] ? (
-                    <video
-                      class:list={[
-                        "tx__video",
-                        tx.panel === "9:16" && "tx__video--portrait",
-                      ]}
-                      controls
-                      preload="none"
-                      playsinline
-                      poster={media[tx.slug].poster}
-                      width={media[tx.slug].width}
-                      height={media[tx.slug].height}
-                      aria-label={`${tx.title} — web edit, ${formatDuration(tx.seconds)}${tx.warning ? ". Contains flashing images." : ""}`}
-                    >
-                      <source src={media[tx.slug].video} type="video/mp4" />
-                      <p>
-                        Your browser cannot play this video.{" "}
-                        <a href={media[tx.slug].video}>Download the MP4</a>.
-                      </p>
-                    </video>
-                  ) : (
-                    <div
-                      class:list={[
-                        "tx__panel",
-                        "terminal",
-                        "terminal--scan",
-                        tx.panel === "9:16" && "tx__panel--portrait",
-                      ]}
-                    >
-                      <span class="tx__code">TX-{String(index + 1).padStart(2, "0")}</span>
-                      <span class="tx__panel-title">{tx.title}</span>
-                      <span class="tx__panel-foot">Title card / not the film</span>
-                    </div>
-                  )
-                }
-              </div>
-
-              <div class="tx__body">
-                <div class="tx__top">
-                  <span class="tx__id">TX-{String(index + 1).padStart(2, "0")}</span>
-                  <span class="tx__panel-tag">{tx.panel}</span>
+                <div class="tx__frame well">
+                  {
+                    media[tx.slug] ? (
+                      <video
+                        class:list={[
+                          "tx__video",
+                          tx.panel === "9:16" && "tx__video--portrait",
+                        ]}
+                        controls
+                        preload="none"
+                        playsinline
+                        poster={media[tx.slug].poster}
+                        width={media[tx.slug].width}
+                        height={media[tx.slug].height}
+                        aria-label={`${tx.title} — web edit, ${formatDuration(tx.seconds)}${tx.warning ? ". Contains flashing images." : ""}`}
+                      >
+                        <source src={media[tx.slug].video} type="video/mp4" />
+                        <p>
+                          Your browser cannot play this video.{" "}
+                          <a href={media[tx.slug].video}>Download the MP4</a>.
+                        </p>
+                      </video>
+                    ) : (
+                      <div
+                        class:list={[
+                          "tx__panel",
+                          "terminal",
+                          "terminal--scan",
+                          tx.panel === "9:16" && "tx__panel--portrait",
+                        ]}
+                      >
+                        <span class="tx__code">TX-{String(index + 1).padStart(2, "0")}</span>
+                        <span class="tx__panel-title">{tx.title}</span>
+                        <span class="tx__panel-foot">Title card / not the film</span>
+                      </div>
+                    )
+                  }
                 </div>
 
-                <h3 class="tx__title">{tx.title}</h3>
-                <p class="tx__note">{tx.note}</p>
+                <div class="tx__body">
+                  <div class="tx__top">
+                    <span class="tx__id">TX-{String(index + 1).padStart(2, "0")}</span>
+                    <span class="tx__panel-tag">{tx.panel}</span>
+                  </div>
 
-                <dl class="tx__meta">
-                  <div>
-                    <dt>Runtime</dt>
-                    <dd>{formatDuration(tx.seconds)}</dd>
-                  </div>
-                  <div>
-                    <dt>Source</dt>
-                    <dd>{tx.width}×{tx.height}</dd>
-                  </div>
-                  <div>
-                    <dt>Rate</dt>
-                    <dd>{tx.fps} fps</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>{tx.year}</dd>
-                  </div>
-                </dl>
+                  <h3 class="tx__title">{tx.title}</h3>
+                  <p class="tx__note">{tx.note}</p>
 
-                <p class="tx__status">
-                  <span class="tx__dot" aria-hidden="true" />
-                  {
-                    media[tx.slug]
-                      ? `Web encode ready · ${(media[tx.slug].bytes / 1024 / 1024).toFixed(1)} MB`
-                      : "Web encode pending · no player yet"
-                  }
-                </p>
+                  <dl class="tx__meta">
+                    <div>
+                      <dt>Runtime</dt>
+                      <dd>{formatDuration(tx.seconds)}</dd>
+                    </div>
+                    <div>
+                      <dt>Source</dt>
+                      <dd>{tx.width}×{tx.height}</dd>
+                    </div>
+                    <div>
+                      <dt>Rate</dt>
+                      <dd>{tx.fps} fps</dd>
+                    </div>
+                    <div>
+                      <dt>Year</dt>
+                      <dd>{tx.year}</dd>
+                    </div>
+                  </dl>
+
+                  <p class="tx__status">
+                    <span class="tx__dot" aria-hidden="true" />
+                    {
+                      media[tx.slug]
+                        ? `Web encode ready · ${(media[tx.slug].bytes / 1024 / 1024).toFixed(1)} MB`
+                        : "Web encode pending · no player yet"
+                    }
+                  </p>
+                </div>
               </div>
+              <span class="perf tx__perf" aria-hidden="true" />
             </article>
           ))
         }
@@ -167,16 +171,20 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
 
 <style>
   .tx-list {
-    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 20px;
   }
 
   .tx {
+    overflow: hidden;
+    scroll-margin-top: 24px;
+  }
+
+  .tx__inner {
     display: grid;
     grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    padding: clamp(28px, 4vw, 44px) 0;
-    border-bottom: 1px solid var(--line);
-    scroll-margin-top: 24px;
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(20px, 3vw, 32px);
   }
 
   .tx__warning {
@@ -420,7 +428,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
   }
 
   @media (max-width: 820px) {
-    .tx {
+    .tx__inner {
       grid-template-columns: 1fr;
     }
 

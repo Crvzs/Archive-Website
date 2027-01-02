@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { games } from "../lib/data";
+import { games, gamePoster } from "../lib/data";
 
 const accents = [
   "var(--sodium-500)",
@@ -19,7 +19,7 @@ const accents = [
     index="04"
     kicker="Games"
     title="Four places I go to disappear."
-    lede="Not a backlog. A short list of worlds I actually finished and still think about. The rest of the shelf lives on Backloggd."
+    lede="Not a backlog. A short list of worlds I actually finished and still think about. Click any slot to pull down the cover art."
   >
     <dl class="page-meta">
       <div>
@@ -45,48 +45,60 @@ const accents = [
           <h2 class="page-section__title" id="saves-title">The save file.</h2>
         </div>
         <p class="page-section__note">
-          Four slots. Each one is a place the room could be swapped for, and
-          sometimes was.
+          Four slots. Click any game to reveal its cover art.
         </p>
       </div>
 
       <div class="games">
         {
-          games.map((game, index) => (
-            <article class="game panel" style={`--accent:${accents[index % accents.length]}`}>
-              <div class="game__top">
-                <span class="game__n">Save {String(index + 1).padStart(2, "0")}</span>
-                <span class="tag">Finished</span>
-              </div>
+          games.map((game, index) => {
+            const poster = gamePoster(game.slug);
+            return (
+              <article class="game panel" style={`--accent:${accents[index % accents.length]}`}>
+                <div class="game__slotbar">
+                  <span class="game__n">MEM-{String(index + 1).padStart(2, "0")}</span>
+                  <span class="game__year">{game.year}</span>
+                  <span class="tag">Finished</span>
+                </div>
 
-              <h3 class="game__title">
+                <details class="game__drawer">
+                  <summary class="game__summary">
+                    <div class="game__head">
+                      <h3 class="game__title">{game.title}</h3>
+                      <span class="game__toggle" aria-hidden="true">+</span>
+                    </div>
+                    <p class="game__studio">{game.studio}</p>
+                    <p class="game__note">{game.note}</p>
+                    <span class="game__hint">Cover</span>
+                  </summary>
+
+                  {poster && (
+                    <div class="game__poster-wrap well">
+                      <img
+                        class="game__poster"
+                        src={poster}
+                        alt={`Cover art for ${game.title}`}
+                        width="360"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
+                </details>
+
                 <a
-                  class="game__title-link"
+                  class="game__link"
                   href={game.backloggd}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {game.title}
-                  <span class="game__arrow" aria-hidden="true">↗</span>
-                  <span class="sr-only"> on Backloggd (opens in a new tab)</span>
+                  On Backloggd <span aria-hidden="true">↗</span>
+                  <span class="sr-only">: {game.title}</span>
                 </a>
-              </h3>
-              <p class="game__studio">
-                {game.studio} · {game.year}
-              </p>
-              <p class="game__note">{game.note}</p>
-
-              <a
-                class="game__link"
-                href={game.backloggd}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                On Backloggd <span aria-hidden="true">↗</span>
-                <span class="sr-only">: {game.title}</span>
-              </a>
-            </article>
-          ))
+              </article>
+            );
+          })
         }
       </div>
     </section>
@@ -116,31 +128,32 @@ const accents = [
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+    align-items: start;
   }
 
   .game {
     display: flex;
     flex-direction: column;
-    min-height: 280px;
-    padding: 24px 24px 20px;
-    background: var(--ink-800);
-    border: 1px solid var(--line);
     border-inline-start: 4px solid var(--accent);
+    overflow: hidden;
     transition:
-      background-color var(--dur-2) var(--ease),
-      border-color var(--dur-2) var(--ease);
+      background-color var(--dur-1) var(--ease),
+      border-color var(--dur-1) var(--ease);
   }
 
   .game:hover {
     background: var(--ink-700);
     border-color: var(--line-strong);
+    border-inline-start-color: var(--accent);
   }
 
-  .game__top {
+  .game__slotbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
+    padding: 11px 20px;
+    border-bottom: 1px solid var(--line-faint);
+    background: var(--ink-950);
   }
 
   .game__n {
@@ -148,14 +161,45 @@ const accents = [
     font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .game__year {
+    margin-inline-end: auto;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
     color: var(--bone-700);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .game__summary {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px 14px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .game__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .game__summary:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .game__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .game__title {
-    margin-top: clamp(26px, 3.4vw, 44px);
     max-width: 18ch;
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+    font-size: clamp(1.7rem, 2.5vw, 2.3rem);
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
@@ -164,30 +208,26 @@ const accents = [
     letter-spacing: -0.025em;
   }
 
-  .game__title-link {
-    color: inherit;
-    text-decoration: none;
-    text-underline-offset: 5px;
-    text-decoration-thickness: 1px;
+  .game__summary:hover .game__title {
+    color: var(--sodium-500);
   }
 
-  .game__title-link:hover,
-  .game__title-link:focus-visible {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-  }
-
-  .game__arrow {
-    margin-left: 0.3em;
+  .game__toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--line-strong);
+    background: var(--ink-950);
     font-family: var(--font-data);
-    font-size: 0.45em;
-    vertical-align: 0.45em;
-    color: var(--bone-700);
+    font-size: 14px;
+    color: var(--sodium-500);
+    transition: transform var(--dur-1) var(--ease);
   }
 
-  .game__title-link:hover .game__arrow,
-  .game__title-link:focus-visible .game__arrow {
-    color: var(--accent);
+  .game__drawer[open] .game__toggle {
+    transform: rotate(45deg);
   }
 
   .game__studio {
@@ -200,16 +240,43 @@ const accents = [
   }
 
   .game__note {
-    margin-top: 18px;
-    max-width: 38ch;
+    margin-top: 16px;
+    max-width: 40ch;
     color: var(--bone-300);
     font-size: var(--text-base);
     line-height: 1.55;
   }
 
+  .game__hint {
+    margin-top: 14px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+
+  .game__drawer[open] .game__hint {
+    color: var(--sodium-500);
+  }
+
+  .game__poster-wrap {
+    max-width: 250px;
+    margin: 4px 24px 16px;
+    padding: 6px;
+  }
+
+  .game__poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+
   .game__link {
-    margin-top: auto;
-    padding-top: 24px;
+    margin: auto 24px 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-faint);
     font-family: var(--font-data);
     font-size: var(--mono-xs);
     letter-spacing: 0.1em;
@@ -260,10 +327,6 @@ const accents = [
   @media (max-width: 700px) {
     .games {
       grid-template-columns: 1fr;
-    }
-
-    .game {
-      min-height: 0;
     }
   }
 </style>

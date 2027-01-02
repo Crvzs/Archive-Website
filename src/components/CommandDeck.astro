@@ -12,7 +12,7 @@ const items = buildSearchIndex();
 >
   <div class="deck__head">
     <h2 id="deck-title" class="deck__title">Observer OS / Quick Jump</h2>
-    <button class="deck__close" type="button" data-close-deck>Esc</button>
+    <button class="deck__close" type="button" data-close-deck aria-label="Close quick jump">Esc</button>
   </div>
 
   <div class="deck__search">
@@ -101,7 +101,8 @@ const items = buildSearchIndex();
   }
 
   .deck__close {
-    padding: 3px 8px;
+    min-height: 32px;
+    padding: 6px 10px;
     border: 1px solid var(--line-strong);
     background: var(--ink-800);
     font-family: var(--font-data);
@@ -361,6 +362,7 @@ const items = buildSearchIndex();
   };
 
   window.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.isComposing) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       if (deck?.open) {

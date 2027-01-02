@@ -25,6 +25,8 @@ const mediaPosterPath = z.string().regex(/^\/media\/[a-z0-9-]+\/poster\.webp$/);
 const mediaVideoPath = z
   .string()
   .regex(/^\/media\/[a-z0-9-]+\/[a-z0-9-]+-1080\.mp4$/);
+const filmPosterPath = z.string().regex(/^\/posters\/films\/[a-z0-9-]+\.webp$/);
+const gamePosterPath = z.string().regex(/^\/posters\/games\/[a-z0-9-]+\.webp$/);
 
 export const filmSchema = z.object({
   slug,
@@ -155,3 +157,8 @@ export const mediaEntrySchema = z.object({
 });
 
 export const mediaSchema = z.record(z.string(), mediaEntrySchema);
+
+export const postersSchema = z.object({
+  films: z.record(z.string(), filmPosterPath),
+  games: z.record(z.string(), gamePosterPath),
+});

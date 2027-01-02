@@ -1,0 +1,31 @@
+{
+  "films": {
+    "training-day": "/posters/films/training-day.webp",
+    "eyes-wide-shut": "/posters/films/eyes-wide-shut.webp",
+    "prisoners": "/posters/films/prisoners.webp",
+    "v-for-vendetta": "/posters/films/v-for-vendetta.webp",
+    "hundreds-of-beavers": "/posters/films/hundreds-of-beavers.webp",
+    "black-swan": "/posters/films/black-swan.webp",
+    "son-of-the-white-mare": "/posters/films/son-of-the-white-mare.webp",
+    "johnny-corncob": "/posters/films/johnny-corncob.webp",
+    "schindlers-list": "/posters/films/schindlers-list.webp",
+    "the-shawshank-redemption": "/posters/films/the-shawshank-redemption.webp",
+    "city-of-god": "/posters/films/city-of-god.webp",
+    "the-northman": "/posters/films/the-northman.webp",
+    "children-of-men": "/posters/films/children-of-men.webp",
+    "pans-labyrinth": "/posters/films/pans-labyrinth.webp",
+    "stalker": "/posters/films/stalker.webp",
+    "evil-bong-2": "/posters/films/evil-bong-2.webp",
+    "project-hail-mary": "/posters/films/project-hail-mary.webp",
+    "twelve-monkeys": "/posters/films/twelve-monkeys.webp",
+    "the-turin-horse": "/posters/films/the-turin-horse.webp",
+    "the-lighthouse": "/posters/films/the-lighthouse.webp",
+    "the-devils-advocate": "/posters/films/the-devils-advocate.webp"
+  },
+  "games": {
+    "red-dead-redemption-2": "/posters/games/red-dead-redemption-2.webp",
+    "doom-the-dark-ages": "/posters/games/doom-the-dark-ages.webp",
+    "hotline-miami": "/posters/games/hotline-miami.webp",
+    "cyberpunk-2077": "/posters/games/cyberpunk-2077.webp"
+  }
+}

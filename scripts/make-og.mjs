@@ -53,6 +53,8 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+const truncate = (s, max) => (s.length > max ? `${s.slice(0, max - 1)}…` : s);
+
 const rows = [
   ["CATALOG", String(total)],
   ["FILMS", String(counts.films)],
@@ -136,8 +138,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <circle cx="44" cy="517" r="3" fill="#E9E3D3"/>
   <circle cx="70" cy="496" r="3" fill="#6F8F7C"/>
   <text x="79" y="500" font-family="Consolas, 'Courier New', monospace" font-size="10" letter-spacing="1.6" fill="#6F8F7C">NOW PLAYING</text>
-  <text x="68" y="520" font-family="Georgia, serif" font-size="13" fill="#E9E3D3">${esc(now.listening.title.slice(0, 18))}</text>
-  <text x="68" y="537" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#948C7A">${esc(now.listening.artist.slice(0, 20))}</text>
+  <text x="68" y="520" font-family="Georgia, serif" font-size="13" fill="#E9E3D3">${esc(truncate(now.listening.title, 18))}</text>
+  <text x="68" y="537" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#948C7A">${esc(truncate(now.listening.artist, 20))}</text>
 
   <!-- Top meta line -->
   <text x="272" y="44" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="2" fill="#948C7A">OBSERVER OS / V2.0</text>

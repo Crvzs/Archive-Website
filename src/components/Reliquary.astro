@@ -67,7 +67,7 @@ const badgeSnippet = `<a href="https://crvzs.xyz"><img src="https://crvzs.xyz/te
       <div class="reliquary__linkback well">
         <div class="reliquary__linkback-head">
           <span>Link back / 88×31</span>
-          <button class="reliquary__action" type="button" data-copy-badge>
+          <button class="reliquary__action" type="button" data-copy-badge aria-live="polite">
             Copy HTML
           </button>
         </div>
@@ -534,13 +534,15 @@ const badgeSnippet = `<a href="https://crvzs.xyz"><img src="https://crvzs.xyz/te
 
   const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-badge]");
   const badgeCode = document.querySelector<HTMLElement>("[data-badge-code]");
+  let copyTimer = 0;
   copyBtn?.addEventListener("click", async () => {
     const value = badgeCode?.textContent?.trim();
     if (!value) return;
+    window.clearTimeout(copyTimer);
     try {
       await navigator.clipboard.writeText(value);
       copyBtn.textContent = "Copied";
-      setTimeout(() => {
+      copyTimer = window.setTimeout(() => {
         copyBtn.textContent = "Copy HTML";
       }, 2000);
     } catch {

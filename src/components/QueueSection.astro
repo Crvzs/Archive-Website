@@ -1,6 +1,6 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
-import { queue, queueLabel } from "../lib/data";
+import { queue, queueLabel, filmPoster } from "../lib/data";
 ---
 
 <section class="section" id="queue">
@@ -29,17 +29,35 @@ import { queue, queueLabel } from "../lib/data";
           tabindex="0"
         >
           <ol class="queue__track">
-            {queue.map((film, index) => (
-              <li class="queue__frame panel">
-                <span class="perf" aria-hidden="true" />
-                <a class="queue__link" href="/films/#queue">
-                  <span class="queue__n">FR-{String(index + 1).padStart(2, "0")}</span>
-                  <span class="queue__title">{film.title}</span>
-                  <span class="queue__year">{film.year}</span>
-                </a>
-                <span class="perf" aria-hidden="true" />
-              </li>
-            ))}
+            {queue.map((film, index) => {
+              const poster = filmPoster(film.title);
+              return (
+                <li class="queue__frame panel">
+                  <span class="perf" aria-hidden="true" />
+                  <a class="queue__link" href="/films/#queue">
+                    <span class="queue__top">
+                      <span class="queue__n">FR-{String(index + 1).padStart(2, "0")}</span>
+                      <span class="queue__year">{film.year}</span>
+                    </span>
+                    {poster && (
+                      <span class="queue__poster-wrap well">
+                        <img
+                          class="queue__poster"
+                          src={poster}
+                          alt={`Poster for ${film.title} (${film.year})`}
+                          width="360"
+                          height="540"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                    )}
+                    <span class="queue__title">{film.title}</span>
+                  </a>
+                  <span class="perf" aria-hidden="true" />
+                </li>
+              );
+            })}
           </ol>
         </div>
       ) : (
@@ -76,6 +94,7 @@ import { queue, queueLabel } from "../lib/data";
         linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
         linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
       animation: queue-fade-start linear both, queue-fade-end linear both;
+      animation-duration: auto;
       animation-timeline: scroll(self inline);
       animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
     }
@@ -101,7 +120,7 @@ import { queue, queueLabel } from "../lib/data";
   }
 
   .queue__frame {
-    flex: 0 0 216px;
+    flex: 0 0 198px;
     scroll-snap-align: start;
     overflow: hidden;
     transition:
@@ -117,15 +136,21 @@ import { queue, queueLabel } from "../lib/data";
   .queue__link {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: 152px;
-    padding: 14px 14px 16px;
+    gap: 10px;
+    padding: 10px 12px 14px;
     text-decoration: none;
   }
 
   .queue__link:hover {
     text-decoration: none;
     color: inherit;
+  }
+
+  .queue__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   .queue__n {
@@ -135,16 +160,28 @@ import { queue, queueLabel } from "../lib/data";
     color: var(--sodium-500);
   }
 
+  .queue__poster-wrap {
+    display: block;
+    padding: 4px;
+    overflow: hidden;
+  }
+
+  .queue__poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+
   .queue__title {
-    margin-block: 16px;
     font-family: var(--font-display);
-    font-size: 1.28rem;
+    font-size: 1.08rem;
     font-variation-settings:
       "SOFT" 100,
       "WONK" 1,
       "opsz" 48;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     transition: color var(--dur-1) var(--ease);
   }
 
@@ -176,7 +213,7 @@ import { queue, queueLabel } from "../lib/data";
 
   @media (max-width: 560px) {
     .queue__frame {
-      flex-basis: 184px;
+      flex-basis: 170px;
     }
   }
 </style>

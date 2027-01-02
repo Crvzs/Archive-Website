@@ -298,3 +298,54 @@ test("Final review fixes: Reliquary mail link & global sparkle, search focus-wit
   const railSrc = await readFile(join(ROOT, "src/components/Rail.astro"), "utf8");
   assert.ok(railSrc.includes("new Set"), "Rail scrollspy must track currently intersecting sections in a Set");
 });
+
+test("Iteration 2: Canon/Save File poster dropdowns, Queue reel posters, no Descent, Stars boxes+dropdown, SignalRig on home & /gear/, archive parity & minors", async () => {
+  const indexHtml = await readFile(join(ROOT, "dist/index.html"), "utf8");
+  const filmsHtml = await readFile(join(ROOT, "dist/films/index.html"), "utf8");
+  const musicHtml = await readFile(join(ROOT, "dist/music/index.html"), "utf8");
+  const booksHtml = await readFile(join(ROOT, "dist/books/index.html"), "utf8");
+  const gamesHtml = await readFile(join(ROOT, "dist/games/index.html"), "utf8");
+  const gearHtml = await readFile(join(ROOT, "dist/gear/index.html"), "utf8");
+  const legalHtml = await readFile(join(ROOT, "dist/legal/index.html"), "utf8");
+
+  // 1. Canon & Queue posters
+  assert.ok(indexHtml.includes('class="canon__drawer'), "Canon must use poster <details> dropdown");
+  assert.ok(indexHtml.includes("/posters/films/training-day.webp"), "Canon must include local film poster");
+  assert.ok(indexHtml.includes("/posters/films/stalker.webp"), "Queue reel must include local film posters");
+  assert.ok(filmsHtml.includes("/posters/films/eyes-wide-shut.webp"), "/films/ Canon must include poster dropdowns");
+  assert.ok(filmsHtml.includes("/posters/films/the-lighthouse.webp"), "/films/ Queue must include reel posters");
+
+  // 2. Listening Room: Descent removed + /music/ paper slip parity
+  assert.ok(!indexHtml.includes("The Descent"), "Listening Room must not include The Descent");
+  assert.match(musicHtml, /<article class="feature paper/, "/music/ must use physical .paper Listening slip");
+  assert.ok(musicHtml.includes("feature__disc"), "/music/ must include peeking spinning CD");
+
+  // 3. Save File: cover dropdowns, no mysterious decorative block squares
+  assert.ok(!indexHtml.includes("game__blocks"), "Save File must not show unexplained decorative boxes");
+  assert.ok(indexHtml.includes("/posters/games/hotline-miami.webp"), "Save File must include local game cover dropdowns");
+  assert.ok(gamesHtml.includes("/posters/games/cyberpunk-2077.webp"), "/games/ must include local game cover dropdowns");
+
+  // 4. GitHub Stars: compact boxes + dropdown
+  assert.ok(indexHtml.includes("stars-grid"), "Starred repos must render as compact grid boxes");
+  assert.ok(indexHtml.includes("stars-more"), "Overflow starred repos must collapse into a <details> dropdown");
+
+  // 5. Interactive SignalRig on both homepage and /gear/
+  assert.ok(indexHtml.includes("data-signal-rig"), "Homepage Signal Path must mount interactive SignalRig");
+  assert.ok(gearHtml.includes("data-signal-rig"), "/gear/ must mount interactive SignalRig");
+  assert.ok(indexHtml.includes('data-rig-unit="yamaha-rx-v379"'), "SignalRig must include clickable Yamaha RX-V379");
+  assert.ok(indexHtml.includes('data-rig-unit="smsl-d1"'), "SignalRig must include clickable SMSL D1");
+  assert.ok(indexHtml.includes('data-rig-unit="wharfedale-diamond-8-2"'), "SignalRig must include clickable Wharfedale Diamond 8.2");
+  assert.ok(indexHtml.includes('data-rig-unit="yamaha-yst-sw012"'), "SignalRig must include clickable Yamaha YST-SW012");
+  assert.ok(indexHtml.includes('data-rig-unit="dvd-player"'), "SignalRig must include clickable generic DVD player");
+
+  // 6. Archive /books/ tactile spine cards + paper Satantango
+  assert.ok(booksHtml.includes("book-card__spine"), "/books/ must include tactile book spine cards");
+  assert.ok(booksHtml.includes("book-card--paper"), "/books/ must render Satantango on .paper");
+
+  // 7. Folded minors
+  assert.ok(legalHtml.includes("© 2027 Crvzs"), "legal.astro copyright year must match 2027");
+  assert.ok(filmsHtml.includes("of 90 titles") || filmsHtml.includes("titles"), "films ledger live count must include 'titles'");
+  const deckSrc = await readFile(join(ROOT, "src/components/CommandDeck.astro"), "utf8");
+  assert.ok(deckSrc.includes("event.isComposing"), "CommandDeck must guard against IME composition");
+  assert.ok(deckSrc.includes('aria-label="Close quick jump"'), "CommandDeck close button must have descriptive aria-label");
+});

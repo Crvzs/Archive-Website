@@ -131,44 +131,6 @@ const isNew =
         ))
       }
     </ol>
-
-    <div class="descent">
-      <div>
-        <span class="eyebrow">The Descent</span>
-        <p class="descent__lede">
-          The reviews trace a line. Grunge opened the door; doom walked through
-          it.
-        </p>
-      </div>
-
-      <div class="descent__graph">
-        <ol class="descent__path" aria-label="Musical lineage">
-          <li class="descent__node panel">
-            <strong>Nirvana</strong>
-            <span>Bleach · Nevermind · In Utero</span>
-          </li>
-          <li class="descent__wire" aria-hidden="true"><span>→</span></li>
-          <li class="descent__node panel">
-            <strong>Black Sabbath</strong>
-            <span>Paranoid</span>
-          </li>
-          <li class="descent__wire" aria-hidden="true"><span>→</span></li>
-          <li class="descent__node panel">
-            <strong>Electric Wizard</strong>
-            <span>Dopethrone</span>
-          </li>
-        </ol>
-        <div class="descent__branch-wrap">
-          <span class="descent__elbow" aria-hidden="true">└─</span>
-          <p class="descent__branch">
-            Branch / <strong>Alice in Chains</strong> — Facelift, Dirt
-          </p>
-        </div>
-        <p class="descent__source mono">
-          Source: {musicboard.items.length} reviews · {musicboard.sourceUrl.replace("https://", "")}
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -353,7 +315,7 @@ const isNew =
   }
 
   .feature__year {
-    color: rgb(26 27 23 / 0.6);
+    color: rgb(26 27 23 / 0.72);
   }
 
   .feature__rating {
@@ -471,93 +433,6 @@ const isNew =
     color: var(--sodium-500);
   }
 
-  .descent {
-    display: grid;
-    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
-    gap: clamp(20px, 4vw, 48px);
-    margin-top: clamp(36px, 5vw, 60px);
-    padding-top: clamp(24px, 3vw, 36px);
-    border-top: 1px solid var(--line);
-  }
-
-  .descent__lede {
-    margin-top: 10px;
-    max-width: 26ch;
-    color: var(--bone-300);
-    font-size: var(--text-sm);
-    line-height: 1.55;
-  }
-
-  .descent__path {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 0;
-  }
-
-  .descent__node {
-    padding: 11px 15px;
-  }
-
-  .descent__node strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 400;
-    line-height: 1.1;
-  }
-
-  .descent__node span {
-    display: block;
-    margin-top: 4px;
-    font-family: var(--font-data);
-    font-size: var(--mono-xs);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--bone-500);
-  }
-
-  .descent__wire {
-    display: inline-flex;
-    align-items: center;
-    padding-inline: 10px;
-    font-family: var(--font-data);
-    font-size: var(--mono-sm);
-    color: var(--sodium-500);
-  }
-
-  .descent__branch-wrap {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-top: 14px;
-    padding-inline-start: 18px;
-  }
-
-  .descent__elbow {
-    font-family: var(--font-data);
-    color: var(--verdigris-500);
-  }
-
-  .descent__branch {
-    font-family: var(--font-data);
-    font-size: var(--mono-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--bone-500);
-  }
-
-  .descent__branch strong {
-    font-weight: 400;
-    color: var(--bone-100);
-  }
-
-  .descent__source {
-    margin-top: 10px;
-    color: var(--bone-700);
-    text-transform: uppercase;
-  }
-
   @media (max-width: 860px) {
     .feature__grid {
       grid-template-columns: 1fr;
@@ -578,10 +453,6 @@ const isNew =
     }
 
     .reviews {
-      grid-template-columns: 1fr;
-    }
-
-    .descent {
       grid-template-columns: 1fr;
     }
   }

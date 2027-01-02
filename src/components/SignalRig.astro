@@ -1,0 +1,706 @@
+---
+import { gear, now } from "../lib/data";
+
+const rigMeta: Record<
+  string,
+  {
+    id: string;
+    stageLabel: string;
+    bus: string;
+    spec: string;
+    viewBox: [number, number, number, number];
+  }
+> = {
+  "DVD player": {
+    id: "dvd-player",
+    stageLabel: "01 / Source",
+    bus: "Optical out → SMSL D1",
+    spec: "Generic slim disc transport · digital bitstream out",
+    viewBox: [220, 162, 370, 150],
+  },
+  "SMSL D1": {
+    id: "smsl-d1",
+    stageLabel: "02 / Conversion",
+    bus: "Optical in → Fixed RCA line out",
+    spec: "ROHM BD34352EKV · glossy acrylic front · capacitive input LEDs",
+    viewBox: [465, 164, 230, 130],
+  },
+  "Yamaha RX-V379": {
+    id: "yamaha-rx-v379",
+    stageLabel: "03 / Amplification",
+    bus: "RCA in → Speaker terminals + LFE pre-out",
+    spec: "5.1 AV receiver · central VFD · 4 SCENE presets · dual rotary dials",
+    viewBox: [228, 52, 355, 175],
+  },
+  "Wharfedale Diamond 8.2": {
+    id: "wharfedale-diamond-8-2",
+    stageLabel: "04 / Air",
+    bus: "Speaker wire ← Yamaha RX-V379",
+    spec: "2-way standmount · 6.5\" woven Kevlar woofer · 25mm silk dome tweeter",
+    viewBox: [58, 72, 210, 265],
+  },
+  "Yamaha YST-SW012": {
+    id: "yamaha-yst-sw012",
+    stageLabel: "04 / Air",
+    bus: "LFE sub out ← Yamaha RX-V379",
+    spec: "Front-firing 8\" driver · Advanced YST II · Linear Port enclosure",
+    viewBox: [695, 224, 185, 175],
+  },
+};
+
+const units = gear.map((item) => {
+  const meta = rigMeta[item.model] ?? {
+    id: item.model.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    stageLabel: `0${item.stage}`,
+    bus: "Signal chain",
+    spec: item.kind,
+    viewBox: [0, 0, 880, 410] as [number, number, number, number],
+  };
+  return { ...item, ...meta };
+});
+
+const vfdTrack =
+  now.listening.title.length > 18
+    ? `${now.listening.title.slice(0, 17)}…`
+    : now.listening.title;
+---
+
+<div class="rig" data-signal-rig>
+  <div class="rig__stage well">
+    <div class="rig__bar">
+      <span class="rig__bar-title">
+        <i class="rig__led" aria-hidden="true"></i>
+        ROOM SCHEMATIC // CLICK ANY COMPONENT TO INSPECT
+      </span>
+      <button
+        class="rig__reset"
+        type="button"
+        data-rig-reset
+        hidden
+      >
+        Full room view ↺
+      </button>
+    </div>
+
+    <div class="rig__canvas">
+      <svg
+        class="rig__svg"
+        viewBox="0 0 880 410"
+        role="img"
+        aria-label="Interactive HiFi signal path diagram: Wharfedale Diamond 8.2 speakers, Yamaha RX-V379 receiver, generic DVD player, SMSL D1 DAC, and Yamaha YST-SW012 subwoofer"
+        data-rig-svg
+      >
+        <defs>
+          <radialGradient id="rig-lamp" cx="50%" cy="10%" r="70%">
+            <stop offset="0%" stop-color="#E3A34B" stop-opacity="0.11" />
+            <stop offset="100%" stop-color="#050605" stop-opacity="0" />
+          </radialGradient>
+          <pattern id="rig-kevlar" width="6" height="6" patternUnits="userSpaceOnUse">
+            <rect width="6" height="6" fill="#B58932" />
+            <rect width="3" height="3" fill="#8C6520" />
+            <rect x="3" y="3" width="3" height="3" fill="#8C6520" />
+          </pattern>
+          <linearGradient id="rig-wood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9A754E" />
+            <stop offset="100%" stop-color="#6B4D30" />
+          </linearGradient>
+          <linearGradient id="rig-cabinet" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7A4F2A" />
+            <stop offset="100%" stop-color="#4A2E17" />
+          </linearGradient>
+          <linearGradient id="rig-chassis" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E231E" />
+            <stop offset="100%" stop-color="#0B0D0B" />
+          </linearGradient>
+        </defs>
+
+        <!-- Room backdrop & floor -->
+        <rect width="880" height="410" fill="#050605" />
+        <rect width="880" height="410" fill="url(#rig-lamp)" />
+        <line x1="28" y1="374" x2="852" y2="374" stroke="#E9E3D3" stroke-opacity="0.16" />
+
+        <!-- Signal-flow routing traces (behind hardware) -->
+        <g class="rig__wires" aria-hidden="true">
+          <!-- DVD -> DAC (Optical) -->
+          <path
+            d="M 516 234 L 556 234"
+            class="rig__wire"
+            data-wire="dvd-player smsl-d1"
+          />
+          <!-- DAC -> Receiver (RCA) -->
+          <path
+            d="M 592 222 L 592 140 L 520 140"
+            class="rig__wire"
+            data-wire="smsl-d1 yamaha-rx-v379"
+          />
+          <!-- Receiver -> Left Speaker -->
+          <path
+            d="M 286 146 L 240 146 L 240 184 L 206 184"
+            class="rig__wire"
+            data-wire="yamaha-rx-v379 wharfedale-diamond-8-2"
+          />
+          <!-- Receiver -> Right Speaker -->
+          <path
+            d="M 520 124 L 642 124 L 642 184 L 674 184"
+            class="rig__wire"
+            data-wire="yamaha-rx-v379 wharfedale-diamond-8-2"
+          />
+          <!-- Receiver -> Subwoofer (LFE) -->
+          <path
+            d="M 520 156 L 656 156 L 656 324 L 774 324"
+            class="rig__wire"
+            data-wire="yamaha-rx-v379 yamaha-yst-sw012"
+          />
+        </g>
+
+        <!-- Console stand + raised riser shelf (matching signal_path.png) -->
+        <g class="rig__furniture" aria-hidden="true">
+          <!-- Main console body -->
+          <rect x="248" y="250" width="384" height="124" rx="2" fill="url(#rig-wood)" stroke="#2A2016" stroke-width="1.5" />
+          <line x1="250" y1="252" x2="630" y2="252" stroke="#E9E3D3" stroke-opacity="0.2" />
+          <line x1="440" y1="256" x2="440" y2="370" stroke="#2A2016" stroke-opacity="0.45" />
+          <!-- Riser pillars -->
+          <rect x="272" y="196" width="14" height="54" fill="#3C423E" stroke="#151915" />
+          <rect x="526" y="196" width="14" height="54" fill="#3C423E" stroke="#151915" />
+          <!-- Riser top shelf -->
+          <rect x="248" y="182" width="384" height="14" rx="1" fill="url(#rig-wood)" stroke="#2A2016" stroke-width="1.5" />
+          <line x1="250" y1="183.5" x2="630" y2="183.5" stroke="#E9E3D3" stroke-opacity="0.25" />
+        </g>
+
+        <!-- 01: Generic DVD Player (under riser, left/center) -->
+        <g
+          class="rig__unit"
+          data-rig-unit="dvd-player"
+          role="button"
+          tabindex="0"
+          aria-label="Inspect DVD player (Stage 01, Source)"
+        >
+          <rect x="296" y="218" width="220" height="32" rx="2" fill="url(#rig-chassis)" stroke="#444C44" stroke-width="1.2" />
+          <!-- Disc tray -->
+          <rect x="310" y="225" width="102" height="11" rx="1" fill="#080A08" stroke="#2A302A" />
+          <line x1="316" y1="230.5" x2="406" y2="230.5" stroke="#E9E3D3" stroke-opacity="0.2" />
+          <!-- Tiny track display -->
+          <rect x="422" y="225" width="46" height="11" rx="1" fill="#050605" stroke="#2A302A" />
+          <text x="445" y="233" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#E3A34B">01 00:00</text>
+          <!-- Power LED + transport buttons -->
+          <circle cx="303" cy="231" r="2" fill="#6F8F7C" />
+          <rect x="476" y="228" width="6" height="5" fill="#323832" />
+          <rect x="485" y="228" width="6" height="5" fill="#323832" />
+          <rect x="494" y="228" width="6" height="5" fill="#323832" />
+          <rect x="503" y="228" width="6" height="5" fill="#323832" />
+          <text x="361" y="245" text-anchor="middle" font-family="monospace" font-size="6.5" fill="#948C7A" letter-spacing="1.2">DVD TRANSPORT</text>
+          <rect class="rig__focus" x="292" y="214" width="228" height="40" rx="3" fill="none" />
+        </g>
+
+        <!-- 02: SMSL D1 DAC (under riser, right of pillar — exact spot from signal_path.png) -->
+        <g
+          class="rig__unit"
+          data-rig-unit="smsl-d1"
+          role="button"
+          tabindex="0"
+          aria-label="Inspect SMSL D1 DAC (Stage 02, Conversion)"
+        >
+          <rect x="556" y="222" width="68" height="28" rx="2" fill="#0B0D0B" stroke="#444C44" stroke-width="1.2" />
+          <!-- Glossy acrylic front plate -->
+          <rect x="559" y="225" width="62" height="22" rx="1" fill="#050605" stroke="#222722" />
+          <polygon points="559,225 582,225 568,247 559,247" fill="#E9E3D3" fill-opacity="0.06" />
+          <!-- Centered SMSL mark -->
+          <text x="590" y="236" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="600" fill="#C9C1AE" letter-spacing="1.4">SMSL</text>
+          <!-- 3 capacitive input LEDs (USB / OPT active / COAX) -->
+          <circle cx="576" cy="242" r="1.5" fill="#2A302A" />
+          <circle cx="590" cy="242" r="1.8" fill="#E3A34B" />
+          <circle cx="604" cy="242" r="1.5" fill="#2A302A" />
+          <rect class="rig__focus" x="552" y="218" width="76" height="36" rx="3" fill="none" />
+        </g>
+
+        <!-- 03: Yamaha RX-V379 AV Receiver (on top of riser shelf) -->
+        <g
+          class="rig__unit"
+          data-rig-unit="yamaha-rx-v379"
+          role="button"
+          tabindex="0"
+          aria-label="Inspect Yamaha RX-V379 AV Receiver (Stage 03, Amplification)"
+        >
+          <!-- Feet -->
+          <rect x="296" y="178" width="20" height="4" fill="#0B0D0B" />
+          <rect x="490" y="178" width="20" height="4" fill="#0B0D0B" />
+          <!-- Chassis -->
+          <rect x="286" y="92" width="234" height="86" rx="2" fill="url(#rig-chassis)" stroke="#444C44" stroke-width="1.3" />
+          <line x1="288" y1="94" x2="518" y2="94" stroke="#E9E3D3" stroke-opacity="0.14" />
+          <!-- Left: Power + YPAO mic jack -->
+          <circle cx="300" cy="108" r="4" fill="#151915" stroke="#5B635B" />
+          <circle cx="300" cy="108" r="1.4" fill="#6F8F7C" />
+          <circle cx="300" cy="126" r="2.5" fill="#050605" stroke="#3C423E" />
+          <text x="300" y="168" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#8A8270">PHONES</text>
+          <circle cx="300" cy="158" r="3" fill="#050605" stroke="#5B635B" />
+          <!-- Central FL / VFD display -->
+          <rect x="320" y="103" width="142" height="36" rx="2" fill="#040707" stroke="#2F3733" />
+          <text x="328" y="116" font-family="monospace" font-size="6.5" fill="#6F8F7C" letter-spacing="1.2">NOW PLAYING · DIRECT</text>
+          <text x="328" y="131" font-family="monospace" font-size="9.5" fill="#57E8E8" letter-spacing="0.6">{vfdTrack.toUpperCase()}</text>
+          <!-- 4 SCENE buttons below display -->
+          <rect x="324" y="146" width="24" height="7" rx="1" fill="#1C211C" stroke="#384038" />
+          <rect x="354" y="146" width="24" height="7" rx="1" fill="#1C211C" stroke="#384038" />
+          <rect x="384" y="146" width="24" height="7" rx="1" fill="#1C211C" stroke="#384038" />
+          <rect x="414" y="146" width="24" height="7" rx="1" fill="#1C211C" stroke="#384038" />
+          <text x="382" y="167" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#C9C1AE" letter-spacing="2.4">YAMAHA</text>
+          <text x="382" y="174" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#8A8270" letter-spacing="1">RX-V379</text>
+          <!-- Right rotary dials: INPUT + large VOLUME -->
+          <circle cx="486" cy="116" r="10" fill="#181C18" stroke="#5B635B" stroke-width="1.2" />
+          <line x1="486" y1="108" x2="486" y2="112" stroke="#E9E3D3" stroke-width="1.2" />
+          <circle cx="492" cy="150" r="17" fill="#1A1F1A" stroke="#6E766E" stroke-width="1.5" />
+          <circle cx="492" cy="150" r="12" fill="#121612" stroke="#2F362F" />
+          <line x1="492" y1="136" x2="492" y2="142" stroke="#E3A34B" stroke-width="1.8" />
+          <rect class="rig__focus" x="282" y="88" width="242" height="94" rx="3" fill="none" />
+        </g>
+
+        <!-- 04A: Wharfedale Diamond 8.2 Bookshelf Speakers (Left & Right on stands) -->
+        <g
+          class="rig__unit"
+          data-rig-unit="wharfedale-diamond-8-2"
+          role="button"
+          tabindex="0"
+          aria-label="Inspect Wharfedale Diamond 8.2 bookshelf speakers (Stage 04, Air)"
+        >
+          <!-- Left Stand + Speaker -->
+          <rect x="148" y="254" width="20" height="114" fill="#121512" stroke="#2A302A" />
+          <rect x="124" y="368" width="68" height="6" rx="1" fill="#191D19" stroke="#363D36" />
+          <rect x="110" y="108" width="96" height="146" rx="3" fill="url(#rig-cabinet)" stroke="#2F1E10" stroke-width="1.5" />
+          <!-- Molded baffle -->
+          <rect x="118" y="116" width="80" height="130" rx="2" fill="#1E221F" stroke="#3B423C" />
+          <!-- 25mm silk dome tweeter -->
+          <circle cx="158" cy="140" r="14" fill="#101310" stroke="#4D544E" />
+          <circle cx="158" cy="140" r="7" fill="#2A302A" stroke="#7C8B92" stroke-opacity="0.6" />
+          <!-- 6.5" woven Kevlar woofer + bullet phase plug -->
+          <circle cx="158" cy="196" r="32" fill="#0B0D0B" stroke="#4D544E" stroke-width="2" />
+          <circle cx="158" cy="196" r="26" fill="url(#rig-kevlar)" stroke="#2A2016" stroke-width="1.5" />
+          <circle cx="158" cy="196" r="7" fill="#181C18" stroke="#E9E3D3" stroke-opacity="0.35" />
+          <rect x="144" y="234" width="28" height="4" rx="2" fill="#050605" />
+
+          <!-- Right Stand + Speaker -->
+          <rect x="702" y="254" width="20" height="114" fill="#121512" stroke="#2A302A" />
+          <rect x="678" y="368" width="68" height="6" rx="1" fill="#191D19" stroke="#363D36" />
+          <rect x="664" y="108" width="96" height="146" rx="3" fill="url(#rig-cabinet)" stroke="#2F1E10" stroke-width="1.5" />
+          <rect x="672" y="116" width="80" height="130" rx="2" fill="#1E221F" stroke="#3B423C" />
+          <circle cx="712" cy="140" r="14" fill="#101310" stroke="#4D544E" />
+          <circle cx="712" cy="140" r="7" fill="#2A302A" stroke="#7C8B92" stroke-opacity="0.6" />
+          <circle cx="712" cy="196" r="32" fill="#0B0D0B" stroke="#4D544E" stroke-width="2" />
+          <circle cx="712" cy="196" r="26" fill="url(#rig-kevlar)" stroke="#2A2016" stroke-width="1.5" />
+          <circle cx="712" cy="196" r="7" fill="#181C18" stroke="#E9E3D3" stroke-opacity="0.35" />
+          <rect x="698" y="234" width="28" height="4" rx="2" fill="#050605" />
+
+          <rect class="rig__focus" x="106" y="104" width="104" height="154" rx="4" fill="none" />
+          <rect class="rig__focus" x="660" y="104" width="104" height="154" rx="4" fill="none" />
+        </g>
+
+        <!-- 04B: Yamaha YST-SW012 Subwoofer (floor, far right beside stand) -->
+        <g
+          class="rig__unit"
+          data-rig-unit="yamaha-yst-sw012"
+          role="button"
+          tabindex="0"
+          aria-label="Inspect Yamaha YST-SW012 subwoofer (Stage 04, Air)"
+        >
+          <rect x="774" y="274" width="82" height="100" rx="2" fill="url(#rig-chassis)" stroke="#3D443D" stroke-width="1.3" />
+          <!-- Front-firing 8" driver cone -->
+          <circle cx="815" cy="316" r="25" fill="#080A08" stroke="#444C44" stroke-width="1.5" />
+          <circle cx="815" cy="316" r="19" fill="#141814" stroke="#2C322C" />
+          <circle cx="815" cy="316" r="7" fill="#0A0C0A" stroke="#5B635B" stroke-opacity="0.4" />
+          <!-- Linear Port slot -->
+          <rect x="788" y="352" width="54" height="10" rx="3" fill="#040504" stroke="#303630" />
+          <text x="815" y="286" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="#948C7A" letter-spacing="1.6">YAMAHA</text>
+          <rect class="rig__focus" x="770" y="270" width="90" height="108" rx="3" fill="none" />
+        </g>
+
+        <!-- Clean floor captions -->
+        <g class="rig__labels" aria-hidden="true" font-family="monospace" font-size="9.5" fill="#8A8270" letter-spacing="1.2">
+          <text x="158" y="394" text-anchor="middle">DIAMOND 8.2 (L)</text>
+          <text x="440" y="394" text-anchor="middle">RX-V379 · DVD · SMSL D1</text>
+          <text x="712" y="394" text-anchor="middle">DIAMOND 8.2 (R)</text>
+          <text x="815" y="394" text-anchor="middle">YST-SW012</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="rig__selectors" role="group" aria-label="Select HiFi component">
+      {
+        units.map((unit) => (
+          <button
+            class="rig__pill"
+            type="button"
+            data-rig-select={unit.id}
+            data-viewbox={unit.viewBox.join(" ")}
+            aria-pressed="false"
+          >
+            <span class="rig__pill-stage">{String(unit.stage).padStart(2, "0")}</span>
+            <span>{unit.model}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="rig__inspector panel" aria-live="polite" data-rig-inspector>
+    <div class="rig__inspector-empty" data-rig-default>
+      <p class="rig__inspector-kicker">Signal chain / Standby</p>
+      <p class="rig__inspector-title">Select a component in the room</p>
+      <p class="rig__inspector-body">
+        Click the DVD transport, SMSL D1 DAC, Yamaha RX-V379 receiver,
+        Wharfedale Diamond 8.2 speakers, or the YST-SW012 subwoofer to zoom in
+        and inspect its role in the chain.
+      </p>
+    </div>
+
+    {
+      units.map((unit) => (
+        <div class="rig__card" data-rig-detail={unit.id} hidden>
+          <div class="rig__card-head">
+            <span class="rig__inspector-kicker">{unit.stageLabel}</span>
+            <span class="rig__card-bus">{unit.bus}</span>
+          </div>
+          <h3 class="rig__card-model">{unit.model}</h3>
+          <p class="rig__card-kind">{unit.kind}</p>
+          <p class="rig__card-note">{unit.note}</p>
+          <p class="rig__card-spec">{unit.spec}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .rig {
+    display: grid;
+    gap: 16px;
+  }
+
+  .rig__stage {
+    overflow: hidden;
+  }
+
+  .rig__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--ink-850);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .rig__bar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rig__led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--verdigris-500);
+  }
+
+  .rig__reset {
+    padding: 4px 9px;
+    border: 1px solid var(--sodium-500);
+    background: rgb(227 163 75 / 0.1);
+    color: var(--sodium-500);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease);
+  }
+
+  .rig__reset:hover,
+  .rig__reset:focus-visible {
+    background: var(--sodium-500);
+    color: var(--ink-950);
+  }
+
+  .rig__canvas {
+    position: relative;
+    background: var(--ink-950);
+  }
+
+  .rig__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 430px;
+  }
+
+  .rig__wire {
+    fill: none;
+    stroke: var(--verdigris-500);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 4;
+    stroke-opacity: 0.35;
+    transition: stroke var(--dur-1) var(--ease), stroke-opacity var(--dur-1) var(--ease);
+  }
+
+  .rig__wire.is-active {
+    stroke: var(--sodium-500);
+    stroke-opacity: 0.95;
+    stroke-width: 2;
+  }
+
+  .rig__unit {
+    cursor: pointer;
+    transition: opacity var(--dur-1) var(--ease);
+  }
+
+  .rig__focus {
+    stroke: transparent;
+    stroke-width: 2;
+    stroke-dasharray: 6 3;
+    transition: stroke var(--dur-1) var(--ease);
+  }
+
+  .rig__unit:hover .rig__focus,
+  .rig__unit:focus-visible .rig__focus,
+  .rig__unit.is-selected .rig__focus {
+    stroke: var(--sodium-500);
+  }
+
+  .rig__unit:focus-visible {
+    outline: none;
+  }
+
+  .rig__svg.has-selection .rig__unit:not(.is-selected),
+  .rig__svg.has-selection .rig__furniture,
+  .rig__svg.has-selection .rig__labels {
+    opacity: 0.3;
+  }
+
+  .rig__selectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--ink-900);
+  }
+
+  .rig__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    background: var(--ink-800);
+    box-shadow: var(--bevel-panel);
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-300);
+    transition:
+      border-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease),
+      background-color var(--dur-1) var(--ease);
+  }
+
+  .rig__pill:hover,
+  .rig__pill:focus-visible {
+    border-color: var(--sodium-500);
+    color: var(--bone-100);
+  }
+
+  .rig__pill[aria-pressed="true"] {
+    border-color: var(--sodium-500);
+    background: rgb(227 163 75 / 0.12);
+    color: var(--sodium-500);
+  }
+
+  .rig__pill-stage {
+    color: var(--sodium-500);
+  }
+
+  .rig__inspector {
+    padding: 20px 22px;
+  }
+
+  .rig__inspector-kicker {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .rig__inspector-title {
+    margin-top: 8px;
+    font-family: var(--font-ui);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--bone-100);
+  }
+
+  .rig__inspector-body {
+    margin-top: 6px;
+    max-width: 68ch;
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .rig__card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .rig__card-bus {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verdigris-500);
+  }
+
+  .rig__card-model {
+    margin-top: 14px;
+    font-family: var(--font-ui);
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    font-weight: 500;
+    color: var(--bone-100);
+  }
+
+  .rig__card-kind {
+    margin-top: 4px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .rig__card-note {
+    margin-top: 12px;
+    max-width: 62ch;
+    color: var(--bone-100);
+    font-size: var(--text-base);
+    line-height: 1.55;
+  }
+
+  .rig__card-spec {
+    margin-top: 10px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--bone-700);
+  }
+</style>
+
+<script>
+  const FULL_BOX = [0, 0, 880, 410];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>("[data-signal-rig]").forEach((rig) => {
+    const svg = rig.querySelector<SVGSVGElement>("[data-rig-svg]");
+    const resetBtn = rig.querySelector<HTMLButtonElement>("[data-rig-reset]");
+    const defaultPane = rig.querySelector<HTMLElement>("[data-rig-default]");
+    const units = Array.from(rig.querySelectorAll<SVGGElement>("[data-rig-unit]"));
+    const pills = Array.from(rig.querySelectorAll<HTMLButtonElement>("[data-rig-select]"));
+    const details = Array.from(rig.querySelectorAll<HTMLElement>("[data-rig-detail]"));
+    const wires = Array.from(rig.querySelectorAll<SVGPathElement>("[data-wire]"));
+
+    let currentBox = [...FULL_BOX];
+    let selectedId: string | null = null;
+    let rafId = 0;
+
+    const animateViewBox = (target: number[]) => {
+      cancelAnimationFrame(rafId);
+      if (!svg) return;
+      if (reducedMotion.matches) {
+        currentBox = [...target];
+        svg.setAttribute("viewBox", currentBox.join(" "));
+        return;
+      }
+      const start = [...currentBox];
+      const t0 = performance.now();
+      const duration = 260;
+
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        currentBox = start.map((v, i) => v + (target[i] - v) * ease);
+        svg.setAttribute("viewBox", currentBox.map((n) => n.toFixed(1)).join(" "));
+        if (p < 1) {
+          rafId = requestAnimationFrame(step);
+        }
+      };
+      rafId = requestAnimationFrame(step);
+    };
+
+    const selectUnit = (id: string | null) => {
+      const next = id && id === selectedId ? null : id;
+      selectedId = next;
+
+      svg?.classList.toggle("has-selection", next !== null);
+      if (resetBtn) resetBtn.hidden = next === null;
+      if (defaultPane) defaultPane.hidden = next !== null;
+
+      units.forEach((u) => {
+        u.classList.toggle("is-selected", u.dataset.rigUnit === next);
+      });
+
+      pills.forEach((pill) => {
+        pill.setAttribute("aria-pressed", String(pill.dataset.rigSelect === next));
+      });
+
+      details.forEach((detail) => {
+        detail.hidden = detail.dataset.rigDetail !== next;
+      });
+
+      wires.forEach((wire) => {
+        const list = (wire.dataset.wire ?? "").split(" ");
+        wire.classList.toggle("is-active", next !== null && list.includes(next));
+      });
+
+      if (!next) {
+        animateViewBox(FULL_BOX);
+        return;
+      }
+
+      const pill = pills.find((p) => p.dataset.rigSelect === next);
+      const target = pill?.dataset.viewbox?.split(" ").map(Number);
+      if (target && target.length === 4 && target.every((n) => !Number.isNaN(n))) {
+        animateViewBox(target);
+      }
+    };
+
+    units.forEach((unit) => {
+      const id = unit.dataset.rigUnit ?? null;
+      unit.addEventListener("click", () => selectUnit(id));
+      unit.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectUnit(id);
+        } else if (event.key === "Escape") {
+          selectUnit(null);
+        }
+      });
+    });
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => selectUnit(pill.dataset.rigSelect ?? null));
+    });
+
+    resetBtn?.addEventListener("click", () => selectUnit(null));
+  });
+</script>
