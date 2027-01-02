@@ -15,6 +15,7 @@ import WebToy from "../components/WebToy.astro";
 
       <div class="lost__toys">
         <WebToy name="toy-construction" alt="Under construction badge" width={88} height={31} />
+        <WebToy name="toy-skeleton" alt="Bobbing early-web pixel skeleton" width={48} height={64} />
         <WebToy name="toy-globe" alt="Spinning wireframe globe" width={64} height={64} />
         <WebToy name="toy-800" alt="Best viewed at 800 by 600 badge" width={88} height={31} />
       </div>
@@ -66,7 +67,7 @@ import WebToy from "../components/WebToy.astro";
   .lost__note {
     margin-top: 18px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-700);

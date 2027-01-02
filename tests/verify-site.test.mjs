@@ -219,3 +219,56 @@ test("Task 6: Signal Path Archivo rack, Transmission poster monitors, Reliquary 
     assert.doesNotMatch(src, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
   }
 });
+
+test("Task 7: all 11 built pages obey single-h1, zero storage, zero inline onclick, and zero 8px/9px mono", async () => {
+  const pages = [
+    "dist/index.html",
+    "dist/films/index.html",
+    "dist/music/index.html",
+    "dist/books/index.html",
+    "dist/games/index.html",
+    "dist/transmissions/index.html",
+    "dist/gear/index.html",
+    "dist/about/index.html",
+    "dist/colophon/index.html",
+    "dist/legal/index.html",
+    "dist/404.html",
+  ];
+
+  for (const page of pages) {
+    const html = await readFile(join(ROOT, page), "utf8");
+    const h1Matches = html.match(/<h1\b/g) ?? [];
+    assert.equal(h1Matches.length, 1, `${page} must have exactly one <h1>, found ${h1Matches.length}`);
+    assert.doesNotMatch(html, /\b(localStorage|sessionStorage)\b/, `${page} must not use client storage`);
+    assert.doesNotMatch(html, /\bonclick=/i, `${page} must not use inline onclick (CSP)`);
+  }
+
+  const srcFiles = await walk(join(ROOT, "src"));
+  for (const file of srcFiles) {
+    if (!file.endsWith(".astro") && !file.endsWith(".css")) continue;
+    const content = await readFile(file, "utf8");
+    assert.doesNotMatch(content, /font-size:\s*[89]px/, `${file} must not use 8px or 9px font-size`);
+  }
+});
+
+test("Task 7: Film ledger filter, Music #rotation anchor, Transmissions #tx anchors, Gear Archivo, Colophon v2.0", async () => {
+  const filmsHtml = await readFile(join(ROOT, "dist/films/index.html"), "utf8");
+  assert.ok(filmsHtml.includes('id="ledger-search"'), "Films ledger must include #ledger-search input");
+  assert.ok(filmsHtml.includes("data-ledger-count"), "Films ledger must include live match counter");
+
+  const musicHtml = await readFile(join(ROOT, "dist/music/index.html"), "utf8");
+  assert.ok(musicHtml.includes('id="rotation"'), "Music page must expose #rotation anchor");
+
+  const txHtml = await readFile(join(ROOT, "dist/transmissions/index.html"), "utf8");
+  assert.ok(txHtml.includes('id="tx-glassworks"'), "Transmissions must expose #tx-glassworks");
+  assert.ok(txHtml.includes('id="tx-heroes"'), "Transmissions must expose #tx-heroes");
+  assert.ok(txHtml.includes('id="tx-ocean-man"'), "Transmissions must expose #tx-ocean-man");
+
+  const gearSrc = await readFile(join(ROOT, "src/pages/gear.astro"), "utf8");
+  assert.match(gearSrc, /\.unit__model[\s\S]*?font-family:\s*var\(--font-ui\)/, "Gear unit models must use Archivo (--font-ui)");
+
+  const colophonHtml = await readFile(join(ROOT, "dist/colophon/index.html"), "utf8");
+  assert.ok(colophonHtml.includes("Observer OS 2.0"), "Colophon must document Observer OS 2.0");
+  assert.ok(colophonHtml.includes("ObserverDL"), "Colophon must document desktop portability for ObserverDL");
+  assert.ok(colophonHtml.includes("Audio-Music-Converter"), "Colophon must document desktop portability for Audio-Music-Converter");
+});

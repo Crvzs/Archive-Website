@@ -3,15 +3,16 @@ import Base from "../layouts/Base.astro";
 import { archiveCount, counts, musicboard, formatDateTime } from "../lib/data";
 
 const palette = [
+  { name: "ink-950", hex: "#050605", use: "Recessed well" },
   { name: "ink-900", hex: "#080A08", use: "Ground" },
-  { name: "ink-800", hex: "#0E110E", use: "Surface" },
-  { name: "ink-700", hex: "#151915", use: "Raised" },
+  { name: "ink-800", hex: "#0E110E", use: "Hardware panel" },
+  { name: "ink-700", hex: "#151915", use: "Raised unit" },
   { name: "bone-100", hex: "#E9E3D3", use: "Primary text" },
   { name: "bone-300", hex: "#C9C1AE", use: "Secondary text" },
   { name: "bone-500", hex: "#948C7A", use: "Muted" },
   { name: "bone-700", hex: "#8A8270", use: "Faint text" },
-  { name: "sodium-500", hex: "#E3A34B", use: "Accent" },
-  { name: "verdigris-500", hex: "#6F8F7C", use: "Organic data" },
+  { name: "sodium-500", hex: "#E3A34B", use: "OS accent" },
+  { name: "verdigris-500", hex: "#6F8F7C", use: "Active / signal" },
   { name: "rain-500", hex: "#7C8B92", use: "Cool neutral" },
   { name: "blood-400", hex: "#D46A5E", use: "Warning / like" },
   { name: "paper-100", hex: "#E7DFC9", use: "Paper insert" },
@@ -23,9 +24,42 @@ const palette = [
   { name: "web-red", hex: "#FF5A4E", use: "Relic" },
 ];
 
+const surfaces = [
+  {
+    name: "01 / Ground",
+    token: "--ink-900 (#080a08)",
+    role: "Primary document and application canvas.",
+    cls: "surface-sample--ground",
+  },
+  {
+    name: "02 / Recessed Well",
+    token: "--ink-950 + --bevel-well",
+    role: "Readouts, status bars, drawers, monitor bezels, command deck.",
+    cls: "well",
+  },
+  {
+    name: "03 / Hardware Panel",
+    token: "--ink-800 + --bevel-panel",
+    role: "Interactive modules, save slots, rack units, library slips.",
+    cls: "panel",
+  },
+  {
+    name: "04 / Raised Unit",
+    token: "--ink-700 + --bevel-raised",
+    role: "Hovered modules, active keycaps, raised toggles.",
+    cls: "surface-sample--raised",
+  },
+  {
+    name: "05 / Paper Insert",
+    token: ".paper (--paper-100)",
+    role: "Physical archival inserts only — never a light theme.",
+    cls: "paper surface-sample--paper",
+  },
+];
+
 const routes = [
-  { path: "/", label: "Deck", note: "Ten chapters, one page" },
-  { path: "/films/", label: "Film", note: "Canon, queue, ledger" },
+  { path: "/", label: "Deck", note: "Ten chapters, live scrollspy, one page" },
+  { path: "/films/", label: "Film", note: "Canon, queue, searchable liked ledger" },
   { path: "/music/", label: "Music", note: "Review snapshot and rotation" },
   { path: "/books/", label: "Books", note: "Annotated shelf" },
   { path: "/games/", label: "Games", note: "Four save files" },
@@ -33,23 +67,43 @@ const routes = [
   { path: "/gear/", label: "Signal Path", note: "The HiFi chain" },
   { path: "/about/", label: "Observer", note: "House rules and numbers" },
   { path: "/legal/", label: "Legal", note: "Privacy, plainly" },
-  { path: "/colophon/", label: "Colophon", note: "This document" },
+  { path: "/colophon/", label: "Colophon", note: "Observer OS 2.0 specification" },
 ];
 ---
 
 <Base
-  title="Colophon — Crvzs"
-  description="The design system, typefaces, textures, data sources, and build notes behind crvzs.xyz."
+  title="Colophon — Observer OS 2.0"
+  description="The Observer OS 2.0 design system, surface tiers, typefaces, zero-slop rules, and desktop app specification behind crvzs.xyz."
 >
   <article class="colophon">
     <div class="wrap colophon__inner">
-      <p class="eyebrow">Colophon / Design system</p>
+      <p class="eyebrow">Colophon / Observer OS 2.0</p>
       <h1 class="colophon__title">The site is the specification.</h1>
       <p class="colophon__lede">
-        Observer OS is built from ink, bone, sodium, and oxidized copper. Paper
-        is a physical insert, not a light theme. The early web is a relic layer
-        at the edges, not a costume for the whole thing.
+        Observer OS 2.0 is built from ink, bone, sodium, and oxidized copper — a
+        quiet hardware instrument designed for both this archive and its sibling
+        desktop tools (ObserverDL and Audio-Music-Converter). Paper is a physical
+        insert, never a light theme. Early-web charms live cleanly in the room.
       </p>
+
+      <section class="block">
+        <h2 class="block__head">Surfaces / Five hardware tiers</h2>
+        <div class="surface-grid">
+          {
+            surfaces.map((surface) => (
+              <div class={`surface-sample ${surface.cls}`}>
+                <p class="surface-sample__name">{surface.name}</p>
+                <p class="surface-sample__token">{surface.token}</p>
+                <p class="surface-sample__role">{surface.role}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="block__note">
+          Every module uses crisp 1px inner bevel highlights and inset bottom
+          shadows rather than drop-shadow haze or frosted glass.
+        </p>
+      </section>
 
       <section class="block">
         <h2 class="block__head">Palette / Sodium &amp; Soil</h2>
@@ -66,42 +120,46 @@ const routes = [
           }
         </ul>
         <p class="block__note">
-          One accent in the chrome: sodium marks the active chapter, the primary
-          action, focus, and the one number that matters. No hue gradients on
-          surfaces. The only iridescence is the edge of a disc.
+          One accent in the chrome: sodium marks the active chapter, primary
+          action, focus ring, and the number that matters. Verdigris marks live
+          hardware/signal state. Early-web colors appear only in GIF charms,
+          spectrum hairlines, and the Reliquary.
         </p>
       </section>
 
       <section class="block">
-        <h2 class="block__head">Type / Three families, strict roles</h2>
+        <h2 class="block__head">Type / Strict human vs. machine split</h2>
         <div class="type-grid">
-          <div class="type-card">
+          <div class="type-card panel">
             <p class="type-card__specimen type-card__specimen--fraunces">
               I keep what hums.
             </p>
-            <p class="type-card__name">Fraunces</p>
+            <p class="type-card__name">Fraunces — Human &amp; Editorial</p>
             <p class="type-card__meta">
-              Display · variable · SOFT 100, WONK 1, opsz 144 · SIL OFL
+              Reserved strictly for display headlines, films, books, albums,
+              games, and pull quotes · SOFT 100, WONK 1 · SIL OFL
             </p>
           </div>
 
-          <div class="type-card">
+          <div class="type-card panel">
             <p class="type-card__specimen type-card__specimen--archivo">
-              Film, sound, literature. Quietly set, exactly placed.
+              SMSL D1 · Yamaha RX-V379 · ObserverDL
             </p>
-            <p class="type-card__name">Archivo</p>
+            <p class="type-card__name">Archivo — Hardware &amp; Body</p>
             <p class="type-card__meta">
-              UI and body · variable · 400–600 · SIL OFL
+              Body prose, HiFi gear models, desktop app titles, and technical
+              interface labels · 400–500 · SIL OFL
             </p>
           </div>
 
-          <div class="type-card">
+          <div class="type-card panel">
             <p class="type-card__specimen type-card__specimen--mono">
-              00:01:32:14 · 9:16 · 10/10
+              SYS.001 · MEM-04 · 10px–12px
             </p>
-            <p class="type-card__name">Departure Mono</p>
+            <p class="type-card__name">Departure Mono — Pixel-Grid Data</p>
             <p class="type-card__meta">
-              Data, timecode, ratings · pixel mono · MIT
+              Strict 10px floor (10px micro, 11px nav/UI, 12px readouts). Never
+              set at 8px or 9px to avoid subpixel blur · MIT
             </p>
           </div>
         </div>
@@ -112,7 +170,36 @@ const routes = [
       </section>
 
       <section class="block">
-        <h2 class="block__head">Texture / Seasoning, not sauce</h2>
+        <h2 class="block__head">App Density / Desktop Portability</h2>
+        <div class="app-rules">
+          <div class="app-rule well">
+            <h3>Zero-Slop Motion</h3>
+            <p>
+              Buttons and controls switch state instantly (&le;120ms color or
+              border swaps only). No bouncy springs, hover scaling, or click
+              fireworks.
+            </p>
+          </div>
+          <div class="app-rule well">
+            <h3>Persistent Status Chrome</h3>
+            <p>
+              A fixed 28px bottom status bar mirrors ObserverDL and
+              Audio-Music-Converter: active LED, current location/state, catalog
+              or queue count, and quick-jump trigger.
+            </p>
+          </div>
+          <div class="app-rule well">
+            <h3>Zero Storage &amp; Telemetry</h3>
+            <p>
+              No cookies, analytics, or persistent browser storage. View
+              toggles (like CRT scanlines) stay purely in memory.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="block__head">Texture &amp; Relics / Seasoning, not sauce</h2>
         <ul class="texture-list">
           <li>
             <span class="texture-list__name">Grain</span>
@@ -120,33 +207,25 @@ const routes = [
           </li>
           <li>
             <span class="texture-list__name">Paper</span>
-            <span class="texture-list__note">512px tile, 6% multiply, paper inserts only</span>
+            <span class="texture-list__note">512px tile, mid-page listening slip + footer only</span>
           </li>
           <li>
             <span class="texture-list__name">Perforation</span>
-            <span class="texture-list__note">CSS radial gradient, 14px pitch, the signature</span>
+            <span class="texture-list__note">CSS radial gradient, 14px pitch, film &amp; reel framing</span>
           </li>
           <li>
             <span class="texture-list__name">Scanlines</span>
-            <span class="texture-list__note">1px / 3px, 35% opacity, terminal panels only</span>
+            <span class="texture-list__note">Terminal wells + optional in-memory CRT toggle</span>
           </li>
           <li>
-            <span class="texture-list__name">Signal</span>
-            <span class="texture-list__note">88×31 GIF, 2 KB, still frame under reduced motion</span>
+            <span class="texture-list__name">Weird GIF Charms</span>
+            <span class="texture-list__note">Ten generated SVG-to-GIF charms (heart, skeleton, globe, flame, 88×31 buttons)</span>
           </li>
           <li>
-            <span class="texture-list__name">Toys</span>
-            <span class="texture-list__note">Seven generated GIFs: NEW!, hazard stripes, envelope, badge, globe, flame, stars</span>
-          </li>
-          <li>
-            <span class="texture-list__name">Rule</span>
-            <span class="texture-list__note">1px hairlines, never heavier than the structure</span>
+            <span class="texture-list__name">Reduced Motion</span>
+            <span class="texture-list__note">Every CSS animation halts and every GIF swaps to a static PNG still</span>
           </li>
         </ul>
-        <p class="block__note">
-          Maximum two textures on one surface. Never over text above 5%. No
-          animated grain, no fake VHS noise.
-        </p>
       </section>
 
       <section class="block">
@@ -156,12 +235,12 @@ const routes = [
             <dt>Musicboard</dt>
             <dd>
               {counts.reviews} reviews, fetched {formatDateTime(musicboard.fetchedAt)}.
-              Snapshot committed to the repository.
+              Snapshot committed daily to the repository.
             </dd>
           </div>
           <div>
             <dt>Letterboxd</dt>
-            <dd>{counts.films} films across canon, queue, and liked. Manual JSON.</dd>
+            <dd>{counts.films} films across canon, queue, and searchable ledger. Manual JSON.</dd>
           </div>
           <div>
             <dt>GitHub</dt>
@@ -169,26 +248,13 @@ const routes = [
           </div>
           <div>
             <dt>Backloggd</dt>
-            <dd>Four featured games. Outbound link only, no scraping.</dd>
+            <dd>Four featured games with direct per-title links. No scraping.</dd>
           </div>
           <div>
             <dt>Books and gear</dt>
-            <dd>Local JSON, transcribed from the shelf and the rack.</dd>
+            <dd>Local JSON, transcribed from the shelf and the HiFi rack.</dd>
           </div>
         </dl>
-        <p class="block__note">
-          The site never calls a third party at runtime. When a snapshot is old,
-          it says so.
-        </p>
-      </section>
-
-      <section class="block">
-        <h2 class="block__head">Build</h2>
-        <p class="block__note">
-          Astro 7 static output, no framework runtime, vanilla CSS tokens, no
-          Tailwind, no CMS, no database, no cookies. Hosted on Vercel. Fonts are
-          self-hosted and subset. The archive holds {archiveCount} observations.
-        </p>
       </section>
 
       <section class="block">
@@ -205,9 +271,8 @@ const routes = [
           }
         </ol>
         <p class="block__note">
-          Every route is static HTML. Scripts are the mobile index dialog and one
-          twelve-line sparkle trail in the Reliquary. Every animation stops under
-          reduced motion, and every GIF swaps to a still frame.
+          Astro 7 static output, zero framework runtime, vanilla CSS tokens,
+          strict hash-only CSP. The archive holds {archiveCount} observations.
         </p>
       </section>
 
@@ -242,7 +307,7 @@ const routes = [
 
   .colophon__lede {
     margin-top: 22px;
-    max-width: 62ch;
+    max-width: 64ch;
     color: var(--bone-300);
     font-size: var(--text-md);
     line-height: 1.55;
@@ -256,7 +321,7 @@ const routes = [
 
   .block__head {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -270,50 +335,72 @@ const routes = [
     line-height: 1.6;
   }
 
+  .surface-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .surface-sample {
+    padding: 14px;
+    border-radius: var(--radius-1);
+  }
+
+  .surface-sample--ground {
+    background: var(--ink-900);
+    border: 1px solid var(--line);
+  }
+
+  .surface-sample--raised {
+    background: var(--ink-700);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--bevel-raised);
+  }
+
+  .surface-sample--paper {
+    border: 1px solid var(--paper-300);
+  }
+
+  .surface-sample__name {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sodium-500);
+  }
+
+  .surface-sample--paper .surface-sample__name {
+    color: var(--sodium-700);
+  }
+
+  .surface-sample__token {
+    margin-top: 6px;
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    color: var(--bone-100);
+  }
+
+  .surface-sample--paper .surface-sample__token {
+    color: var(--paper-ink);
+  }
+
+  .surface-sample__role {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--bone-500);
+  }
+
+  .surface-sample--paper .surface-sample__role {
+    color: rgb(26 27 23 / 0.78);
+  }
+
   .swatches {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-top: 20px;
-  }
-
-  .routes {
-    margin-top: 20px;
-    border-top: 1px solid var(--line-faint);
-  }
-
-  .routes li {
-    display: grid;
-    grid-template-columns: 150px 130px minmax(0, 1fr);
-    gap: 12px;
-    align-items: baseline;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--line-faint);
-  }
-
-  .routes a {
-    font-family: var(--font-data);
-    font-size: 11px;
-    text-decoration: none;
-    color: var(--bone-100);
-  }
-
-  .routes a:hover {
-    color: var(--sodium-500);
-  }
-
-  .routes__label {
-    font-family: var(--font-data);
-    font-size: 9px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--bone-500);
-  }
-
-  .routes__note {
-    color: var(--bone-500);
-    font-size: var(--text-sm);
-    line-height: 1.45;
   }
 
   .swatch {
@@ -325,26 +412,26 @@ const routes = [
 
   .swatch__chip {
     grid-column: 1 / -1;
-    height: 56px;
+    height: 52px;
     border: 1px solid var(--line);
   }
 
   .swatch__name {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     color: var(--bone-100);
   }
 
   .swatch__hex {
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     color: var(--bone-700);
   }
 
   .swatch__use {
     grid-column: 1 / -1;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -359,14 +446,12 @@ const routes = [
 
   .type-card {
     padding: 18px;
-    border: 1px solid var(--line);
-    background: var(--ink-800);
   }
 
   .type-card__specimen {
-    min-height: 120px;
-    font-size: clamp(1.4rem, 2vw, 1.9rem);
-    line-height: 1.1;
+    min-height: 112px;
+    font-size: clamp(1.35rem, 1.9vw, 1.8rem);
+    line-height: 1.15;
   }
 
   .type-card__specimen--fraunces {
@@ -380,12 +465,12 @@ const routes = [
 
   .type-card__specimen--archivo {
     font-family: var(--font-ui);
-    font-weight: 400;
+    font-weight: 500;
   }
 
   .type-card__specimen--mono {
     font-family: var(--font-data);
-    font-size: 1rem;
+    font-size: 0.95rem;
     line-height: 1.8;
     letter-spacing: 0.06em;
   }
@@ -393,7 +478,7 @@ const routes = [
   .type-card__name {
     margin-top: 14px;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -401,8 +486,33 @@ const routes = [
 
   .type-card__meta {
     margin-top: 6px;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     line-height: 1.5;
+    color: var(--bone-500);
+  }
+
+  .app-rules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .app-rule {
+    padding: 18px;
+  }
+
+  .app-rule h3 {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--bone-100);
+  }
+
+  .app-rule p {
+    margin-top: 8px;
+    font-size: var(--text-sm);
+    line-height: 1.55;
     color: var(--bone-500);
   }
 
@@ -423,7 +533,7 @@ const routes = [
 
   .texture-list__name {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-100);
@@ -431,7 +541,7 @@ const routes = [
 
   .texture-list__note {
     color: var(--bone-500);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     text-align: right;
   }
 
@@ -451,7 +561,7 @@ const routes = [
 
   .sources dt {
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -463,10 +573,49 @@ const routes = [
     line-height: 1.55;
   }
 
+  .routes {
+    margin-top: 20px;
+    border-top: 1px solid var(--line-faint);
+  }
+
+  .routes li {
+    display: grid;
+    grid-template-columns: 150px 130px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line-faint);
+  }
+
+  .routes a {
+    font-family: var(--font-data);
+    font-size: var(--mono-sm);
+    text-decoration: none;
+    color: var(--bone-100);
+  }
+
+  .routes a:hover {
+    color: var(--sodium-500);
+  }
+
+  .routes__label {
+    font-family: var(--font-data);
+    font-size: var(--mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-500);
+  }
+
+  .routes__note {
+    color: var(--bone-500);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
   .colophon__back {
     margin-top: 48px;
     font-family: var(--font-data);
-    font-size: 10px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
@@ -476,13 +625,20 @@ const routes = [
     color: var(--bone-500);
   }
 
-  @media (max-width: 900px) {
-    .swatches {
+  @media (max-width: 960px) {
+    .surface-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .app-rules,
     .type-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .swatches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .texture-list {
@@ -496,6 +652,10 @@ const routes = [
   }
 
   @media (max-width: 620px) {
+    .surface-grid {
+      grid-template-columns: 1fr;
+    }
+
     .routes li {
       grid-template-columns: 120px minmax(0, 1fr);
       gap: 2px 12px;

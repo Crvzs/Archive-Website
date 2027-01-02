@@ -60,6 +60,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
         {
           transmissions.map((tx, index) => (
             <article
+              id={`tx-${tx.slug}`}
               class="tx"
               style={`--accent:${accents[index % accents.length]}`}
             >
@@ -70,7 +71,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
                 </p>
               )}
 
-              <div class="tx__frame">
+              <div class="tx__frame well">
                 {
                   media[tx.slug] ? (
                     <video
@@ -175,6 +176,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
     gap: clamp(24px, 4vw, 56px);
     padding: clamp(28px, 4vw, 44px) 0;
     border-bottom: 1px solid var(--line);
+    scroll-margin-top: 24px;
   }
 
   .tx__warning {
@@ -194,7 +196,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
 
   .tx__warning-label {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--blood-400);
@@ -278,7 +280,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
     position: relative;
     z-index: 1;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -325,7 +327,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
   .tx__panel-tag {
     padding: 2px 6px;
     border: 1px solid var(--line);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     color: var(--bone-500);
   }
 
@@ -360,7 +362,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
 
   .tx__meta dt {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -380,7 +382,7 @@ const readyCount = transmissions.filter((tx) => media[tx.slug]).length;
     gap: 8px;
     margin-top: 18px;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);

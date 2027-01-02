@@ -184,7 +184,7 @@ const paragraphs = (latestReview.review ?? "")
       </p>
     </section>
 
-    <section class="page-section" aria-labelledby="rotation-title">
+    <section class="page-section" id="rotation" aria-labelledby="rotation-title">
       <div class="page-section__head">
         <div>
           <span class="section__num">03 / Rotation</span>
@@ -196,7 +196,7 @@ const paragraphs = (latestReview.review ?? "")
         </p>
       </div>
 
-      <div class="rotation terminal terminal--scan">
+      <div class="rotation well terminal--scan">
         <div class="rotation__disc" aria-hidden="true">
           <span class="rotation__hole" />
         </div>
@@ -313,7 +313,7 @@ const paragraphs = (latestReview.review ?? "")
     display: inline-block;
     margin-top: 22px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -351,7 +351,7 @@ const paragraphs = (latestReview.review ?? "")
 
   .record__date {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -380,7 +380,7 @@ const paragraphs = (latestReview.review ?? "")
   .record__artist {
     margin-top: 4px;
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-500);
@@ -413,7 +413,7 @@ const paragraphs = (latestReview.review ?? "")
   }
 
   .record__out-of {
-    font-size: 9px;
+    font-size: var(--mono-xs);
     color: var(--bone-700);
   }
 
@@ -480,7 +480,7 @@ const paragraphs = (latestReview.review ?? "")
     padding-bottom: 10px;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -488,7 +488,7 @@ const paragraphs = (latestReview.review ?? "")
 
   .rotation__head time {
     color: var(--bone-500);
-    font-size: 8px;
+    font-size: var(--mono-xs);
   }
 
   .rotation__title {

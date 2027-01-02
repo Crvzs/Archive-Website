@@ -108,7 +108,7 @@ const rules = [
       <ol class="rules">
         {
           rules.map((rule) => (
-            <li class="rule-card">
+            <li class="rule-card panel">
               <span class="rule-card__n">{rule.n}</span>
               <h3 class="rule-card__title">{rule.title}</h3>
               <p class="rule-card__body">{rule.body}</p>
@@ -158,7 +158,7 @@ const rules = [
         </p>
       </div>
 
-      <aside class="now terminal terminal--scan" aria-label="Current status">
+      <aside class="now well terminal--scan" aria-label="Current status">
         <div class="now__head">
           <span>Now</span>
           <time datetime={now.updated}>{formatDate(now.updated)}</time>
@@ -268,7 +268,7 @@ const rules = [
 
   .rule-card__n {
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.1em;
     color: var(--sodium-500);
   }
@@ -308,7 +308,7 @@ const rules = [
 
   .numbers__item dt {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -346,7 +346,7 @@ const rules = [
     padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
     font-family: var(--font-data);
-    font-size: 9px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--sodium-500);
@@ -354,7 +354,7 @@ const rules = [
 
   .now__head time {
     color: var(--bone-500);
-    font-size: 8px;
+    font-size: var(--mono-xs);
   }
 
   .now__list {
@@ -372,7 +372,7 @@ const rules = [
 
   .now__list dt {
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--bone-700);
@@ -398,7 +398,7 @@ const rules = [
   .elsewhere__label {
     margin-bottom: 8px;
     font-family: var(--font-data);
-    font-size: 8px;
+    font-size: var(--mono-xs);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--bone-700);
