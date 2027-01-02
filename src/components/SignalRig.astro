@@ -511,21 +511,17 @@ const vfdDur = Math.max(9, Math.round(vfdMarquee.length * 0.28));
 
   .rig__focus {
     stroke: transparent;
-    stroke-width: 2;
-    stroke-dasharray: 6 3;
+    stroke-width: 1.8;
     transition: stroke var(--dur-1) var(--ease);
   }
 
-  .rig__unit:hover .rig__focus,
-  .rig__unit:focus .rig__focus,
-  .rig__unit.is-selected .rig__focus {
-    stroke: var(--sodium-500);
+  .rig__unit:hover .rig__focus {
+    stroke: rgb(233 227 211 / 0.55);
   }
 
+  .rig__unit.is-selected .rig__focus,
   .rig__unit:focus-visible .rig__focus {
-    stroke: var(--sodium-500);
-    stroke-width: 2.5;
-    stroke-dasharray: none;
+    stroke: var(--bone-100);
   }
 
   .rig__unit:focus,
@@ -731,6 +727,9 @@ const vfdDur = Math.max(9, Math.round(vfdMarquee.length * 0.28));
       });
 
       if (!next) {
+        if (document.activeElement instanceof SVGElement) {
+          document.activeElement.blur();
+        }
         animateViewBox(FULL_BOX);
         return;
       }
